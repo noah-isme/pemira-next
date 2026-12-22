@@ -1,0 +1,147 @@
+# Hand-resolved frontend call sites (one row per request variant a call site can send).
+# Source: extract_frontend_calls.py output, with variable paths (url, path, endpoint,
+# withElectionPath, withElectionQuery) resolved by reading the code. Query strings are
+# dropped for routing (chi routes on path only) and kept in the note column.
+# columns: site<TAB>method<TAB>path<TAB>reach<TAB>note
+# reach: live = reachable from a routed page/hook; fallback = live but only on an error
+#        path of another call; cond = live only when a parameter is falsy (never in practice);
+#        dead = enclosing export has no importer, or is imported only by the unrouted
+#        pages/Register.tsx
+src/hooks/useAdminAuth.tsx:60	GET	/auth/me	live	admin session check
+src/hooks/useAdminAuth.tsx:81	POST	/auth/login	live	admin login (also TPS operators)
+src/hooks/useAdminAuth.tsx:109	POST	/auth/logout	live
+src/pages/VotingOnline.tsx:218	POST	/voting/online/cast	live
+src/pages/VotingOnline.tsx:273	POST	/voting/online/signature	live	base64 signature JSON
+src/services/adminBranding.ts:21	GET	/admin/elections/{electionID}/branding	live
+src/services/adminBranding.ts:26	GET	/admin/elections/{electionID}/branding/logo/{slot}	live	raw fetch, redirect:follow, uses response.url as <img> src
+src/services/adminBranding.ts:44	POST	/admin/elections/{electionID}/branding/logo/{slot}	live	raw fetch, multipart file
+src/services/adminBranding.ts:66	DELETE	/admin/elections/{electionID}/branding/logo/{slot}	live	raw fetch
+src/services/adminCandidateMedia.ts:9	GET	/admin/candidates/{candidateID}/media/profile	dead	raw fetch
+src/services/adminCandidateMedia.ts:20	GET	/elections/{electionID}/candidates/{candidateID}/media/profile	dead	raw fetch, ?t= cache-buster, rebuilds base URL
+src/services/adminCandidateMedia.ts:34	POST	/admin/candidates/{candidateID}/media/profile	live	raw fetch, multipart
+src/services/adminCandidateMedia.ts:47	DELETE	/admin/candidates/{candidateID}/media/profile	live	raw fetch
+src/services/adminCandidateMedia.ts:67	POST	/admin/candidates/{candidateID}/media	live	raw fetch, multipart
+src/services/adminCandidateMedia.ts:80	GET	/admin/candidates/{candidateID}/media/{mediaID}	live	raw fetch, blob
+src/services/adminCandidateMedia.ts:90	DELETE	/admin/candidates/{candidateID}/media/{mediaID}	live	raw fetch
+src/services/adminCandidates.ts:124	POST	/admin/elections/{electionID}/candidates/{candidateID}/publish	live
+src/services/adminCandidates.ts:139	POST	/admin/elections/{electionID}/candidates/{candidateID}/unpublish	dead
+src/services/adminCandidates.ts:154	POST	/admin/elections/{electionID}/candidates/{candidateID}/qr/generate	live
+src/services/adminCandidates.ts:304	GET	/admin/elections/{electionID}/candidates	live	?page=1&limit=50
+src/services/adminCandidates.ts:317	GET	/admin/elections/{electionID}/candidates	live	?page=N&limit=50
+src/services/adminCandidates.ts:327	POST	/admin/elections/{electionID}/candidates	live
+src/services/adminCandidates.ts:342	PUT	/admin/elections/{electionID}/candidates/{candidateID}	live
+src/services/adminCandidates.ts:351	GET	/admin/elections/{electionID}/candidates/{candidateID}	live
+src/services/adminCandidates.ts:359	DELETE	/admin/elections/{electionID}/candidates/{candidateID}	live
+src/services/adminDpt.ts:348	GET	/admin/elections/{electionID}/voters	live	?<filters>&_t=
+src/services/adminDpt.ts:354	GET	/admin/voters	fallback	on 404/500 of :348
+src/services/adminDpt.ts:372	GET	/admin/elections/{electionID}/voters	live	?per_page=1&page=1&voter_id=&_t= (synthetic voter_X ids)
+src/services/adminDpt.ts:381	GET	/admin/voters/{voterID}	fallback	after :372 finds nothing
+src/services/adminDpt.ts:391	GET	/admin/elections/{electionID}/voters/{voterID}	live	?_t=
+src/services/adminDpt.ts:445	PATCH	/admin/elections/{electionID}/voters/{voterID}	live
+src/services/adminDpt.ts:455	DELETE	/admin/elections/{electionID}/voters/{voterID}	live
+src/services/adminDpt.ts:470	GET	/admin/elections/{electionID}/voters/lookup	dead	?nim=
+src/services/adminDpt.ts:486	POST	/admin/elections/{electionID}/voters	live
+src/services/adminDpt.ts:509	POST	/admin/elections/{electionID}/voters/import	dead	raw fetch, multipart CSV
+src/services/adminDpt.ts:536	GET	/admin/elections/{electionID}/voters/export	live	raw fetch, blob (XLSX)
+src/services/adminElection.ts:103	GET	/admin/elections/{electionID}	live
+src/services/adminElection.ts:110	PATCH	/admin/elections/{electionID}	live
+src/services/adminElection.ts:119	GET	/admin/elections/{electionID}/phases	live
+src/services/adminElection.ts:126	PUT	/admin/elections/{electionID}/phases	live
+src/services/adminElection.ts:135	GET	/admin/elections/{electionID}/settings/mode	live
+src/services/adminElection.ts:142	PUT	/admin/elections/{electionID}/settings/mode	live
+src/services/adminElection.ts:151	POST	/admin/elections/{electionID}/actions/open-voting	live
+src/services/adminElection.ts:159	POST	/admin/elections/{electionID}/actions/close-voting	live
+src/services/adminElection.ts:167	POST	/admin/elections/{electionID}/actions/archive	live
+src/services/adminElection.ts:200	GET	/admin/elections/{electionID}/summary	live
+src/services/adminElection.ts:208	GET	/admin/elections/{electionID}/summary	fallback	identical retry of :200
+src/services/adminElection.ts:216	GET	/admin/elections/{electionID}/settings	live
+src/services/adminElection.ts:226	GET	/admin/elections	live
+src/services/adminElection.ts:246	POST	/admin/elections	live
+src/services/adminElectionVoters.ts:104	GET	/admin/elections/{electionID}/voters/lookup	dead	?nim=
+src/services/adminElectionVoters.ts:121	POST	/admin/elections/{electionID}/voters	dead
+src/services/adminElectionVoters.ts:142	GET	/admin/elections/{electionID}/voters	dead
+src/services/adminElectionVoters.ts:160	PATCH	/admin/elections/{electionID}/voters/{voterID}	live
+src/services/adminElectionVoters.ts:198	POST	/admin/elections/{electionID}/voters/import	dead	raw fetch, multipart CSV
+src/services/adminElectionVoters.ts:227	GET	/admin/elections/{electionID}/voters/export	dead	raw fetch
+src/services/adminElectionVoters.ts:252	POST	/admin/elections/{electionID}/voters/{voterID}/blacklist	live
+src/services/adminElectionVoters.ts:271	POST	/admin/elections/{electionID}/voters/{voterID}/unblacklist	live
+src/services/adminMonitoring.ts:34	GET	/admin/monitoring/live-count/{electionID}	live	polled
+src/services/adminSettings.ts:33	GET	/admin/settings	live
+src/services/adminSettings.ts:38	GET	/admin/settings/active-election	live
+src/services/adminSettings.ts:46	PUT	/admin/settings/active-election	live
+src/services/adminTps.ts:103	GET	/admin/tps	live	?election_id=
+src/services/adminTps.ts:113	GET	/admin/tps/{tpsID}	live	?election_id=
+src/services/adminTps.ts:123	POST	/admin/tps	live
+src/services/adminTps.ts:133	PUT	/admin/tps/{tpsID}	live	?election_id=
+src/services/adminTps.ts:138	DELETE	/admin/tps/{tpsID}	live	?election_id=
+src/services/adminTps.ts:142	GET	/admin/tps/{tpsID}/qr	live
+src/services/adminTps.ts:152	POST	/admin/tps/{tpsID}/qr/rotate	live
+src/services/adminTps.ts:162	GET	/admin/tps/{tpsID}/qr/print	live
+src/services/adminTps.ts:168	GET	/admin/elections/{electionID}/tps/{tpsID}/operators	live
+src/services/adminTps.ts:168	GET	/admin/tps/{tpsID}/operators	cond	electionId falsy
+src/services/adminTps.ts:181	POST	/admin/elections/{electionID}/tps/{tpsID}/operators	live
+src/services/adminTps.ts:181	POST	/admin/tps/{tpsID}/operators	cond	electionId falsy
+src/services/adminTps.ts:196	DELETE	/admin/elections/{electionID}/tps/{tpsID}/operators/{userID}	live
+src/services/adminTps.ts:196	DELETE	/admin/tps/{tpsID}/operators/{userID}	cond	electionId falsy
+src/services/adminTps.ts:201	GET	/admin/elections/{electionID}/tps/{tpsID}/allocation	live
+src/services/adminTps.ts:201	GET	/admin/tps/{tpsID}/allocation	cond	electionId falsy
+src/services/adminTps.ts:222	GET	/admin/elections/{electionID}/tps/{tpsID}/activity	live
+src/services/adminTps.ts:222	GET	/admin/tps/{tpsID}/activity	cond	electionId falsy
+src/services/adminUsers.ts:80	GET	/admin/users	live	?<filters>
+src/services/adminUsers.ts:92	POST	/admin/users	live
+src/services/adminUsers.ts:105	GET	/admin/users/{userID}	dead
+src/services/adminUsers.ts:118	PATCH	/admin/users/{userID}	live
+src/services/adminUsers.ts:135	POST	/admin/users/{userID}/reset-password	live
+src/services/adminUsers.ts:147	POST	/admin/users/{userID}/activate	live
+src/services/adminUsers.ts:159	POST	/admin/users/{userID}/deactivate	live
+src/services/adminUsers.ts:171	DELETE	/admin/users/{userID}	live
+src/services/auth.ts:103	POST	/auth/login	live	voter login
+src/services/auth.ts:106	POST	/auth/reset-password	live	defect 1 (unauthenticated reset)
+src/services/auth.ts:122	POST	/auth/register/student	live
+src/services/auth.ts:147	POST	/auth/register/lecturer-staff	live	registerLecturerOrStaffV2 (RegisterNew)
+src/services/auth.ts:163	GET	/voters/register/check/{type}/{identifier}	dead	no Go route
+src/services/auth.ts:181	POST	/auth/register/lecturer-staff	dead	legacy, only unrouted pages/Register.tsx
+src/services/auth.ts:199	POST	/auth/refresh	dead	refreshToken() is never called
+src/services/auth.ts:203	GET	/auth/me	live	voter dashboard
+src/services/candidateQr.ts:49	GET	/elections/{electionID}/qr-codes	live
+src/services/meta.ts:60	GET	/meta/faculties-programs	live
+src/services/meta.ts:65	GET	/master/faculties	live
+src/services/meta.ts:70	GET	/master/study-programs	live	?faculty_id=
+src/services/meta.ts:74	GET	/master/lecturer-units	live
+src/services/meta.ts:79	GET	/master/lecturer-positions	live	?category=
+src/services/meta.ts:83	GET	/master/staff-units	live
+src/services/meta.ts:87	GET	/master/staff-positions	live
+src/services/publicCandidates.ts:63	GET	/elections/{electionID}/candidates	live	polled by public pages
+src/services/publicCandidates.ts:69	GET	/admin/elections/{electionID}/candidates	fallback	only with token, on any error of :63
+src/services/publicCandidates.ts:87	GET	/elections/{electionID}/candidates/{candidateID}	live
+src/services/publicCandidates.ts:93	GET	/admin/elections/{electionID}/candidates/{candidateID}	fallback	only with token, on any error of :87
+src/services/publicElection.ts:83	GET	/elections	fallback	fetchElectionListFallback, after :94/:99/:106 all 404
+src/services/publicElection.ts:94	GET	/elections/current	live	polled
+src/services/publicElection.ts:99	GET	/elections/current	fallback	identical retry on 404
+src/services/publicElection.ts:106	GET	/admin/elections/{electionID}/settings	fallback	called WITHOUT token from public code: always 401 in Go
+src/services/publicElection.ts:149	GET	/elections/{electionID}/phases	live
+src/services/publicElection.ts:149	GET	/elections/{electionID}/timeline	fallback	on error of /phases (same Go handler)
+src/services/tpsPanel.ts:66	GET	/admin/elections/{electionID}/tps/{tpsID}/dashboard	live
+src/services/tpsPanel.ts:84	GET	/admin/elections/{electionID}/tps/{tpsID}/checkins	live	?status=
+src/services/tpsPanel.ts:102	GET	/admin/elections/{electionID}/tps/{tpsID}/stats/timeline	live
+src/services/tpsPanel.ts:111	GET	/admin/elections/{electionID}/tps/{tpsID}/logs	dead	?limit=
+src/services/tpsPanel.ts:128	POST	/admin/elections/{electionID}/tps/{tpsID}/checkin/scan	live	when payload.qr_payload set
+src/services/tpsPanel.ts:128	POST	/admin/elections/{electionID}/tps/{tpsID}/checkin/manual	live	otherwise
+src/services/tpsPanel.ts:154	POST	/admin/elections/{electionID}/tps/{tpsID}/checkins/{checkinID}/approve	live	no Go route
+src/services/tpsPanel.ts:158	POST	/admin/elections/{electionID}/tps/{tpsID}/checkins/{checkinID}/reject	live	no Go route
+src/services/tpsPanel.ts:166	GET	/admin/elections/{electionID}/tps/{tpsID}/status	dead
+src/services/tpsPanel.ts:177	GET	/admin/elections/{electionID}/tps/{tpsID}/checkins/{checkinID}	dead
+src/services/voterHistory.ts:40	GET	/elections/{electionID}/me/history	live
+src/services/voterProfile.ts:93	GET	/voters/me/complete-profile	live	?election_id=
+src/services/voterProfile.ts:112	PUT	/voters/me/profile	live
+src/services/voterProfile.ts:132	POST	/voters/me/change-password	live
+src/services/voterProfile.ts:145	PUT	/voters/me/voting-method	dead
+src/services/voterProfile.ts:164	GET	/voters/me/participation-stats	live	?election_id=
+src/services/voterProfile.ts:182	DELETE	/voters/me/photo	dead
+src/services/voterQr.ts:19	GET	/voters/{voterID}/tps/qr	live	?election_id=
+src/services/voterQr.ts:29	POST	/voters/{voterID}/tps/qr	dead	only unrouted pages/Register.tsx
+src/services/voterRegistration.ts:27	POST	/voters/me/elections/{electionID}/register	dead
+src/services/voterRegistration.ts:47	GET	/voters/me/elections/{electionID}/status	dead
+src/services/voterStatus.ts:35	GET	/voters/me/elections/{electionID}/status	live	?_t=
+src/services/voterStatus.ts:56	GET	/elections/{electionID}/me/status	fallback	on 404 of :35
+src/services/voterStatus.ts:63	GET	/voters/me/elections/{electionID}/status	dead
