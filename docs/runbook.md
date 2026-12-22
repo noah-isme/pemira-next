@@ -106,7 +106,7 @@ Ctrl-C stops either command and removes what it made. A power cut or a forced ki
 for `pemira-next-dump-` or `pemira-next-restore-` containers and remove them, and delete a `.partial` backup file or an
 `--out` folder that was left.
 
-A backup takes `[[MEASURED: minutes]]` and is about `[[MEASURED: size]]`.
+A backup of 200 voters took 3.5 minutes and was 0.9 MB, plus the candidates' photos. Checking it took a few seconds.
 
 ### After the first real backup
 
@@ -295,13 +295,13 @@ Do this a week before, and again on the morning.
 | Where | Look at | Free limit | Expected for one election |
 |---|---|---|---|
 | Supabase dashboard | project is not paused | pauses after 7 quiet days | |
-| Supabase, Usage | database size | 500 MB | `[[MEASURED: MB]]` |
-| Supabase, Usage | storage | 1 GB | `[[MEASURED: MB]]` |
-| Supabase, Usage | egress per month | 5 GB | `[[MEASURED: MB]]` |
-| Vercel, Usage | function invocations per month | 1,000,000 | `[[MEASURED: number]]` |
-| Vercel, Usage | active CPU per month | 4 hours | `[[MEASURED: minutes]]` |
-| Vercel, Usage | edge requests per month | 1,000,000 | `[[MEASURED: number]]` |
-| Vercel, Usage | data transfer per month | 100 GB | `[[MEASURED: MB]]` |
+| Supabase, Usage | database size | 500 MB | 16 MB |
+| Supabase, Usage | storage | 1 GB | under 15 MB |
+| Supabase, Usage | egress per month | 5 GB | about 0.1 GB, and up to 1.8 GB more if the photos are 3 MB each: keep them under 300 kB |
+| Vercel, Usage | function invocations per month | 1,000,000 | about 30,000 |
+| Vercel, Usage | active CPU per month | 4 hours | about 10 minutes |
+| Vercel, Usage | edge requests per month | 1,000,000 | about 65,000 |
+| Vercel, Usage | data transfer per month | 100 GB | about 0.5 GB |
 
 ## On the day
 
@@ -435,7 +435,8 @@ If the voter did not make those attempts, someone may be guessing: tell the chai
 The limit per address must stay below the limit for everyone, or the app does not start. A change needs a new
 deployment, so decide before the day. Background: [auth-hashing.md](auth-hashing.md).
 
-At the rehearsal the busiest moment was `[[MEASURED: sign-ins per minute]]`.
+At the rehearsal, with the default limits, 40 of 200 voters who came at once got in during the first minute. Details:
+[rehearsal-2026-12-22.md](rehearsal-2026-12-22.md).
 
 ### Extending voting after an outage
 
