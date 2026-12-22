@@ -1,0 +1,51 @@
+# Local/CI PostgreSQL 16 loaded with the PROVISIONAL baseline and synthetic seed.
+#   docker compose -f db/docker-compose.yml up -d
+#   DATABASE_URL=postgres://postgres:localdev@127.0.0.1:${PEMIRA_DB_PORT:-54329}/pemira
+# The password below is a local-only fixture, not a secret. Init scripts run
+# only on an empty volume: `docker compose -f db/docker-compose.yml down -v` to reset.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: localdev
+      POSTGRES_DB: pemira
+    ports:
+      - "127.0.0.1:${PEMIRA_DB_PORT:-54329}:5432"
+    volumes:
+      - ./baseline/roles.sql:/docker-entrypoint-initdb.d/00_roles.sql:ro
+      - ./baseline/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./baseline/seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+      - pemira-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d pemira"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  # Target test database (plan step 11), separate from the oracle's `db` above. Empty at start: the migration
+  # runner applies db/local/roles.sql and db/migrations/* (never init scripts, so it is the same path as CI).
+  #   docker compose -f db/docker-compose.yml up -d target-db
+  #   export DATABASE_URL=postgres://postgres:localdev@127.0.0.1:${PEMIRA_TARGET_DB_PORT:-54330}/pemira
+  #   pnpm db:reset          # drop/recreate `pemira`, role bootstrap, migrations
+  #   PEMIRA_TEST_DB=docker PEMIRA_TEST_DATABASE_URL=$DATABASE_URL pnpm test:integration
+  # Image: the Supabase project's major version. Not known yet (no connection has succeeded): 17 is assumed.
+  # The oracle stays on postgres:16.
+  target-db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: localdev
+      POSTGRES_DB: pemira
+    ports:
+      - "127.0.0.1:${PEMIRA_TARGET_DB_PORT:-54330}:5432"
+    volumes:
+      - pemira-target-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d pemira"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  pemira-pgdata:
+  pemira-target-pgdata:

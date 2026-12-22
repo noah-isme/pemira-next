@@ -1,0 +1,81 @@
+=== 001_init.up.sql
+=== 002_create_tps_foundation.up.sql
+ERROR:  relation "elections" does not exist
+ERROR:  relation "tps" does not exist
+ERROR:  relation "tps" does not exist
+ERROR:  relation "tps" does not exist
+ERROR:  relation "tps" does not exist
+ERROR:  relation "tps_qr" does not exist
+ERROR:  relation "tps_qr" does not exist
+ERROR:  relation "elections" does not exist
+ERROR:  relation "tps_checkins" does not exist
+ERROR:  relation "tps_checkins" does not exist
+ERROR:  relation "elections" does not exist
+ERROR:  relation "voter_status" does not exist
+ERROR:  relation "voter_status" does not exist
+ERROR:  relation "voter_status" does not exist
+ERROR:  relation "elections" does not exist
+ERROR:  relation "votes" does not exist
+ERROR:  relation "votes" does not exist
+ERROR:  relation "votes" does not exist
+ERROR:  relation "votes" does not exist
+ERROR:  relation "tps" does not exist
+ERROR:  relation "voter_status" does not exist
+=== 003_create_core_tables.up.sql
+ERROR:  relation "tps" does not exist
+ERROR:  relation "vote_tokens" does not exist
+ERROR:  relation "vote_tokens" does not exist
+ERROR:  relation "vote_tokens" does not exist
+ERROR:  relation "vote_tokens" does not exist
+=== 004_create_supporting_tables.up.sql
+=== 005_auth_system.up.sql
+=== 006_add_tps_pic_fields.up.sql
+ERROR:  relation "tps" does not exist
+ERROR:  relation "tps_qr" does not exist
+ERROR:  relation "tps_qr" does not exist
+ERROR:  relation "tps_qr" does not exist
+ERROR:  relation "tps_qr" does not exist
+ERROR:  relation "tps" does not exist
+ERROR:  relation "tps" does not exist
+ERROR:  relation "tps" does not exist
+ERROR:  relation "tps_qr" does not exist
+ERROR:  relation "tps_qr" does not exist
+=== 007_add_voter_tps_to_user_accounts.up.sql
+=== 008_add_lecturer_staff_support.up.sql
+=== 009_update_candidates_schema.up.sql
+=== 010_full_schema_fix.up.sql
+=== 011_ballot_qr_schema.up.sql
+=== 012_voter_mode_and_qr.up.sql
+=== 013_add_verification_and_quiet_period.up.sql
+=== 014_add_announcement_finished_to_elections.up.sql
+=== 015_create_branding_tables.up.sql
+=== 016_candidate_media.up.sql
+=== 017_add_voter_status_flags.up.sql
+=== 018_move_media_to_supabase.up.sql
+=== 019_reserved.up.sql
+=== 020_add_voters_voter_type.up.sql
+=== 021_add_voting_method_to_voters.up.sql
+=== 022_extend_election_fields.up.sql
+=== 023_add_voter_profile_fields.up.sql
+=== 024_add_slug_to_elections.up.sql
+=== 025_add_election_voters_and_student_nim.up.sql
+=== 026_refactor_voters_identity_tables.up.sql
+=== 027_placeholder_noop.up.sql
+=== 028_create_master_tables.up.sql
+=== 029_registration_tokens.up.sql
+=== 030_add_identity_edit_to_profile.up.sql
+=== 031_make_tps_checkin_qr_nullable.up.sql
+=== 032_add_app_settings.up.sql
+=== 033_add_semester_to_voters.up.sql
+=== 034_add_candidate_statuses.up.sql
+ERROR:  schema "myschema" does not exist
+ERROR:  schema "myschema" does not exist
+ERROR:  schema "myschema" does not exist
+ERROR:  schema "myschema" does not exist
+ERROR:  invalid input value for enum candidate_status: "DRAFT"
+ERROR:  schema "myschema" does not exist
+=== 035_add_candidate_soft_delete.up.sql
+=== 036_add_digital_signature_to_voter_status.up.sql
+=== 037_create_vote_stats_table.up.sql
+=== 038_rename_digital_signature_to_url.up.sql
+=== 039_add_digital_signature_url.up.sql

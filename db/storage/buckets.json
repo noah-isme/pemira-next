@@ -1,0 +1,34 @@
+{
+  "$comment": "Storage buckets of the target app: one source for the local stand-in (tests/e2e/support/supabase-stub.mjs) and for creating the real buckets in plan step 12. Limits follow the plan (logo 2 MB, candidate media 3 MB, signatures 50 KB, roll CSV 10 MB text/csv only). Step 12 creates the buckets from this file and corrects it if Supabase reports otherwise.",
+  "buckets": {
+    "media": {
+      "env": "SUPABASE_MEDIA_BUCKET",
+      "default": "pemira-media",
+      "public": true,
+      "fileSizeLimit": 3145728,
+      "allowedMimeTypes": ["image/png", "image/jpeg", "image/webp", "application/pdf"]
+    },
+    "branding": {
+      "env": "SUPABASE_BRANDING_BUCKET",
+      "default": "pemira-branding",
+      "public": true,
+      "fileSizeLimit": 2097152,
+      "allowedMimeTypes": ["image/png", "image/jpeg", "image/webp"]
+    },
+    "signatures": {
+      "env": "SUPABASE_SIGNATURE_BUCKET",
+      "default": "pemira-signatures",
+      "public": false,
+      "fileSizeLimit": 51200,
+      "allowedMimeTypes": ["image/png"]
+    },
+    "imports": {
+      "env": "SUPABASE_IMPORT_BUCKET",
+      "default": "pemira-imports",
+      "public": false,
+      "fileSizeLimit": 10485760,
+      "allowedMimeTypes": ["text/csv"]
+    }
+  },
+  "globalFileSizeLimit": 52428800
+}
