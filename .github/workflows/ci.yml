@@ -1,0 +1,122 @@
+name: ci
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    env:
+      # Dummy build-time values only; real secrets are never used in CI.
+      NEXT_PUBLIC_ELECTION_ID: ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      # No direct API fetch( in src/ outside src/utils/apiClient.ts (plan step 13).
+      - run: pnpm check:fetch
+      # The session travels only in httpOnly cookies: no Authorization header, no token parameter (plan step 16).
+      - run: pnpm check:tokens
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+
+  # Migration drift check (plan step 11): the migrations applied from empty to an in-memory PGlite
+  # (PostgreSQL 19) and to the target Docker image, normalised catalogs compared.
+  drift:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        # Target test image = the Supabase project's major version (17 is assumed until it is inspected). The oracle's is postgres:16.
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: pemira
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PEMIRA_DRIFT_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/pemira
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm db:drift
+      - run: pnpm test:schema:docker
+
+  # Integration suite on both engines. The PGlite leg uses no Docker at all; the Docker leg also runs the
+  # drift negative tests and the runner tests on Postgres.
+  integration:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [pglite, docker]
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: pemira
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PEMIRA_TEST_DB: ${{ matrix.engine }}
+      PEMIRA_TEST_DATABASE_URL: ${{ matrix.engine == 'docker' && 'postgresql://postgres:postgres@localhost:5432/pemira' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test:integration
+      # Route-registry sweep (plan step 13; gate of every later API step): no GET handler returns a
+      # per-candidate count for an open or an ended-but-unsealed election, for any role. Also part of the
+      # run above; repeated as its own step so the gate is visible in the job summary.
+      - name: Route-registry sweep (per-candidate counts)
+        run: pnpm test:sweep
+
+  # Contract comparison against the frozen goldens, on the TARGET schema (replaces the oracle baseline load).
+  contract:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: pemira_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/pemira_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Apply the target schema (role bootstrap + migrations)
+        run: pnpm db:migrate
+      - name: Load the target seed (tests/contract/seed/target.ts)
+        run: pnpm db:seed
+      - name: Every seeded id the goldens reference exists in the target seed
+        run: pnpm test:contract:seed-ids
+      - run: pnpm test:contract
