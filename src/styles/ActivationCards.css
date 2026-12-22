@@ -1,0 +1,82 @@
+.activation-print {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: auto;
+  background: #fff;
+  color: #000;
+}
+
+.activation-print-bar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0.75rem 1rem;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.activation-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 0.5rem;
+  padding: 1rem;
+}
+
+.activation-card {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.75rem;
+  border: 1px dashed #6b7280;
+  break-inside: avoid;
+}
+
+.activation-card svg {
+  flex: none;
+}
+
+.activation-card div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.activation-card code {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.activation-card small {
+  font-size: 0.65rem;
+  overflow-wrap: anywhere;
+}
+
+@media print {
+  body:has(> .activation-print) > *:not(.activation-print) {
+    display: none !important;
+  }
+
+  .activation-print {
+    position: static;
+    overflow: visible;
+  }
+
+  .activation-print-bar {
+    display: none;
+  }
+
+  .activation-cards {
+    display: block;
+    columns: 2;
+    padding: 0;
+  }
+
+  .activation-card {
+    margin-bottom: 0.5rem;
+  }
+}

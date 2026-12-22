@@ -1,0 +1,124 @@
+.voting-mode {
+  padding: 5rem 2rem;
+  background: linear-gradient(135deg, #f6f8fb 0%, #ffffff 100%);
+}
+
+.voting-mode-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.voting-mode .section-subtitle {
+  color: #475569;
+  margin: 0.35rem 0 0 0;
+}
+
+.mode-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3rem;
+  margin-top: 3rem;
+}
+
+.mode-card {
+  background: white;
+  padding: 3rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e2e8f0;
+  transition: all 0.3s ease, border-color 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.mode-card:hover {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+  transform: translateY(-8px);
+  border-color: #4338ca;
+}
+
+.disabled-mode {
+  opacity: 0.7;
+  box-shadow: none;
+}
+
+.mode-icon {
+  font-size: 3rem;
+  margin-bottom: 1.25rem;
+}
+
+.mode-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: #1a1a1a;
+}
+
+.mode-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.mode-list li {
+  padding: 0;
+  color: #4a5568;
+  line-height: 1.6;
+}
+
+.mode-badge {
+  margin: 0 0 0.75rem 0;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.mode-badge.active {
+  background: #ecfdf3;
+  color: #166534;
+}
+
+.mode-badge.inactive {
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.mode-card button {
+  margin-top: auto;
+}
+
+.mode-card button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.guide-link {
+  color: #4338ca;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.guide-link:hover {
+  text-decoration: underline;
+}
+
+.small-guide {
+  margin-top: 1.25rem;
+  display: inline-block;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+  .mode-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}

@@ -1,0 +1,275 @@
+.stages {
+  padding: 5rem 1.5rem;
+  background: #f8fafc;
+}
+
+.stages-container {
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+.flow-heading {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.stages .section-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 0.35rem;
+}
+
+.stages .section-subtitle {
+  color: #475569;
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.step-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  box-shadow: 0 16px 38px rgba(15, 23, 42, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.step-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  color: #4338ca;
+  background: #eef2ff;
+  border: 1px solid #e2e8f0;
+}
+
+.step-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.step-description {
+  margin: 0;
+  color: #475569;
+  line-height: 1.6;
+}
+
+.step-card:hover {
+  transform: translateY(-4px);
+  border-color: #cbd5ff;
+  box-shadow: 0 20px 46px rgba(15, 23, 42, 0.08);
+}
+
+.flow-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1.75rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+.flow-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.flow-badge {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #ffffff;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+}
+
+.flow-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 0.25rem 0;
+}
+
+.flow-desc {
+  margin: 0;
+  color: #475569;
+}
+
+.flow-sequence {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.flow-sequence-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.flow-step {
+  background: #eef2ff;
+  border: 1px solid #cbd5e1;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.flow-arrow {
+  color: #94a3b8;
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.flow-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.flow-list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  color: #0f172a;
+  line-height: 1.5;
+}
+
+.flow-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #667eea, #22c55e);
+  margin-top: 0.35rem;
+}
+
+.flow-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 1.1rem;
+}
+
+.flow-column {
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.flow-column-title {
+  font-weight: 800;
+  color: #1e293b;
+  margin: 0 0 0.5rem 0;
+}
+
+.flow-ending {
+  margin-top: 1rem;
+  font-weight: 800;
+  color: #0f172a;
+  text-align: right;
+}
+
+.flow-subsections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+.flow-subsection {
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 1rem;
+  border: 1px dashed #cbd5e1;
+}
+
+.flow-subtitle {
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 0.75rem 0;
+}
+
+.flow-data-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0 0 0.75rem 0;
+}
+
+.data-chip {
+  background: #ecfeff;
+  border: 1px solid #bae6fd;
+  color: #0f172a;
+  padding: 0.55rem 0.85rem;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.guide-hero {
+  background: linear-gradient(135deg, #eef2ff, #f8fafc);
+  padding: 5rem 1.5rem 3rem;
+}
+
+.guide-hero-container {
+  max-width: 1150px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.guide-hero h1 {
+  margin: 0 0 0.5rem 0;
+  font-size: 2rem;
+  color: #0f172a;
+}
+
+.guide-hero p {
+  margin: 0;
+  color: #475569;
+}
+
+.flow-desc {
+  color: #475569;
+}
+
+@media (max-width: 720px) {
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .flow-sequence {
+    gap: 0.55rem;
+  }
+
+  .flow-step {
+    font-size: 0.95rem;
+  }
+}

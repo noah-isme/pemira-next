@@ -1,0 +1,23 @@
+.seal-notice {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+  padding: 1rem 1.25rem;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  color: #1e3a8a;
+}
+
+.seal-notice p {
+  margin: 0.25rem 0 0 0;
+}
+
+.seal-notice-alert {
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #7f1d1d;
+}
