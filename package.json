@@ -44,7 +44,14 @@
     "access:check:remote": "node scripts/db/access-remote.mjs",
     "db:seed-admin:remote": "node --conditions=react-server --import tsx scripts/db/seed-admin-remote.mts",
     "test:pooler": "node --conditions=react-server --import tsx scripts/db/pooler-remote.mts",
-    "check:secrets": "node scripts/check-secrets.mjs"
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "rehearsal:prepare": "node --conditions=react-server --import tsx scripts/rehearsal/prepare.ts",
+    "rehearsal:run": "node --conditions=react-server --import tsx scripts/rehearsal/run.ts",
+    "rehearsal:load": "node --conditions=react-server --import tsx scripts/rehearsal/load.ts",
+    "rehearsal:verify": "node --conditions=react-server --import tsx scripts/rehearsal/verify.ts",
+    "rehearsal:clean-storage": "node --conditions=react-server --import tsx scripts/rehearsal/clean-storage.ts",
+    "rehearsal:report": "node --conditions=react-server --import tsx scripts/rehearsal/report.ts",
+    "rehearsal:local": "tsx scripts/rehearsal/local-stack.ts"
   },
   "dependencies": {
     "@vercel/functions": "^4.0.5",

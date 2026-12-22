@@ -21,6 +21,7 @@ import { resetVotes } from "../integration/support/voting";
 import { ballotsFrom, linkProbe, orderJoin, rowLockJoin, timestampJoin, transactionJoin, voted, voterSideTables } from "./lib/attacks";
 import { scoreAttack, seeded, shuffled, spearman, type Ballot, type Guess } from "./lib/score";
 import { CANDIDATES, ELECTION, scriptedElection, VOTERS } from "./lib/scripted";
+import { ballotIdentities, expectedFacts, sealedFacts, survivors } from "./lib/sealed";
 
 const { query } = await import("@/server/db");
 const { closeVoting } = await import("@/server/election/admin");
@@ -44,7 +45,7 @@ describe.skipIf(testDb().engine === "pglite")("stored data after sealing (Docker
     c = await connect();
     truth = await scriptedElection();
     exact = await oneCandidateEach();
-    before = new Set((await c.query("SELECT id::text AS a, token_hash AS b FROM votes")).rows.flatMap((r) => [r.a, r.b]));
+    before = new Set(await ballotIdentities(c));
     expect(before.size).toBe(2 * (VOTERS + 500 + 3)); // and the three of the seed's election 6
     // The attacker's first look, before the seal, sees everything.
     expect(scoreAttack(ballotsFrom(truth, await voted(c, ELECTION)), await orderJoin("ctid")(c, ELECTION), CANDIDATES).conditional.accuracy).toBe(1);
@@ -88,19 +89,9 @@ describe.skipIf(testDb().engine === "pglite")("stored data after sealing (Docker
     const sealed = (await c.query("SELECT id::int FROM elections WHERE sealed_at IS NOT NULL ORDER BY id")).rows.map((r) => r.id);
     expect(sealed).toEqual([ELECTION, exact.id]);
     for (const id of sealed) {
-      const [r] = (
-        await c.query(
-          `SELECT count(*)::int AS n, count(DISTINCT xmin::text)::int AS transactions, count(DISTINCT cast_at)::int AS times,
-                  bool_and(cast_at = date_trunc('day', cast_at AT TIME ZONE 'Asia/Jakarta') AT TIME ZONE 'Asia/Jakarta') AS midnight,
-                  count(DISTINCT id)::int AS ids, bool_and(token_hash ~ '^sl_[0-9a-f]{32}$') AS fresh,
-                  (SELECT count(*)::int FROM voter_status WHERE election_id = $1 AND has_voted) AS voted
-             FROM votes WHERE election_id = $1`,
-          [id],
-        )
-      ).rows;
-      expect(r).toEqual({ n: r.voted, transactions: 1, times: 1, midnight: true, ids: r.n, fresh: true, voted: r.voted });
-      const after = (await c.query("SELECT id::text AS a, token_hash AS b FROM votes WHERE election_id = $1", [id])).rows.flatMap((x) => [x.a, x.b]);
-      expect(after.filter((x) => before.has(x) || before.has(x.replace(/^sl_/, "bl_")))).toEqual([]);
+      const facts = await sealedFacts(c, id);
+      expect(facts).toEqual(expectedFacts(facts.voted));
+      expect(await survivors(c, id, before)).toEqual([]);
     }
   });
 

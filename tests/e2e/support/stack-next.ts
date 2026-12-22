@@ -24,7 +24,9 @@ export const ports = {
   next: Number(process.env.E2E_NEXTMODE_NEXT_PORT ?? 3107),
   storage: Number(process.env.E2E_NEXTMODE_STORAGE_PORT ?? 18088),
 };
-export const containerName = "pemira-next-pg-target-e2e";
+export const containerName = process.env.E2E_NEXTMODE_CONTAINER ?? "pemira-next-pg-target-e2e";
+/** The rehearsal (scripts/rehearsal/local-stack.ts) runs the same stack beside this one: without the seed, with its own limits. */
+const withSeed = process.env.E2E_NEXTMODE_EMPTY !== "1";
 export const TARGET_IMAGE = process.env.PEMIRA_TARGET_PG_IMAGE ?? "postgres:17";
 export const work = process.env.E2E_NEXTMODE_WORK ?? path.join(process.env.XDG_CACHE_HOME ?? path.join(os.homedir(), ".cache"), "pemira-next-e2e-nextmode");
 const stateFile = path.join(work, "state.json");
@@ -148,7 +150,7 @@ async function startDatabase() {
     const r = await migrate(db, { migrationsDir, rolesFile, applyLocalRoles: true, log: (m: string) => log(m) });
     log(`${TARGET_IMAGE} container ${containerName} on :${ports.pg}, ${r.applied.length} migration(s) applied`);
     try {
-      await runSeed(db, (m: string) => log(m));
+      if (withSeed) await runSeed(db, (m: string) => log(m));
     } catch (e) {
       if (!(e instanceof SeedMissingError)) throw e;
       log("target seed not present yet (plan step 13): the database has the schema only");
@@ -201,6 +203,7 @@ function nextEnv(): Env {
     AUTH_IDENTIFIER_LIMIT: "1000",
     AUTH_IP_LIMIT_PER_MINUTE: "900",
     AUTH_HASH_CAP_PER_MINUTE: "1000",
+    ...(JSON.parse(process.env.E2E_NEXTMODE_ENV ?? "{}") as Env),
   };
 }
 
