@@ -101,6 +101,24 @@ describe("the wire", () => {
     });
   });
 
+  it("renews a sign-in that is too old when a page asks for it, as a browser does, and only once", async () => {
+    const asked: string[] = [];
+    let renews = true;
+    await withServer((q, r) => {
+      asked.push(`${q.method} ${q.url}`);
+      if (q.url === "/api/v1/auth/refresh") return void r.writeHead(200, renews ? { "set-cookie": "a=new; Path=/" } : {}).end("{}");
+      if (q.headers.cookie?.includes("a=new")) return void r.end("page");
+      r.writeHead(303, { location: "/api/v1/auth/refresh?next=%2Fvoting" }).end();
+    }, async (origin) => {
+      const b = () => new Browser(wire(origin, new Budget(file())), "t", { a: "old" });
+      expect((await b().page("/voting")).status).toBe(200);
+      expect(asked).toEqual(["GET /voting", "POST /api/v1/auth/refresh", "GET /voting"]);
+      renews = false;
+      expect((await b().page("/voting")).status).toBe(303);
+      expect(asked).toHaveLength(6);
+    });
+  });
+
   it("does not count the wait for a free connection of its own as time without an answer", async () => {
     await withServer((_q, r) => void setTimeout(() => r.end("{}"), 300), async (origin) => {
       const one = new Wire(origin, null, new Budget(file()), new Metrics(path.join(dir, "metrics.jsonl")), 1);

@@ -217,7 +217,9 @@ export class Browser {
         await sleep(2 ** lost * 1000);
         continue;
       }
-      if (reply.status === 401 && !refreshed && this.jar.size > 0 && !o.without && !o.hash) {
+      // An API call answers 401 when the access token is too old; a page redirects to the refresh route (src/proxy.ts).
+      const tooOld = reply.status === 401 || (reply.status === 303 && String(reply.headers.location ?? "").includes("/api/v1/auth/refresh?"));
+      if (tooOld && !refreshed && this.jar.size > 0 && !o.without && !o.hash) {
         refreshed = true;
         if (await this.refresh()) continue;
       }
