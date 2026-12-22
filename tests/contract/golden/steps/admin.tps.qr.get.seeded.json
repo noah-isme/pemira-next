@@ -1,0 +1,20 @@
+{
+  "id": "admin.tps.qr.get.seeded",
+  "as": "admin",
+  "method": "GET",
+  "route": "/admin/tps/{tpsID}/qr",
+  "path": "/admin/tps/1/qr",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{active_qr,code,name,tps_id}",
+  "body": {
+    "tps_id": 1,
+    "code": "TPS-01",
+    "name": "TPS Contoh 1",
+    "active_qr": {
+      "id": 1,
+      "qr_token": "fixture-tps-qr-0001",
+      "created_at": "<ts>"
+    }
+  }
+}

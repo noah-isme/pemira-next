@@ -1,0 +1,33 @@
+{
+  "id": "admin.elections.summary.e6",
+  "as": "admin",
+  "method": "GET",
+  "route": "/admin/elections/{electionID}/summary",
+  "path": "/admin/elections/6/summary",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{candidates,current_phase,dpt,election_id,status,tps,votes}",
+  "body": {
+    "election_id": 6,
+    "status": "RECAP",
+    "current_phase": "RECAP",
+    "candidates": {
+      "total": 2,
+      "published": 0
+    },
+    "dpt": {
+      "total_voters": 3,
+      "online_voters": 2,
+      "tps_voters": 1
+    },
+    "tps": {
+      "total_tps": 1,
+      "active_tps": 0
+    },
+    "votes": {
+      "total_cast": 3,
+      "online_cast": 2,
+      "tps_cast": 1
+    }
+  }
+}

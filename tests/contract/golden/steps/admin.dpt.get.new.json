@@ -1,0 +1,29 @@
+{
+  "id": "admin.dpt.get.new",
+  "as": "admin",
+  "method": "GET",
+  "route": "/admin/elections/{electionID}/voters/{voterID}",
+  "path": "/admin/elections/1/voters/<id:3>",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{class_label,cohort_year,email,faculty_name,has_account,name,nim,semester,status,study_program_name,voter_id,voter_type}",
+  "body": {
+    "voter_id": "<id:5>",
+    "nim": "2000000201",
+    "name": "Mahasiswa Tambahan Admin",
+    "faculty_name": "Fakultas Contoh Teknik",
+    "study_program_name": "Teknik Contoh Informatika",
+    "semester": "1",
+    "class_label": "1",
+    "cohort_year": 2024,
+    "email": "2000000201@example.test",
+    "has_account": false,
+    "voter_type": "STUDENT",
+    "status": {
+      "is_eligible": true,
+      "has_voted": false,
+      "voting_method": "ONLINE",
+      "last_vote_channel": "ONLINE"
+    }
+  }
+}

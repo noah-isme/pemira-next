@@ -1,0 +1,14 @@
+{
+  "id": "elections.phases.missing",
+  "as": null,
+  "method": "GET",
+  "route": "/elections/{electionID}/phases",
+  "path": "/elections/999/phases",
+  "status": 404,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "ELECTION_NOT_FOUND",
+    "message": "Pemilu tidak ditemukan."
+  }
+}

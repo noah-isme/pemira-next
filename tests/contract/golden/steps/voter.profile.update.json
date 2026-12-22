@@ -1,0 +1,20 @@
+{
+  "id": "voter.profile.update",
+  "as": "studentA",
+  "method": "PUT",
+  "route": "/voters/me/profile",
+  "path": "/voters/me/profile",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "success{data}",
+  "body": {
+    "data": {
+      "message": "Profil berhasil diperbarui",
+      "success": true,
+      "updated_fields": [
+        "email",
+        "phone"
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "admin.elections.list.operator",
+  "as": "operator",
+  "method": "GET",
+  "route": "/admin/elections",
+  "path": "/admin/elections",
+  "status": 403,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "FORBIDDEN",
+    "message": "Akses ditolak. Hanya untuk admin."
+  }
+}

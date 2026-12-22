@@ -1,0 +1,29 @@
+{
+  "id": "auth.login.studentB",
+  "as": null,
+  "method": "POST",
+  "route": "/auth/login",
+  "path": "/auth/login",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{access_token,expires_in,refresh_token,token_type,user}",
+  "body": {
+    "access_token": "<jwt>",
+    "refresh_token": "<b64>=",
+    "token_type": "Bearer",
+    "expires_in": 86400,
+    "user": {
+      "id": 4,
+      "username": "2000000002",
+      "role": "STUDENT",
+      "voter_id": 2,
+      "profile": {
+        "name": "Mahasiswa Contoh Dua",
+        "faculty_name": "Fakultas Contoh Ekonomi",
+        "study_program_name": "Manajemen Contoh",
+        "cohort_year": 2023,
+        "class_label": "B"
+      }
+    }
+  }
+}

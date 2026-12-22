@@ -1,0 +1,14 @@
+{
+  "id": "admin.elections.close.scratch.again",
+  "as": "admin",
+  "method": "POST",
+  "route": "/admin/elections/{electionID}/actions/close-voting",
+  "path": "/admin/elections/<id:1>/actions/close-voting",
+  "status": 400,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "ELECTION_ALREADY_CLOSED",
+    "message": "Pemilu sudah ditutup."
+  }
+}

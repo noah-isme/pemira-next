@@ -1,0 +1,19 @@
+{
+  "id": "admin.branding.logo.delete.primary",
+  "as": "admin",
+  "method": "DELETE",
+  "route": "/admin/elections/{electionID}/branding/logo/{slot}",
+  "path": "/admin/elections/1/branding/logo/primary",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{primary_logo_id,secondary_logo_id,updated_at,updated_by}",
+  "body": {
+    "primary_logo_id": null,
+    "secondary_logo_id": null,
+    "updated_at": "<ts>",
+    "updated_by": {
+      "id": 1,
+      "username": "admin.fixture"
+    }
+  }
+}

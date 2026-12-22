@@ -1,0 +1,54 @@
+{
+  "id": "admin.candidates.qr.generate.new",
+  "as": "admin",
+  "method": "POST",
+  "route": "/admin/elections/{electionID}/candidates/{candidateID}/qr/generate",
+  "path": "/admin/elections/1/candidates/<id:1>/qr/generate",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{cohort_year,election_id,faculty_name,id,long_bio,main_programs,media,missions,name,number,photo_url,qr_code,short_bio,social_links,stats,status,study_program_name,tagline,vision}",
+  "body": {
+    "id": "<id:1>",
+    "election_id": 1,
+    "number": 4,
+    "name": "Calon Empat (ubah)",
+    "photo_url": "",
+    "short_bio": "Bio singkat",
+    "long_bio": "Bio panjang",
+    "tagline": "Tagline uji",
+    "faculty_name": "Fakultas Contoh Teknik",
+    "study_program_name": "Teknik Contoh Informatika",
+    "cohort_year": 2023,
+    "vision": "Visi diubah",
+    "missions": [
+      "Misi baru"
+    ],
+    "main_programs": [
+      {
+        "title": "Program 1",
+        "description": "Deskripsi program",
+        "category": ""
+      }
+    ],
+    "media": {},
+    "social_links": [
+      {
+        "platform": "instagram",
+        "url": "https://instagram.example.test/calon4"
+      }
+    ],
+    "status": "APPROVED",
+    "stats": {
+      "total_votes": 0,
+      "percentage": 0
+    },
+    "qr_code": {
+      "id": "<id:4>",
+      "token": "CAND<id:1>-<rand:12>",
+      "url": "https://pemira.local/ballot-qr/CAND<id:1>-<rand:12>",
+      "payload": "PEMIRA-UNIWA|E:1|C:1000|V:2",
+      "version": 2,
+      "is_active": true
+    }
+  }
+}

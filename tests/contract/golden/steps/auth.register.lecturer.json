@@ -1,0 +1,27 @@
+{
+  "id": "auth.register.lecturer",
+  "as": null,
+  "method": "POST",
+  "route": "/auth/register/lecturer-staff",
+  "path": "/auth/register/lecturer-staff",
+  "status": 201,
+  "contentType": "application/json",
+  "envelope": "other{message,user,voting_mode}",
+  "body": {
+    "message": "Registrasi berhasil.",
+    "user": {
+      "id": "<id:2>",
+      "username": "9000000101",
+      "role": "LECTURER",
+      "voter_id": "<id:2>",
+      "lecturer_id": "<id:1>",
+      "profile": {
+        "name": "Dosen Daftar Baru",
+        "faculty_name": "Fakultas Contoh Teknik",
+        "department_name": "Teknik Contoh Informatika",
+        "position": "Lektor"
+      }
+    },
+    "voting_mode": "ONLINE"
+  }
+}

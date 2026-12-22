@@ -1,0 +1,16 @@
+{
+  "id": "admin.candidates.media.upload.c2.kept",
+  "as": "admin",
+  "method": "POST",
+  "route": "/admin/candidates/{candidateID}/media",
+  "path": "/admin/candidates/2/media",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{content_type,id,size,slot}",
+  "body": {
+    "content_type": "image/png",
+    "id": "<uuid:3>",
+    "size": 70,
+    "slot": "photo_extra"
+  }
+}

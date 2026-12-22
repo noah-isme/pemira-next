@@ -1,0 +1,14 @@
+{
+  "id": "tps-panel.checkin.manual.studentE.again",
+  "as": "operator",
+  "method": "POST",
+  "route": "/admin/elections/{electionID}/tps/{tpsID}/checkin/manual",
+  "path": "/admin/elections/1/tps/1/checkin/manual",
+  "status": 400,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "CHECKIN_EXISTS",
+    "message": "Pemilih sudah memiliki check-in aktif."
+  }
+}

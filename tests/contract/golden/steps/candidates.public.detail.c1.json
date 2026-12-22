@@ -1,0 +1,37 @@
+{
+  "id": "candidates.public.detail.c1",
+  "as": null,
+  "method": "GET",
+  "route": "/elections/{electionID}/candidates/{candidateID}",
+  "path": "/elections/1/candidates/1",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "success{data}",
+  "body": {
+    "data": {
+      "id": 1,
+      "election_id": 1,
+      "number": 1,
+      "name": "Calon Satu - Wakil Satu",
+      "photo_url": "local-fixture/candidates/1.png",
+      "short_bio": "Bio contoh",
+      "long_bio": "",
+      "tagline": "",
+      "faculty_name": "Fakultas Contoh Teknik",
+      "study_program_name": "Teknik Contoh Informatika",
+      "cohort_year": 2022,
+      "vision": "Visi contoh satu",
+      "missions": [
+        "Misi contoh A"
+      ],
+      "main_programs": [],
+      "media": {},
+      "social_links": [],
+      "status": "PUBLISHED",
+      "stats": {
+        "total_votes": 0,
+        "percentage": 0
+      }
+    }
+  }
+}

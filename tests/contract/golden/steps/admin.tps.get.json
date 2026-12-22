@@ -1,0 +1,26 @@
+{
+  "id": "admin.tps.get",
+  "as": "admin",
+  "method": "GET",
+  "route": "/admin/tps/{tpsID}",
+  "path": "/admin/tps/<id:1>?election_id=1",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{capacity,close_time,code,created_at,has_active_qr,id,is_active,location,name,notes,open_time,pic_name,pic_phone,updated_at}",
+  "body": {
+    "id": "<id:1>",
+    "code": "TPS-09",
+    "name": "TPS Skenario",
+    "location": "Gedung Uji",
+    "capacity": 150,
+    "is_active": true,
+    "open_time": "08:00:00",
+    "close_time": "16:00:00",
+    "pic_name": "PIC Uji",
+    "pic_phone": "080000000009",
+    "notes": "catatan uji",
+    "has_active_qr": false,
+    "created_at": "<ts>",
+    "updated_at": "<ts>"
+  }
+}

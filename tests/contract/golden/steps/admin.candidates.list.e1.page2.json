@@ -1,0 +1,45 @@
+{
+  "id": "admin.candidates.list.e1.page2",
+  "as": "admin",
+  "method": "GET",
+  "route": "/admin/elections/{electionID}/candidates",
+  "path": "/admin/elections/1/candidates?page=2&limit=2",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{items,pagination}",
+  "body": {
+    "items": [
+      {
+        "id": 3,
+        "election_id": 1,
+        "number": 3,
+        "name": "Calon Tiga (draf)",
+        "photo_url": "local-fixture/candidates/3.png",
+        "short_bio": "Bio contoh",
+        "long_bio": "",
+        "tagline": "",
+        "faculty_name": "Fakultas Contoh Teknik",
+        "study_program_name": "Sistem Contoh Informasi",
+        "cohort_year": 2023,
+        "vision": "Visi contoh tiga",
+        "missions": [
+          "Misi contoh C"
+        ],
+        "main_programs": [],
+        "media": {},
+        "social_links": [],
+        "status": "DRAFT",
+        "stats": {
+          "total_votes": 0,
+          "percentage": 0
+        }
+      }
+    ],
+    "pagination": {
+      "page": 2,
+      "limit": 2,
+      "total_items": 3,
+      "total_pages": 2
+    }
+  }
+}

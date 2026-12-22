@@ -1,0 +1,14 @@
+{
+  "id": "admin.candidates.create.duplicate-number",
+  "as": "admin",
+  "method": "POST",
+  "route": "/admin/elections/{electionID}/candidates",
+  "path": "/admin/elections/1/candidates",
+  "status": 409,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "CANDIDATE_NUMBER_TAKEN",
+    "message": "Nomor kandidat sudah digunakan di pemilu ini."
+  }
+}

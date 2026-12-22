@@ -1,0 +1,21 @@
+{
+  "id": "admin.elections.open.scratch",
+  "as": "admin",
+  "method": "POST",
+  "route": "/admin/elections/{electionID}/actions/open-voting",
+  "path": "/admin/elections/<id:1>/actions/open-voting",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "success{data,success}",
+  "body": {
+    "data": {
+      "current_phase": "VOTING",
+      "id": "<id:1>",
+      "status": "VOTING_OPEN",
+      "voting_window": {
+        "start_at": "<ts>"
+      }
+    },
+    "success": true
+  }
+}

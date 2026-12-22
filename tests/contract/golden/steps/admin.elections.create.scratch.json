@@ -1,0 +1,26 @@
+{
+  "id": "admin.elections.create.scratch",
+  "as": "admin",
+  "method": "POST",
+  "route": "/admin/elections",
+  "path": "/admin/elections",
+  "status": 201,
+  "contentType": "application/json",
+  "envelope": "other{academic_year,code,created_at,current_phase,id,name,online_enabled,slug,status,tps_enabled,tps_require_ballot_qr,tps_require_checkin,updated_at,year}",
+  "body": {
+    "id": "<id:1>",
+    "year": 2027,
+    "name": "Pemira Skenario Uji",
+    "code": "pemira-skenario-uji",
+    "slug": "pemira-skenario-uji",
+    "academic_year": "2026/2027",
+    "status": "DRAFT",
+    "current_phase": "DRAFT",
+    "online_enabled": true,
+    "tps_enabled": true,
+    "tps_require_checkin": true,
+    "tps_require_ballot_qr": true,
+    "created_at": "<ts>",
+    "updated_at": "<ts>"
+  }
+}

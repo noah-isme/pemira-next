@@ -1,0 +1,14 @@
+{
+  "id": "voting.online.cast.studentA.again",
+  "as": "studentA",
+  "method": "POST",
+  "route": "/voting/online/cast",
+  "path": "/voting/online/cast",
+  "status": 409,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "ALREADY_VOTED",
+    "message": "Anda sudah memberikan suara pada pemilu ini."
+  }
+}

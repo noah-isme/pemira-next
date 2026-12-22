@@ -1,0 +1,14 @@
+{
+  "id": "admin.elections.archive.scratch.again",
+  "as": "admin",
+  "method": "POST",
+  "route": "/admin/elections/{electionID}/actions/archive",
+  "path": "/admin/elections/<id:1>/actions/archive",
+  "status": 400,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "ELECTION_ALREADY_ARCHIVED",
+    "message": "Pemilu sudah diarsipkan."
+  }
+}

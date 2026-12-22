@@ -1,0 +1,25 @@
+{
+  "id": "admin.tps.activity.tps1",
+  "as": "admin",
+  "method": "GET",
+  "route": "/admin/elections/{electionID}/tps/{tpsID}/activity",
+  "path": "/admin/elections/1/tps/1/activity",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "success{data}",
+  "body": {
+    "data": {
+      "checkins_today": 3,
+      "voted": 0,
+      "not_voted": 1,
+      "timeline": [
+        {
+          "hour": "<ts>",
+          "checkins": 3,
+          "approved": 3,
+          "voted": 0
+        }
+      ]
+    }
+  }
+}

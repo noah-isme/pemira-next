@@ -1,0 +1,14 @@
+{
+  "id": "voter.profile.update.invalid-email",
+  "as": "studentA",
+  "method": "PUT",
+  "route": "/voters/me/profile",
+  "path": "/voters/me/profile",
+  "status": 400,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "INVALID_EMAIL",
+    "message": "Format email tidak valid."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "admin.tps.operators.delete.again",
+  "as": "admin",
+  "method": "DELETE",
+  "route": "/admin/elections/{electionID}/tps/{tpsID}/operators/{userID}",
+  "path": "/admin/elections/1/tps/<id:1>/operators/<id:6>",
+  "status": 404,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "OPERATOR_NOT_FOUND",
+    "message": "Operator tidak ditemukan"
+  }
+}

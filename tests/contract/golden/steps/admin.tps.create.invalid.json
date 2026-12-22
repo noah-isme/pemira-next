@@ -1,0 +1,14 @@
+{
+  "id": "admin.tps.create.invalid",
+  "as": "admin",
+  "method": "POST",
+  "route": "/admin/tps",
+  "path": "/admin/tps",
+  "status": 422,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "VALIDATION_ERROR",
+    "message": "code, name, dan location wajib diisi."
+  }
+}

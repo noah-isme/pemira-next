@@ -1,0 +1,14 @@
+{
+  "id": "admin.elections.close.not-open",
+  "as": "admin",
+  "method": "POST",
+  "route": "/admin/elections/{electionID}/actions/close-voting",
+  "path": "/admin/elections/2/actions/close-voting",
+  "status": 400,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "ELECTION_NOT_OPEN",
+    "message": "Pemilu tidak dalam status voting terbuka."
+  }
+}

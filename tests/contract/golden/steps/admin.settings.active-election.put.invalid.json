@@ -1,0 +1,14 @@
+{
+  "id": "admin.settings.active-election.put.invalid",
+  "as": "admin",
+  "method": "PUT",
+  "route": "/admin/settings/active-election",
+  "path": "/admin/settings/active-election",
+  "status": 422,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "VALIDATION_ERROR",
+    "message": "election_id harus lebih dari 0."
+  }
+}

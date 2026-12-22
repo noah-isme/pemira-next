@@ -1,0 +1,25 @@
+{
+  "id": "tps-panel.dashboard.admin",
+  "as": "admin",
+  "method": "GET",
+  "route": "/admin/elections/{electionID}/tps/{tpsID}/dashboard",
+  "path": "/admin/elections/1/tps/2/dashboard",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{election_id,stats,status,tps}",
+  "body": {
+    "election_id": 1,
+    "tps": {
+      "id": 2,
+      "code": "TPS-02",
+      "name": "TPS Contoh 2"
+    },
+    "status": "OPEN",
+    "stats": {
+      "total_registered_tps_voters": 8,
+      "total_checked_in": 0,
+      "total_voted": 0,
+      "total_not_voted": 8
+    }
+  }
+}

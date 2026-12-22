@@ -1,0 +1,15 @@
+{
+  "id": "admin.tps.operators.delete",
+  "as": "admin",
+  "method": "DELETE",
+  "route": "/admin/elections/{electionID}/tps/{tpsID}/operators/{userID}",
+  "path": "/admin/elections/1/tps/<id:1>/operators/<id:6>",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "success{data}",
+  "body": {
+    "data": {
+      "user_id": "<id:6>"
+    }
+  }
+}

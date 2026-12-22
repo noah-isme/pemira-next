@@ -1,0 +1,13 @@
+{
+  "id": "auth.logout.admin",
+  "as": "admin",
+  "method": "POST",
+  "route": "/auth/logout",
+  "path": "/auth/logout",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{message}",
+  "body": {
+    "message": "Logged out successfully."
+  }
+}

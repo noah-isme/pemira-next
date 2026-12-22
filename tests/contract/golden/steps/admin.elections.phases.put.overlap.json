@@ -1,0 +1,14 @@
+{
+  "id": "admin.elections.phases.put.overlap",
+  "as": "admin",
+  "method": "PUT",
+  "route": "/admin/elections/{electionID}/phases",
+  "path": "/admin/elections/<id:4>/phases",
+  "status": 400,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "PHASE_TIME_CONFLICT",
+    "message": "Rentang waktu tahapan bertabrakan."
+  }
+}

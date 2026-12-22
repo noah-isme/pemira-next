@@ -1,0 +1,27 @@
+{
+  "id": "admin.elections.settings.mode.put.scratch2",
+  "as": "admin",
+  "method": "PUT",
+  "route": "/admin/elections/{electionID}/settings/mode",
+  "path": "/admin/elections/<id:4>/settings/mode",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "success{data,success}",
+  "body": {
+    "data": {
+      "election_id": "<id:4>",
+      "online_enabled": true,
+      "tps_enabled": true,
+      "online_settings": {
+        "login_url": "https://pemira.example.test/login",
+        "max_sessions_per_voter": 1
+      },
+      "tps_settings": {
+        "require_checkin": true,
+        "require_ballot_qr": false
+      },
+      "updated_at": "<ts>"
+    },
+    "success": true
+  }
+}

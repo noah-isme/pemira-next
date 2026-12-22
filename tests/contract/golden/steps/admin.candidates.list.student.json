@@ -1,0 +1,14 @@
+{
+  "id": "admin.candidates.list.student",
+  "as": "studentC",
+  "method": "GET",
+  "route": "/admin/elections/{electionID}/candidates",
+  "path": "/admin/elections/1/candidates",
+  "status": 403,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "FORBIDDEN",
+    "message": "Akses ditolak. Hanya untuk admin."
+  }
+}

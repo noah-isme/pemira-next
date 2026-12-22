@@ -1,0 +1,17 @@
+{
+  "id": "auth.me.studentC.after-blacklist",
+  "as": "studentC",
+  "method": "GET",
+  "route": "/auth/me",
+  "path": "/auth/me",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{id,profile,role,username,voter_id}",
+  "body": {
+    "id": 6,
+    "username": "2000000004",
+    "role": "STUDENT",
+    "voter_id": 4,
+    "profile": {}
+  }
+}

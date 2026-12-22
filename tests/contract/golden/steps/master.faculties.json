@@ -1,0 +1,28 @@
+{
+  "id": "master.faculties",
+  "as": null,
+  "method": "GET",
+  "route": "/master/faculties",
+  "path": "/master/faculties",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "success{data}",
+  "body": {
+    "data": [
+      {
+        "id": 2,
+        "code": "FEB",
+        "name": "Fakultas Contoh Ekonomi",
+        "created_at": "<ts>",
+        "updated_at": "<ts>"
+      },
+      {
+        "id": 1,
+        "code": "FT",
+        "name": "Fakultas Contoh Teknik",
+        "created_at": "<ts>",
+        "updated_at": "<ts>"
+      }
+    ]
+  }
+}

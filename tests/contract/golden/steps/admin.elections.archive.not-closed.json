@@ -1,0 +1,14 @@
+{
+  "id": "admin.elections.archive.not-closed",
+  "as": "admin",
+  "method": "POST",
+  "route": "/admin/elections/{electionID}/actions/archive",
+  "path": "/admin/elections/2/actions/archive",
+  "status": 400,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "ELECTION_NOT_CLOSABLE",
+    "message": "Pemilu belum bisa diarsipkan."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "tps-panel.checkin.reject.broken",
+  "as": "operator",
+  "method": "POST",
+  "route": "/admin/elections/{electionID}/tps/{tpsID}/checkins/{checkinID}/reject",
+  "path": "/admin/elections/1/tps/1/checkins/<id:4>/reject",
+  "status": 404,
+  "contentType": "text/plain",
+  "envelope": "non-object",
+  "body": {
+    "text": "404 page not found\n"
+  }
+}

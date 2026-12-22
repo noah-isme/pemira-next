@@ -1,0 +1,13 @@
+{
+  "id": "admin.settings.active-election.get",
+  "as": "admin",
+  "method": "GET",
+  "route": "/admin/settings/active-election",
+  "path": "/admin/settings/active-election",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{active_election_id}",
+  "body": {
+    "active_election_id": 1
+  }
+}

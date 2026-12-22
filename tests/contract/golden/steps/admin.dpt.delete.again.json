@@ -1,0 +1,14 @@
+{
+  "id": "admin.dpt.delete.again",
+  "as": "admin",
+  "method": "DELETE",
+  "route": "/admin/elections/{electionID}/voters/{voterID}",
+  "path": "/admin/elections/1/voters/5",
+  "status": 404,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "VOTER_NOT_FOUND",
+    "message": "Pemilih tidak ditemukan."
+  }
+}

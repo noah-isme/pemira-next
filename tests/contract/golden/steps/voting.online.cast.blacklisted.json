@@ -1,0 +1,13 @@
+{
+  "id": "voting.online.cast.blacklisted",
+  "as": "studentC",
+  "method": "POST",
+  "route": "/voting/online/cast",
+  "path": "/voting/online/cast",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{message}",
+  "body": {
+    "message": "Suara online berhasil direkam."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "auth.me.lecturer",
+  "as": "lecturer",
+  "method": "GET",
+  "route": "/auth/me",
+  "path": "/auth/me",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{id,profile,role,username,voter_id}",
+  "body": {
+    "id": 5,
+    "username": "9000000001",
+    "role": "LECTURER",
+    "voter_id": 3,
+    "profile": {}
+  }
+}

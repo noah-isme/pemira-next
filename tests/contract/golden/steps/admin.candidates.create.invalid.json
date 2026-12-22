@@ -1,0 +1,14 @@
+{
+  "id": "admin.candidates.create.invalid",
+  "as": "admin",
+  "method": "POST",
+  "route": "/admin/elections/{electionID}/candidates",
+  "path": "/admin/elections/1/candidates",
+  "status": 422,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "VALIDATION_ERROR",
+    "message": "number dan name wajib diisi."
+  }
+}

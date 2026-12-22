@@ -1,0 +1,22 @@
+{
+  "id": "admin.dpt.upsert.existing",
+  "as": "admin",
+  "method": "POST",
+  "route": "/admin/elections/{electionID}/voters",
+  "path": "/admin/elections/1/voters",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "success{data}",
+  "body": {
+    "data": {
+      "voter_id": 4,
+      "election_voter_id": 4,
+      "status": "VERIFIED",
+      "voting_method": "TPS",
+      "tps_id": 1,
+      "created_voter": false,
+      "created_election_voter": false,
+      "duplicate_in_election": false
+    }
+  }
+}

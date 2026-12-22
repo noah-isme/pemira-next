@@ -1,0 +1,14 @@
+{
+  "id": "admin.elections.list.anon",
+  "as": null,
+  "method": "GET",
+  "route": "/admin/elections",
+  "path": "/admin/elections",
+  "status": 401,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "UNAUTHORIZED",
+    "message": "Missing authorization header."
+  }
+}

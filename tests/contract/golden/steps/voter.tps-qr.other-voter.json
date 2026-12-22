@@ -1,0 +1,14 @@
+{
+  "id": "voter.tps-qr.other-voter",
+  "as": "studentA",
+  "method": "GET",
+  "route": "/voters/{voterID}/tps/qr",
+  "path": "/voters/2/tps/qr?election_id=1",
+  "status": 403,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "VOTER_NOT_ELIGIBLE",
+    "message": "Anda tidak terdaftar sebagai pemilih pada pemilu ini."
+  }
+}

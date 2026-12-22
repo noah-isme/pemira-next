@@ -1,0 +1,15 @@
+{
+  "id": "admin.settings.active-election.put",
+  "as": "admin",
+  "method": "PUT",
+  "route": "/admin/settings/active-election",
+  "path": "/admin/settings/active-election",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{active_election_id,message,success}",
+  "body": {
+    "active_election_id": 1,
+    "message": "Active election berhasil diupdate",
+    "success": true
+  }
+}

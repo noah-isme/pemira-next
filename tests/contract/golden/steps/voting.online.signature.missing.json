@@ -1,0 +1,14 @@
+{
+  "id": "voting.online.signature.missing",
+  "as": "studentA",
+  "method": "POST",
+  "route": "/voting/online/signature",
+  "path": "/voting/online/signature",
+  "status": 422,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "VALIDATION_ERROR",
+    "message": "election_id dan signature wajib diisi."
+  }
+}

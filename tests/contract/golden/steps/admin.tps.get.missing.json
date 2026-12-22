@@ -1,0 +1,14 @@
+{
+  "id": "admin.tps.get.missing",
+  "as": "admin",
+  "method": "GET",
+  "route": "/admin/tps/{tpsID}",
+  "path": "/admin/tps/999?election_id=1",
+  "status": 404,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "TPS_NOT_FOUND",
+    "message": "TPS tidak ditemukan."
+  }
+}

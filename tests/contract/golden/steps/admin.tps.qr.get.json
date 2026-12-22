@@ -1,0 +1,15 @@
+{
+  "id": "admin.tps.qr.get",
+  "as": "admin",
+  "method": "GET",
+  "route": "/admin/tps/{tpsID}/qr",
+  "path": "/admin/tps/<id:1>/qr",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{code,name,tps_id}",
+  "body": {
+    "tps_id": "<id:1>",
+    "code": "TPS-09",
+    "name": "TPS Skenario (ubah)"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "admin.tps.operators.create.duplicate",
+  "as": "admin",
+  "method": "POST",
+  "route": "/admin/elections/{electionID}/tps/{tpsID}/operators",
+  "path": "/admin/elections/1/tps/<id:1>/operators",
+  "status": 409,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "OPERATOR_EXISTS",
+    "message": "Operator sudah ada"
+  }
+}

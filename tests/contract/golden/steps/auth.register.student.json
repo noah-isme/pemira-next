@@ -1,0 +1,26 @@
+{
+  "id": "auth.register.student",
+  "as": null,
+  "method": "POST",
+  "route": "/auth/register/student",
+  "path": "/auth/register/student",
+  "status": 201,
+  "contentType": "application/json",
+  "envelope": "other{message,user,voting_mode}",
+  "body": {
+    "message": "Registrasi mahasiswa berhasil.",
+    "user": {
+      "id": "<id:1>",
+      "username": "2000000101",
+      "role": "STUDENT",
+      "voter_id": "<id:1>",
+      "profile": {
+        "name": "Mahasiswa Daftar Baru",
+        "faculty_name": "Fakultas Contoh Teknik",
+        "study_program_name": "Teknik Contoh Informatika",
+        "semester": "3"
+      }
+    },
+    "voting_mode": "ONLINE"
+  }
+}

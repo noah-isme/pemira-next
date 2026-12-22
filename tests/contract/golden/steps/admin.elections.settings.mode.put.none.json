@@ -1,0 +1,14 @@
+{
+  "id": "admin.elections.settings.mode.put.none",
+  "as": "admin",
+  "method": "PUT",
+  "route": "/admin/elections/{electionID}/settings/mode",
+  "path": "/admin/elections/<id:4>/settings/mode",
+  "status": 400,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "INVALID_MODE_COMBINATION",
+    "message": "online_enabled dan tps_enabled tidak boleh keduanya false."
+  }
+}

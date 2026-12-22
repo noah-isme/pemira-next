@@ -1,0 +1,14 @@
+{
+  "id": "admin.elections.create.invalid",
+  "as": "admin",
+  "method": "POST",
+  "route": "/admin/elections",
+  "path": "/admin/elections",
+  "status": 422,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "VALIDATION_ERROR",
+    "message": "year, name, dan slug wajib diisi."
+  }
+}

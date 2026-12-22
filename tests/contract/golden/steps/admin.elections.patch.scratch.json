@@ -1,0 +1,23 @@
+{
+  "id": "admin.elections.patch.scratch",
+  "as": "admin",
+  "method": "PATCH",
+  "route": "/admin/elections/{electionID}",
+  "path": "/admin/elections/<id:1>",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "success{data,success}",
+  "body": {
+    "data": {
+      "academic_year": "2027/2028",
+      "code": "SKN-UJI",
+      "description": "Deskripsi uji",
+      "id": "<id:1>",
+      "name": "Pemira Skenario Uji (ubah)",
+      "slug": "pemira-skenario-uji",
+      "status": "DRAFT",
+      "year": 2027
+    },
+    "success": true
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "meta.faculties-programs",
+  "as": null,
+  "method": "GET",
+  "route": "/meta/faculties-programs",
+  "path": "/meta/faculties-programs",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{faculties}",
+  "body": {
+    "faculties": [
+      {
+        "faculty": "Fakultas Contoh Ekonomi",
+        "programs": [
+          "S1 Manajemen Contoh"
+        ]
+      },
+      {
+        "faculty": "Fakultas Contoh Teknik",
+        "programs": [
+          "S1 Sistem Contoh Informasi",
+          "S1 Teknik Contoh Informatika"
+        ]
+      }
+    ]
+  }
+}

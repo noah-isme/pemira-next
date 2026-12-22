@@ -1,0 +1,29 @@
+{
+  "id": "auth.login.studentA",
+  "as": null,
+  "method": "POST",
+  "route": "/auth/login",
+  "path": "/auth/login",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{access_token,expires_in,refresh_token,token_type,user}",
+  "body": {
+    "access_token": "<jwt>",
+    "refresh_token": "<b64>=",
+    "token_type": "Bearer",
+    "expires_in": 86400,
+    "user": {
+      "id": 3,
+      "username": "2000000001",
+      "role": "STUDENT",
+      "voter_id": 1,
+      "profile": {
+        "name": "Mahasiswa Contoh Satu",
+        "faculty_name": "Fakultas Contoh Teknik",
+        "study_program_name": "Teknik Contoh Informatika",
+        "cohort_year": 2022,
+        "class_label": "A"
+      }
+    }
+  }
+}

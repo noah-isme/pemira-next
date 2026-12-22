@@ -1,0 +1,14 @@
+{
+  "id": "admin.candidates.media.get.missing",
+  "as": "admin",
+  "method": "GET",
+  "route": "/admin/candidates/{candidateID}/media/{mediaID}",
+  "path": "/admin/candidates/<id:1>/media/<b64>",
+  "status": 404,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "MEDIA_NOT_FOUND",
+    "message": "Media kandidat tidak ditemukan."
+  }
+}

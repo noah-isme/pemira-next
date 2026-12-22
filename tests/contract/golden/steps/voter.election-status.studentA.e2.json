@@ -1,0 +1,14 @@
+{
+  "id": "voter.election-status.studentA.e2",
+  "as": "studentA",
+  "method": "GET",
+  "route": "/voters/me/elections/{electionID}/status",
+  "path": "/voters/me/elections/2/status",
+  "status": 404,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "NOT_FOUND",
+    "message": "Belum terdaftar di pemilu ini"
+  }
+}

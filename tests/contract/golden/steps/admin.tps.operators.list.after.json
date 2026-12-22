@@ -1,0 +1,23 @@
+{
+  "id": "admin.tps.operators.list.after",
+  "as": "admin",
+  "method": "GET",
+  "route": "/admin/elections/{electionID}/tps/{tpsID}/operators",
+  "path": "/admin/elections/1/tps/<id:1>/operators",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "success{data}",
+  "body": {
+    "data": {
+      "items": [
+        {
+          "ID": "<id:6>",
+          "Username": "operator.tps9",
+          "Name": "Operator TPS Sembilan",
+          "TPSID": "<id:1>",
+          "Email": "operator9@example.test"
+        }
+      ]
+    }
+  }
+}

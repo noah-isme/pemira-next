@@ -1,0 +1,51 @@
+{
+  "id": "admin.elections.get.scratch",
+  "as": "admin",
+  "method": "GET",
+  "route": "/admin/elections/{electionID}",
+  "path": "/admin/elections/<id:1>",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{academic_year,code,created_at,current_phase,id,name,online_enabled,phases,slug,status,tps_enabled,updated_at,voting_window,year}",
+  "body": {
+    "id": "<id:1>",
+    "year": 2027,
+    "code": "pemira-skenario-uji",
+    "slug": "pemira-skenario-uji",
+    "name": "Pemira Skenario Uji",
+    "academic_year": "2026/2027",
+    "status": "DRAFT",
+    "current_phase": "DRAFT",
+    "online_enabled": true,
+    "tps_enabled": true,
+    "voting_window": {},
+    "phases": [
+      {
+        "key": "REGISTRATION",
+        "label": "Pendaftaran"
+      },
+      {
+        "key": "VERIFICATION",
+        "label": "Verifikasi Berkas"
+      },
+      {
+        "key": "CAMPAIGN",
+        "label": "Masa Kampanye"
+      },
+      {
+        "key": "QUIET_PERIOD",
+        "label": "Masa Tenang"
+      },
+      {
+        "key": "VOTING",
+        "label": "Voting"
+      },
+      {
+        "key": "RECAP",
+        "label": "Rekapitulasi"
+      }
+    ],
+    "created_at": "<ts>",
+    "updated_at": "<ts>"
+  }
+}

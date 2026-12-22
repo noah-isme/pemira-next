@@ -1,0 +1,21 @@
+{
+  "id": "admin.dpt.upsert.new",
+  "as": "admin",
+  "method": "POST",
+  "route": "/admin/elections/{electionID}/voters",
+  "path": "/admin/elections/1/voters",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "success{data}",
+  "body": {
+    "data": {
+      "voter_id": "<id:5>",
+      "election_voter_id": "<id:3>",
+      "status": "VERIFIED",
+      "voting_method": "ONLINE",
+      "created_voter": true,
+      "created_election_voter": true,
+      "duplicate_in_election": false
+    }
+  }
+}

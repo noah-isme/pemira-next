@@ -1,0 +1,14 @@
+{
+  "id": "admin.elections.get.missing",
+  "as": "admin",
+  "method": "GET",
+  "route": "/admin/elections/{electionID}",
+  "path": "/admin/elections/999",
+  "status": 404,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "ELECTION_NOT_FOUND",
+    "message": "Pemilu tidak ditemukan."
+  }
+}

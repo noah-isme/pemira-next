@@ -1,0 +1,14 @@
+{
+  "id": "admin.monitoring.live-count.operator",
+  "as": "operator",
+  "method": "GET",
+  "route": "/admin/monitoring/live-count/{electionID}",
+  "path": "/admin/monitoring/live-count/1",
+  "status": 403,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "FORBIDDEN",
+    "message": "Akses ditolak. Hanya untuk admin."
+  }
+}

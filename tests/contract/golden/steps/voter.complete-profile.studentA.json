@@ -1,0 +1,46 @@
+{
+  "id": "voter.complete-profile.studentA",
+  "as": "studentA",
+  "method": "GET",
+  "route": "/voters/me/complete-profile",
+  "path": "/voters/me/complete-profile?election_id=1",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "success{data}",
+  "body": {
+    "data": {
+      "personal_info": {
+        "voter_id": 1,
+        "name": "Mahasiswa Contoh Satu",
+        "username": "2000000001",
+        "email": "2000000001@example.test",
+        "phone": null,
+        "faculty_name": "Fakultas Contoh Teknik",
+        "study_program_name": "Teknik Contoh Informatika",
+        "cohort_year": 2022,
+        "semester": "5",
+        "photo_url": null,
+        "voter_type": "STUDENT"
+      },
+      "voting_info": {
+        "preferred_method": "ONLINE",
+        "has_voted": false,
+        "voted_at": null,
+        "tps_name": null,
+        "tps_location": null
+      },
+      "participation": {
+        "total_elections": 2,
+        "participated_elections": 0,
+        "participation_rate": 0,
+        "last_participation": null
+      },
+      "account_info": {
+        "created_at": "<ts>",
+        "last_login": "<ts>",
+        "login_count": 1,
+        "account_status": "active"
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "auth.me.operator",
+  "as": "operator",
+  "method": "GET",
+  "route": "/auth/me",
+  "path": "/auth/me",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{id,profile,role,tps_id,username}",
+  "body": {
+    "id": 2,
+    "username": "operator.tps1",
+    "role": "TPS_OPERATOR",
+    "tps_id": 1,
+    "profile": {
+      "tps_code": "TPS-01",
+      "tps_name": "TPS Contoh 1"
+    }
+  }
+}

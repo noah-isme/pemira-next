@@ -1,0 +1,14 @@
+{
+  "id": "admin.elections.open.already-open",
+  "as": "admin",
+  "method": "POST",
+  "route": "/admin/elections/{electionID}/actions/open-voting",
+  "path": "/admin/elections/1/actions/open-voting",
+  "status": 400,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "ELECTION_ALREADY_OPENED",
+    "message": "Pemilu sudah dalam status voting terbuka."
+  }
+}

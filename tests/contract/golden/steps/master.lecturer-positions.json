@@ -1,0 +1,22 @@
+{
+  "id": "master.lecturer-positions",
+  "as": null,
+  "method": "GET",
+  "route": "/master/lecturer-positions",
+  "path": "/master/lecturer-positions?category=FUNGSIONAL",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "success{data}",
+  "body": {
+    "data": [
+      {
+        "id": 1,
+        "category": "FUNGSIONAL",
+        "code": "LEKTOR",
+        "name": "Lektor",
+        "created_at": "<ts>",
+        "updated_at": "<ts>"
+      }
+    ]
+  }
+}

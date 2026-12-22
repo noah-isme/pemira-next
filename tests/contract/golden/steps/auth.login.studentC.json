@@ -1,0 +1,29 @@
+{
+  "id": "auth.login.studentC",
+  "as": null,
+  "method": "POST",
+  "route": "/auth/login",
+  "path": "/auth/login",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{access_token,expires_in,refresh_token,token_type,user}",
+  "body": {
+    "access_token": "<jwt>",
+    "refresh_token": "<b64>=",
+    "token_type": "Bearer",
+    "expires_in": 86400,
+    "user": {
+      "id": 6,
+      "username": "2000000004",
+      "role": "STUDENT",
+      "voter_id": 4,
+      "profile": {
+        "name": "Mahasiswa Contoh Empat",
+        "faculty_name": "Fakultas Contoh Teknik",
+        "study_program_name": "Sistem Contoh Informasi",
+        "cohort_year": 2022,
+        "class_label": "A"
+      }
+    }
+  }
+}

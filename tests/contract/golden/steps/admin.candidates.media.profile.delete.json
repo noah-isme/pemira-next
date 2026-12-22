@@ -1,0 +1,14 @@
+{
+  "id": "admin.candidates.media.profile.delete",
+  "as": "admin",
+  "method": "DELETE",
+  "route": "/admin/candidates/{candidateID}/media/profile",
+  "path": "/admin/candidates/<id:1>/media/profile",
+  "status": 404,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "MEDIA_NOT_FOUND",
+    "message": "Media kandidat tidak ditemukan."
+  }
+}

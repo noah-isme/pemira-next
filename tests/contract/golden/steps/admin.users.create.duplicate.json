@@ -1,0 +1,14 @@
+{
+  "id": "admin.users.create.duplicate",
+  "as": "admin",
+  "method": "POST",
+  "route": "/admin/users",
+  "path": "/admin/users",
+  "status": 409,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "DUPLICATE",
+    "message": "Username atau email sudah digunakan"
+  }
+}

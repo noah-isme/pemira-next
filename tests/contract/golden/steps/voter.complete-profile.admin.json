@@ -1,0 +1,14 @@
+{
+  "id": "voter.complete-profile.admin",
+  "as": "admin",
+  "method": "GET",
+  "route": "/voters/me/complete-profile",
+  "path": "/voters/me/complete-profile?election_id=1",
+  "status": 404,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "VOTER_NOT_FOUND",
+    "message": "Voter tidak ditemukan."
+  }
+}

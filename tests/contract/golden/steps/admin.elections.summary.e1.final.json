@@ -1,0 +1,33 @@
+{
+  "id": "admin.elections.summary.e1.final",
+  "as": "admin",
+  "method": "GET",
+  "route": "/admin/elections/{electionID}/summary",
+  "path": "/admin/elections/1/summary",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{candidates,current_phase,dpt,election_id,status,tps,votes}",
+  "body": {
+    "election_id": 1,
+    "status": "VOTING_OPEN",
+    "current_phase": "VOTING",
+    "candidates": {
+      "total": 4,
+      "published": 1
+    },
+    "dpt": {
+      "total_voters": 9,
+      "online_voters": 6,
+      "tps_voters": 3
+    },
+    "tps": {
+      "total_tps": 2,
+      "active_tps": 2
+    },
+    "votes": {
+      "total_cast": 5,
+      "online_cast": 5,
+      "tps_cast": 0
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "admin.branding.logo.get.primary",
+  "as": "admin",
+  "method": "GET",
+  "route": "/admin/elections/{electionID}/branding/logo/{slot}",
+  "path": "/admin/elections/1/branding/logo/primary",
+  "status": 404,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "BRANDING_LOGO_NOT_FOUND",
+    "message": "Logo belum diunggah."
+  }
+}

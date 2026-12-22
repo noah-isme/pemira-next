@@ -1,0 +1,16 @@
+{
+  "id": "auth.me.admin",
+  "as": "admin",
+  "method": "GET",
+  "route": "/auth/me",
+  "path": "/auth/me",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{id,profile,role,username}",
+  "body": {
+    "id": 1,
+    "username": "admin.fixture",
+    "role": "ADMIN",
+    "profile": {}
+  }
+}

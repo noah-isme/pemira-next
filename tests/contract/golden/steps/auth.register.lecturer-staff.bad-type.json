@@ -1,0 +1,14 @@
+{
+  "id": "auth.register.lecturer-staff.bad-type",
+  "as": null,
+  "method": "POST",
+  "route": "/auth/register/lecturer-staff",
+  "path": "/auth/register/lecturer-staff",
+  "status": 422,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "VALIDATION_ERROR",
+    "message": "Data registrasi tidak lengkap atau tidak valid."
+  }
+}

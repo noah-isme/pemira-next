@@ -1,0 +1,14 @@
+{
+  "id": "admin.elections.patch.archived",
+  "as": "admin",
+  "method": "PATCH",
+  "route": "/admin/elections/{electionID}",
+  "path": "/admin/elections/<id:1>",
+  "status": 400,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "ELECTION_ARCHIVED",
+    "message": "Pemilu sudah diarsipkan."
+  }
+}

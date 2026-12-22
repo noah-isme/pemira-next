@@ -1,0 +1,15 @@
+{
+  "id": "admin.dpt.blacklist.voted",
+  "as": "admin",
+  "method": "POST",
+  "route": "/admin/elections/{electionID}/voters/{voterID}/blacklist",
+  "path": "/admin/elections/1/voters/6/blacklist",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "success{data}",
+  "body": {
+    "data": {
+      "message": "Akun pemilih berhasil di-blacklist"
+    }
+  }
+}

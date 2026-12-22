@@ -1,0 +1,125 @@
+{
+  "id": "admin.elections.settings.e1",
+  "as": "admin",
+  "method": "GET",
+  "route": "/admin/elections/{electionID}/settings",
+  "path": "/admin/elections/1/settings",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{branding,election,mode_settings,phases}",
+  "body": {
+    "branding": {
+      "primary_logo_id": null,
+      "secondary_logo_id": null,
+      "updated_at": "<ts>"
+    },
+    "election": {
+      "id": 1,
+      "year": 2026,
+      "code": "FX-VOTING",
+      "slug": "fx-voting",
+      "name": "Fixture Voting",
+      "academic_year": "2026/2027",
+      "status": "VOTING",
+      "current_phase": "VOTING",
+      "online_enabled": true,
+      "tps_enabled": true,
+      "voting_window": {
+        "start_at": "<ts>",
+        "end_at": "<ts>"
+      },
+      "phases": [
+        {
+          "key": "REGISTRATION",
+          "label": "Pendaftaran",
+          "start_at": "<ts>",
+          "end_at": "<ts>"
+        },
+        {
+          "key": "VERIFICATION",
+          "label": "Verifikasi Berkas",
+          "start_at": "<ts>",
+          "end_at": "<ts>"
+        },
+        {
+          "key": "CAMPAIGN",
+          "label": "Masa Kampanye",
+          "start_at": "<ts>",
+          "end_at": "<ts>"
+        },
+        {
+          "key": "QUIET_PERIOD",
+          "label": "Masa Tenang",
+          "start_at": "<ts>",
+          "end_at": "<ts>"
+        },
+        {
+          "key": "VOTING",
+          "label": "Voting",
+          "start_at": "<ts>",
+          "end_at": "<ts>"
+        },
+        {
+          "key": "RECAP",
+          "label": "Rekapitulasi",
+          "start_at": "<ts>",
+          "end_at": "<ts>"
+        }
+      ],
+      "created_at": "<ts>",
+      "updated_at": "<ts>"
+    },
+    "mode_settings": {
+      "election_id": 1,
+      "online_enabled": true,
+      "tps_enabled": true,
+      "online_settings": {},
+      "tps_settings": {
+        "require_checkin": true,
+        "require_ballot_qr": true
+      },
+      "updated_at": "<ts>"
+    },
+    "phases": {
+      "election_id": 1,
+      "phases": [
+        {
+          "key": "REGISTRATION",
+          "label": "Pendaftaran",
+          "start_at": "<ts>",
+          "end_at": "<ts>"
+        },
+        {
+          "key": "VERIFICATION",
+          "label": "Verifikasi Berkas",
+          "start_at": "<ts>",
+          "end_at": "<ts>"
+        },
+        {
+          "key": "CAMPAIGN",
+          "label": "Masa Kampanye",
+          "start_at": "<ts>",
+          "end_at": "<ts>"
+        },
+        {
+          "key": "QUIET_PERIOD",
+          "label": "Masa Tenang",
+          "start_at": "<ts>",
+          "end_at": "<ts>"
+        },
+        {
+          "key": "VOTING",
+          "label": "Voting",
+          "start_at": "<ts>",
+          "end_at": "<ts>"
+        },
+        {
+          "key": "RECAP",
+          "label": "Rekapitulasi",
+          "start_at": "<ts>",
+          "end_at": "<ts>"
+        }
+      ]
+    }
+  }
+}

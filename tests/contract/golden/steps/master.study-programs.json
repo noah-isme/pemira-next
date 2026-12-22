@@ -1,0 +1,32 @@
+{
+  "id": "master.study-programs",
+  "as": null,
+  "method": "GET",
+  "route": "/master/study-programs",
+  "path": "/master/study-programs?faculty_id=1",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "success{data}",
+  "body": {
+    "data": [
+      {
+        "id": 3,
+        "faculty_id": 1,
+        "code": "SI",
+        "name": "Sistem Contoh Informasi",
+        "level": "S1",
+        "created_at": "<ts>",
+        "updated_at": "<ts>"
+      },
+      {
+        "id": 1,
+        "faculty_id": 1,
+        "code": "TI",
+        "name": "Teknik Contoh Informatika",
+        "level": "S1",
+        "created_at": "<ts>",
+        "updated_at": "<ts>"
+      }
+    ]
+  }
+}

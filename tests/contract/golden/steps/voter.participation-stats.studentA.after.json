@@ -1,0 +1,38 @@
+{
+  "id": "voter.participation-stats.studentA.after",
+  "as": "studentA",
+  "method": "GET",
+  "route": "/voters/me/participation-stats",
+  "path": "/voters/me/participation-stats?election_id=1",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "success{data}",
+  "body": {
+    "data": {
+      "summary": {
+        "total_elections": 2,
+        "participated": 1,
+        "not_participated": 1,
+        "participation_rate": 50
+      },
+      "elections": [
+        {
+          "election_id": 1,
+          "election_name": "Fixture Voting",
+          "year": 2026,
+          "voted": true,
+          "voted_at": "<ts>",
+          "method": "ONLINE"
+        },
+        {
+          "election_id": 8,
+          "election_name": "Fixture Archived (past)",
+          "year": 2026,
+          "voted": false,
+          "voted_at": null,
+          "method": "NONE"
+        }
+      ]
+    }
+  }
+}

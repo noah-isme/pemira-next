@@ -1,0 +1,14 @@
+{
+  "id": "admin.dpt.patch.invalid-status",
+  "as": "admin",
+  "method": "PATCH",
+  "route": "/admin/elections/{electionID}/voters/{voterID}",
+  "path": "/admin/elections/1/voters/5",
+  "status": 400,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "VALIDATION_ERROR",
+    "message": "status / voting_method tidak valid"
+  }
+}

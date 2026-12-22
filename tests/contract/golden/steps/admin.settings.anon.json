@@ -1,0 +1,14 @@
+{
+  "id": "admin.settings.anon",
+  "as": null,
+  "method": "GET",
+  "route": "/admin/elections/{electionID}/settings",
+  "path": "/admin/elections/1/settings",
+  "status": 401,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "UNAUTHORIZED",
+    "message": "Missing authorization header."
+  }
+}

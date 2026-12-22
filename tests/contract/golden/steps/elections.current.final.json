@@ -1,0 +1,60 @@
+{
+  "id": "elections.current.final",
+  "as": null,
+  "method": "GET",
+  "route": "/elections/current",
+  "path": "/elections/current",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{current_phase,id,name,online_enabled,phases,slug,status,tps_enabled,voting_end_at,voting_start_at,year}",
+  "body": {
+    "id": 1,
+    "year": 2026,
+    "name": "Fixture Voting",
+    "slug": "FX-VOTING",
+    "status": "VOTING_OPEN",
+    "current_phase": "VOTING",
+    "voting_start_at": "<ts>",
+    "voting_end_at": "<ts>",
+    "online_enabled": true,
+    "tps_enabled": true,
+    "phases": [
+      {
+        "key": "REGISTRATION",
+        "label": "Pendaftaran",
+        "start_at": "<ts>",
+        "end_at": "<ts>"
+      },
+      {
+        "key": "VERIFICATION",
+        "label": "Verifikasi Berkas",
+        "start_at": "<ts>",
+        "end_at": "<ts>"
+      },
+      {
+        "key": "CAMPAIGN",
+        "label": "Masa Kampanye",
+        "start_at": "<ts>",
+        "end_at": "<ts>"
+      },
+      {
+        "key": "QUIET_PERIOD",
+        "label": "Masa Tenang",
+        "start_at": "<ts>",
+        "end_at": "<ts>"
+      },
+      {
+        "key": "VOTING",
+        "label": "Voting",
+        "start_at": "<ts>",
+        "end_at": "<ts>"
+      },
+      {
+        "key": "RECAP",
+        "label": "Rekapitulasi",
+        "start_at": "<ts>",
+        "end_at": "<ts>"
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "auth.me.newStudent",
+  "as": "newStudent",
+  "method": "GET",
+  "route": "/auth/me",
+  "path": "/auth/me",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{id,profile,role,username,voter_id}",
+  "body": {
+    "id": "<id:1>",
+    "username": "2000000101",
+    "role": "STUDENT",
+    "voter_id": "<id:1>",
+    "profile": {
+      "name": "Mahasiswa Daftar Baru",
+      "faculty_name": "Fakultas Contoh Teknik",
+      "study_program_name": "Teknik Contoh Informatika",
+      "class_label": "3"
+    }
+  }
+}

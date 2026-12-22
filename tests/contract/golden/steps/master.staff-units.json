@@ -1,0 +1,21 @@
+{
+  "id": "master.staff-units",
+  "as": null,
+  "method": "GET",
+  "route": "/master/staff-units",
+  "path": "/master/staff-units",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "success{data}",
+  "body": {
+    "data": [
+      {
+        "id": 1,
+        "code": "BAU",
+        "name": "Biro Contoh Umum",
+        "created_at": "<ts>",
+        "updated_at": "<ts>"
+      }
+    ]
+  }
+}

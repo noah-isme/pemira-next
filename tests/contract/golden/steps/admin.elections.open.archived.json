@@ -1,0 +1,14 @@
+{
+  "id": "admin.elections.open.archived",
+  "as": "admin",
+  "method": "POST",
+  "route": "/admin/elections/{electionID}/actions/open-voting",
+  "path": "/admin/elections/<id:1>/actions/open-voting",
+  "status": 400,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "INVALID_STATUS_CHANGE",
+    "message": "Status pemilu tidak dapat dibuka untuk voting."
+  }
+}

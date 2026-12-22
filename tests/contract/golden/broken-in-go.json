@@ -1,0 +1,52 @@
+[
+  {
+    "id": "tps-panel.stats-timeline",
+    "method": "GET",
+    "route": "/admin/elections/{electionID}/tps/{tpsID}/stats/timeline",
+    "status": 500,
+    "body": {
+      "code": "INTERNAL_ERROR",
+      "message": "sql: Scan error on column index 0, name \"hour\": unsupported Scan, storing driver.Value type string into type *time.Time"
+    }
+  },
+  {
+    "id": "admin.elections.create.no-mode",
+    "method": "POST",
+    "route": "/admin/elections",
+    "status": 500,
+    "body": {
+      "code": "INTERNAL_ERROR",
+      "message": "Gagal membuat pemilu."
+    }
+  },
+  {
+    "id": "admin.branding.logo.upload.primary",
+    "method": "POST",
+    "route": "/admin/elections/{electionID}/branding/logo/{slot}",
+    "status": 500,
+    "body": {
+      "code": "INTERNAL_ERROR",
+      "message": "Gagal menyimpan logo."
+    }
+  },
+  {
+    "id": "voting.online.cast.after-unblacklist",
+    "method": "POST",
+    "route": "/voting/online/cast",
+    "status": 500,
+    "body": {
+      "code": "INTERNAL_ERROR",
+      "message": "Terjadi kesalahan pada sistem."
+    }
+  },
+  {
+    "id": "admin.tps.create.duplicate-code",
+    "method": "POST",
+    "route": "/admin/tps",
+    "status": 500,
+    "body": {
+      "code": "INTERNAL_ERROR",
+      "message": "Gagal membuat TPS."
+    }
+  }
+]

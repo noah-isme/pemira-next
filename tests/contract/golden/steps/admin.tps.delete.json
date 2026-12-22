@@ -1,0 +1,11 @@
+{
+  "id": "admin.tps.delete",
+  "as": "admin",
+  "method": "DELETE",
+  "route": "/admin/tps/{tpsID}",
+  "path": "/admin/tps/<id:1>?election_id=1",
+  "status": 204,
+  "contentType": null,
+  "envelope": "non-object",
+  "body": null
+}

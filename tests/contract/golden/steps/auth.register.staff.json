@@ -1,0 +1,26 @@
+{
+  "id": "auth.register.staff",
+  "as": null,
+  "method": "POST",
+  "route": "/auth/register/lecturer-staff",
+  "path": "/auth/register/lecturer-staff",
+  "status": 201,
+  "contentType": "application/json",
+  "envelope": "other{message,user,voting_mode}",
+  "body": {
+    "message": "Registrasi berhasil.",
+    "user": {
+      "id": "<id:3>",
+      "username": "8000000101",
+      "role": "STAFF",
+      "voter_id": "<id:3>",
+      "staff_id": "<id:1>",
+      "profile": {
+        "name": "Staf Daftar Baru",
+        "position": "Staf",
+        "unit_name": "Biro Contoh Umum"
+      }
+    },
+    "voting_mode": "TPS"
+  }
+}

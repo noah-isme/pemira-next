@@ -1,0 +1,14 @@
+{
+  "id": "admin.candidates.get.missing",
+  "as": "admin",
+  "method": "GET",
+  "route": "/admin/elections/{electionID}/candidates/{candidateID}",
+  "path": "/admin/elections/1/candidates/999",
+  "status": 404,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "NOT_FOUND",
+    "message": "Kandidat tidak ditemukan."
+  }
+}

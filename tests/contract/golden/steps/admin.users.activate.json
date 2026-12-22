@@ -1,0 +1,24 @@
+{
+  "id": "admin.users.activate",
+  "as": "admin",
+  "method": "POST",
+  "route": "/admin/users/{userID}/activate",
+  "path": "/admin/users/<id:5>/activate",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "success{data}",
+  "body": {
+    "data": {
+      "id": "<id:5>",
+      "username": "panitia.uji",
+      "email": "panitia.uji2@example.test",
+      "full_name": "Panitia Uji (ubah)",
+      "role": "ADMIN",
+      "is_active": true,
+      "last_login_at": "<ts>",
+      "login_count": 1,
+      "created_at": "<ts>",
+      "updated_at": "<ts>"
+    }
+  }
+}

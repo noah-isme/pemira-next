@@ -1,0 +1,18 @@
+{
+  "id": "admin.elections.close.scratch",
+  "as": "admin",
+  "method": "POST",
+  "route": "/admin/elections/{electionID}/actions/close-voting",
+  "path": "/admin/elections/<id:1>/actions/close-voting",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "success{data,success}",
+  "body": {
+    "data": {
+      "current_phase": "RECAP",
+      "id": "<id:1>",
+      "status": "VOTING_CLOSED"
+    },
+    "success": true
+  }
+}

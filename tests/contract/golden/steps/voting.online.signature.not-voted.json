@@ -1,0 +1,14 @@
+{
+  "id": "voting.online.signature.not-voted",
+  "as": "studentC",
+  "method": "POST",
+  "route": "/voting/online/signature",
+  "path": "/voting/online/signature",
+  "status": 400,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "VOTE_REQUIRED",
+    "message": "Anda harus melakukan pemilihan terlebih dahulu."
+  }
+}

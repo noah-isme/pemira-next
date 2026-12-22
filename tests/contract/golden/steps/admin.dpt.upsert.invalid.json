@@ -1,0 +1,14 @@
+{
+  "id": "admin.dpt.upsert.invalid",
+  "as": "admin",
+  "method": "POST",
+  "route": "/admin/elections/{electionID}/voters",
+  "path": "/admin/elections/1/voters",
+  "status": 400,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "VALIDATION_ERROR",
+    "message": "Data wajib diisi atau tidak valid"
+  }
+}

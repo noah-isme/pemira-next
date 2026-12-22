@@ -1,0 +1,14 @@
+{
+  "id": "auth.login.empty-body",
+  "as": null,
+  "method": "POST",
+  "route": "/auth/login",
+  "path": "/auth/login",
+  "status": 422,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "VALIDATION_ERROR",
+    "message": "username dan password wajib diisi."
+  }
+}

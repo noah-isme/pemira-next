@@ -1,0 +1,14 @@
+{
+  "id": "tps-panel.checkin.scan.wrong-tps",
+  "as": "operator",
+  "method": "POST",
+  "route": "/admin/elections/{electionID}/tps/{tpsID}/checkin/scan",
+  "path": "/admin/elections/1/tps/1/checkin/scan",
+  "status": 400,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "TPS_MISMATCH",
+    "message": "Kode QR tidak sesuai dengan TPS ini."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "admin.branding.logo.upload.bad-type",
+  "as": "admin",
+  "method": "POST",
+  "route": "/admin/elections/{electionID}/branding/logo/{slot}",
+  "path": "/admin/elections/1/branding/logo/secondary",
+  "status": 422,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "INVALID_FILE_TYPE",
+    "message": "Logo harus berupa PNG atau JPEG."
+  }
+}

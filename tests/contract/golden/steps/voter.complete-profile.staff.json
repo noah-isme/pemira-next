@@ -1,0 +1,46 @@
+{
+  "id": "voter.complete-profile.staff",
+  "as": "staff",
+  "method": "GET",
+  "route": "/voters/me/complete-profile",
+  "path": "/voters/me/complete-profile?election_id=1",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "success{data}",
+  "body": {
+    "data": {
+      "personal_info": {
+        "voter_id": 6,
+        "name": "Staf Contoh",
+        "username": "8000000001",
+        "email": "staf1@example.test",
+        "phone": null,
+        "faculty_name": "Biro Contoh Umum",
+        "study_program_name": null,
+        "cohort_year": null,
+        "semester": "-",
+        "photo_url": null,
+        "voter_type": "STAFF"
+      },
+      "voting_info": {
+        "preferred_method": "ONLINE",
+        "has_voted": false,
+        "voted_at": null,
+        "tps_name": null,
+        "tps_location": null
+      },
+      "participation": {
+        "total_elections": 2,
+        "participated_elections": 0,
+        "participation_rate": 0,
+        "last_participation": null
+      },
+      "account_info": {
+        "created_at": "<ts>",
+        "last_login": "<ts>",
+        "login_count": 1,
+        "account_status": "active"
+      }
+    }
+  }
+}

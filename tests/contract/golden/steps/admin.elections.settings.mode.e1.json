@@ -1,0 +1,21 @@
+{
+  "id": "admin.elections.settings.mode.e1",
+  "as": "admin",
+  "method": "GET",
+  "route": "/admin/elections/{electionID}/settings/mode",
+  "path": "/admin/elections/1/settings/mode",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{election_id,online_enabled,online_settings,tps_enabled,tps_settings,updated_at}",
+  "body": {
+    "election_id": 1,
+    "online_enabled": true,
+    "tps_enabled": true,
+    "online_settings": {},
+    "tps_settings": {
+      "require_checkin": true,
+      "require_ballot_qr": true
+    },
+    "updated_at": "<ts>"
+  }
+}

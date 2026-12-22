@@ -1,0 +1,14 @@
+{
+  "id": "admin.candidates.media.profile.upload.bad-type",
+  "as": "admin",
+  "method": "POST",
+  "route": "/admin/candidates/{candidateID}/media/profile",
+  "path": "/admin/candidates/<id:1>/media/profile",
+  "status": 422,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "INVALID_FILE_TYPE",
+    "message": "Foto profil harus berupa PNG atau JPEG."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "admin.candidates.delete.new",
+  "as": "admin",
+  "method": "DELETE",
+  "route": "/admin/elections/{electionID}/candidates/{candidateID}",
+  "path": "/admin/elections/1/candidates/<id:1>",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "success{data}",
+  "body": {
+    "data": {
+      "message": "Kandidat berhasil dihapus (soft delete)"
+    }
+  }
+}

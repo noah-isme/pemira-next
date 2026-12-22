@@ -1,0 +1,23 @@
+{
+  "id": "auth.me.studentA.after-logout",
+  "as": "studentA",
+  "method": "GET",
+  "route": "/auth/me",
+  "path": "/auth/me",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{id,profile,role,username,voter_id}",
+  "body": {
+    "id": 3,
+    "username": "2000000001",
+    "role": "STUDENT",
+    "voter_id": 1,
+    "profile": {
+      "name": "Mahasiswa Contoh Satu",
+      "faculty_name": "Fakultas Contoh Teknik",
+      "study_program_name": "Teknik Contoh Informatika",
+      "cohort_year": 2022,
+      "class_label": "A"
+    }
+  }
+}

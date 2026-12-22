@@ -1,0 +1,18 @@
+{
+  "id": "voter.tps-qr.studentB",
+  "as": "studentB",
+  "method": "GET",
+  "route": "/voters/{voterID}/tps/qr",
+  "path": "/voters/2/tps/qr?election_id=1",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{created_at,election_id,id,is_active,qr_token,voter_id}",
+  "body": {
+    "id": "<id:1>",
+    "voter_id": 2,
+    "election_id": 1,
+    "qr_token": "vqr_<hex:8>_1_2",
+    "is_active": true,
+    "created_at": "<ts>"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "auth.register.student.duplicate",
+  "as": null,
+  "method": "POST",
+  "route": "/auth/register/student",
+  "path": "/auth/register/student",
+  "status": 409,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "USERNAME_EXISTS",
+    "message": "Username sudah terdaftar."
+  }
+}

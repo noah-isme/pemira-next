@@ -1,0 +1,14 @@
+{
+  "id": "admin.elections.settings.mode.put.e1-open",
+  "as": "admin",
+  "method": "PUT",
+  "route": "/admin/elections/{electionID}/settings/mode",
+  "path": "/admin/elections/1/settings/mode",
+  "status": 400,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "ELECTION_ALREADY_STARTED",
+    "message": "Mode tidak bisa diubah karena pemilu sudah berjalan."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "admin.dpt.get.missing",
+  "as": "admin",
+  "method": "GET",
+  "route": "/admin/elections/{electionID}/voters/{voterID}",
+  "path": "/admin/elections/1/voters/999",
+  "status": 404,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "VOTER_NOT_FOUND",
+    "message": "Pemilih tidak ditemukan."
+  }
+}

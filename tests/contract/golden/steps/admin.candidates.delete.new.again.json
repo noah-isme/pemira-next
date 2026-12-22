@@ -1,0 +1,14 @@
+{
+  "id": "admin.candidates.delete.new.again",
+  "as": "admin",
+  "method": "DELETE",
+  "route": "/admin/elections/{electionID}/candidates/{candidateID}",
+  "path": "/admin/elections/1/candidates/<id:1>",
+  "status": 404,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "NOT_FOUND",
+    "message": "Kandidat tidak ditemukan."
+  }
+}

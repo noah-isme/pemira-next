@@ -1,0 +1,13 @@
+{
+  "id": "admin.dpt.delete.studentD",
+  "as": "admin",
+  "method": "DELETE",
+  "route": "/admin/elections/{electionID}/voters/{voterID}",
+  "path": "/admin/elections/1/voters/5",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{message}",
+  "body": {
+    "message": "Pemilih berhasil dihapus"
+  }
+}

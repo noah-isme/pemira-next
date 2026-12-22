@@ -1,0 +1,17 @@
+{
+  "id": "admin.candidates.media.profile.upload",
+  "as": "admin",
+  "method": "POST",
+  "route": "/admin/candidates/{candidateID}/media/profile",
+  "path": "/admin/candidates/<id:1>/media/profile",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{content_type,id,size,slot,url}",
+  "body": {
+    "content_type": "image/png",
+    "id": "<uuid:1>",
+    "size": 70,
+    "slot": "profile",
+    "url": "<origin>/storage/v1/object/public/media/candidates/1000/profile_<hex:10>.png"
+  }
+}

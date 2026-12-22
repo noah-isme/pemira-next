@@ -1,0 +1,15 @@
+{
+  "id": "admin.tps.operators.list",
+  "as": "admin",
+  "method": "GET",
+  "route": "/admin/elections/{electionID}/tps/{tpsID}/operators",
+  "path": "/admin/elections/1/tps/<id:1>/operators",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "success{data}",
+  "body": {
+    "data": {
+      "items": null
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "admin.users.create.bad-role",
+  "as": "admin",
+  "method": "POST",
+  "route": "/admin/users",
+  "path": "/admin/users",
+  "status": 400,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "VALIDATION_ERROR",
+    "message": "Data tidak valid atau role tidak diperbolehkan"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "election.me-status.studentA.before",
+  "as": "studentA",
+  "method": "GET",
+  "route": "/elections/{electionID}/me/status",
+  "path": "/elections/1/me/status",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{election_id,eligible,has_voted,method,online_allowed,preferred_method,tps_allowed,voter_id}",
+  "body": {
+    "election_id": 1,
+    "voter_id": 1,
+    "eligible": true,
+    "has_voted": false,
+    "method": "ONLINE",
+    "preferred_method": "ONLINE",
+    "online_allowed": true,
+    "tps_allowed": true
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "election.me-history.studentA.before",
+  "as": "studentA",
+  "method": "GET",
+  "route": "/elections/{electionID}/me/history",
+  "path": "/elections/1/me/history",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{activities,checkins,qr,registration,voting}",
+  "body": {
+    "voting": [],
+    "checkins": [],
+    "registration": [
+      {
+        "type": "REGISTRATION",
+        "timestamp": "<ts>",
+        "details": "Terdaftar sebagai pemilih"
+      }
+    ],
+    "qr": [],
+    "activities": [
+      {
+        "type": "LOGIN",
+        "timestamp": "<ts>",
+        "details": "Login"
+      }
+    ]
+  }
+}

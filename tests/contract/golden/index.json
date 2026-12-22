@@ -1,0 +1,1767 @@
+{
+  "transport": "bearer",
+  "oracle": "go",
+  "steps": [
+    {
+      "id": "meta.faculties-programs",
+      "method": "GET",
+      "route": "/meta/faculties-programs",
+      "status": 200
+    },
+    {
+      "id": "master.faculties",
+      "method": "GET",
+      "route": "/master/faculties",
+      "status": 200
+    },
+    {
+      "id": "master.study-programs",
+      "method": "GET",
+      "route": "/master/study-programs",
+      "status": 200
+    },
+    {
+      "id": "master.study-programs.all",
+      "method": "GET",
+      "route": "/master/study-programs",
+      "status": 200
+    },
+    {
+      "id": "master.lecturer-units",
+      "method": "GET",
+      "route": "/master/lecturer-units",
+      "status": 200
+    },
+    {
+      "id": "master.lecturer-positions",
+      "method": "GET",
+      "route": "/master/lecturer-positions",
+      "status": 200
+    },
+    {
+      "id": "master.staff-units",
+      "method": "GET",
+      "route": "/master/staff-units",
+      "status": 200
+    },
+    {
+      "id": "master.staff-positions",
+      "method": "GET",
+      "route": "/master/staff-positions",
+      "status": 200
+    },
+    {
+      "id": "elections.current",
+      "method": "GET",
+      "route": "/elections/current",
+      "status": 200
+    },
+    {
+      "id": "elections.list",
+      "method": "GET",
+      "route": "/elections",
+      "status": 200
+    },
+    {
+      "id": "elections.phases.e1",
+      "method": "GET",
+      "route": "/elections/{electionID}/phases",
+      "status": 200
+    },
+    {
+      "id": "elections.phases.e2",
+      "method": "GET",
+      "route": "/elections/{electionID}/phases",
+      "status": 200
+    },
+    {
+      "id": "elections.phases.e3",
+      "method": "GET",
+      "route": "/elections/{electionID}/phases",
+      "status": 200
+    },
+    {
+      "id": "elections.phases.e4",
+      "method": "GET",
+      "route": "/elections/{electionID}/phases",
+      "status": 200
+    },
+    {
+      "id": "elections.phases.e5",
+      "method": "GET",
+      "route": "/elections/{electionID}/phases",
+      "status": 200
+    },
+    {
+      "id": "elections.phases.e6",
+      "method": "GET",
+      "route": "/elections/{electionID}/phases",
+      "status": 200
+    },
+    {
+      "id": "elections.phases.e7",
+      "method": "GET",
+      "route": "/elections/{electionID}/phases",
+      "status": 200
+    },
+    {
+      "id": "elections.phases.e8",
+      "method": "GET",
+      "route": "/elections/{electionID}/phases",
+      "status": 200
+    },
+    {
+      "id": "elections.phases.missing",
+      "method": "GET",
+      "route": "/elections/{electionID}/phases",
+      "status": 404
+    },
+    {
+      "id": "elections.timeline.e1",
+      "method": "GET",
+      "route": "/elections/{electionID}/timeline",
+      "status": 200
+    },
+    {
+      "id": "candidates.public.list.e1",
+      "method": "GET",
+      "route": "/elections/{electionID}/candidates",
+      "status": 200
+    },
+    {
+      "id": "candidates.public.list.e6",
+      "method": "GET",
+      "route": "/elections/{electionID}/candidates",
+      "status": 200
+    },
+    {
+      "id": "candidates.public.detail.c1",
+      "method": "GET",
+      "route": "/elections/{electionID}/candidates/{candidateID}",
+      "status": 200
+    },
+    {
+      "id": "candidates.public.detail.draft",
+      "method": "GET",
+      "route": "/elections/{electionID}/candidates/{candidateID}",
+      "status": 404
+    },
+    {
+      "id": "candidates.public.detail.missing",
+      "method": "GET",
+      "route": "/elections/{electionID}/candidates/{candidateID}",
+      "status": 404
+    },
+    {
+      "id": "candidates.public.qr-codes.e1.before",
+      "method": "GET",
+      "route": "/elections/{electionID}/qr-codes",
+      "status": 200
+    },
+    {
+      "id": "admin.settings.anon",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/settings",
+      "status": 401
+    },
+    {
+      "id": "auth.login.admin",
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200
+    },
+    {
+      "id": "auth.login.superadmin",
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200
+    },
+    {
+      "id": "auth.login.operator",
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200
+    },
+    {
+      "id": "auth.login.studentA",
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200
+    },
+    {
+      "id": "auth.login.studentB",
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200
+    },
+    {
+      "id": "auth.login.lecturer",
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200
+    },
+    {
+      "id": "auth.login.studentC",
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200
+    },
+    {
+      "id": "auth.login.staff",
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200
+    },
+    {
+      "id": "auth.login.wrong-password",
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 401
+    },
+    {
+      "id": "auth.login.unknown-user",
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 401
+    },
+    {
+      "id": "auth.login.empty-body",
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 422
+    },
+    {
+      "id": "auth.me.admin",
+      "method": "GET",
+      "route": "/auth/me",
+      "status": 200
+    },
+    {
+      "id": "auth.me.operator",
+      "method": "GET",
+      "route": "/auth/me",
+      "status": 200
+    },
+    {
+      "id": "auth.me.studentA",
+      "method": "GET",
+      "route": "/auth/me",
+      "status": 200
+    },
+    {
+      "id": "auth.me.lecturer",
+      "method": "GET",
+      "route": "/auth/me",
+      "status": 200
+    },
+    {
+      "id": "auth.me.anon",
+      "method": "GET",
+      "route": "/auth/me",
+      "status": 401
+    },
+    {
+      "id": "auth.me.bad-token",
+      "method": "GET",
+      "route": "/auth/me",
+      "status": 401
+    },
+    {
+      "id": "auth.register.student",
+      "method": "POST",
+      "route": "/auth/register/student",
+      "status": 201
+    },
+    {
+      "id": "auth.register.student.duplicate",
+      "method": "POST",
+      "route": "/auth/register/student",
+      "status": 409
+    },
+    {
+      "id": "auth.register.student.invalid",
+      "method": "POST",
+      "route": "/auth/register/student",
+      "status": 422
+    },
+    {
+      "id": "auth.register.lecturer",
+      "method": "POST",
+      "route": "/auth/register/lecturer-staff",
+      "status": 201
+    },
+    {
+      "id": "auth.register.staff",
+      "method": "POST",
+      "route": "/auth/register/lecturer-staff",
+      "status": 201
+    },
+    {
+      "id": "auth.register.lecturer-staff.bad-type",
+      "method": "POST",
+      "route": "/auth/register/lecturer-staff",
+      "status": 422
+    },
+    {
+      "id": "auth.login.newStudent",
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200
+    },
+    {
+      "id": "auth.me.newStudent",
+      "method": "GET",
+      "route": "/auth/me",
+      "status": 200
+    },
+    {
+      "id": "auth.reset-password.nim-only",
+      "method": "POST",
+      "route": "/auth/reset-password",
+      "status": 200
+    },
+    {
+      "id": "auth.reset-password.unknown",
+      "method": "POST",
+      "route": "/auth/reset-password",
+      "status": 404
+    },
+    {
+      "id": "voter.complete-profile.studentA",
+      "method": "GET",
+      "route": "/voters/me/complete-profile",
+      "status": 200
+    },
+    {
+      "id": "voter.complete-profile.lecturer",
+      "method": "GET",
+      "route": "/voters/me/complete-profile",
+      "status": 200
+    },
+    {
+      "id": "voter.complete-profile.staff",
+      "method": "GET",
+      "route": "/voters/me/complete-profile",
+      "status": 200
+    },
+    {
+      "id": "voter.complete-profile.admin",
+      "method": "GET",
+      "route": "/voters/me/complete-profile",
+      "status": 404
+    },
+    {
+      "id": "voter.profile.update",
+      "method": "PUT",
+      "route": "/voters/me/profile",
+      "status": 200
+    },
+    {
+      "id": "voter.profile.update.invalid-email",
+      "method": "PUT",
+      "route": "/voters/me/profile",
+      "status": 400
+    },
+    {
+      "id": "voter.participation-stats.studentA",
+      "method": "GET",
+      "route": "/voters/me/participation-stats",
+      "status": 200
+    },
+    {
+      "id": "voter.election-status.studentA.before",
+      "method": "GET",
+      "route": "/voters/me/elections/{electionID}/status",
+      "status": 200
+    },
+    {
+      "id": "voter.election-status.studentA.e2",
+      "method": "GET",
+      "route": "/voters/me/elections/{electionID}/status",
+      "status": 404
+    },
+    {
+      "id": "election.me-status.studentA.before",
+      "method": "GET",
+      "route": "/elections/{electionID}/me/status",
+      "status": 200
+    },
+    {
+      "id": "election.me-history.studentA.before",
+      "method": "GET",
+      "route": "/elections/{electionID}/me/history",
+      "status": 200
+    },
+    {
+      "id": "voter.tps-qr.studentB",
+      "method": "GET",
+      "route": "/voters/{voterID}/tps/qr",
+      "status": 200
+    },
+    {
+      "id": "voter.tps-qr.studentB.again",
+      "method": "GET",
+      "route": "/voters/{voterID}/tps/qr",
+      "status": 200
+    },
+    {
+      "id": "voter.tps-qr.studentA.online-voter",
+      "method": "GET",
+      "route": "/voters/{voterID}/tps/qr",
+      "status": 200
+    },
+    {
+      "id": "voter.tps-qr.other-voter",
+      "method": "GET",
+      "route": "/voters/{voterID}/tps/qr",
+      "status": 403
+    },
+    {
+      "id": "voter.change-password.lecturer",
+      "method": "POST",
+      "route": "/voters/me/change-password",
+      "status": 200
+    },
+    {
+      "id": "voter.change-password.wrong-current",
+      "method": "POST",
+      "route": "/voters/me/change-password",
+      "status": 401
+    },
+    {
+      "id": "voter.change-password.mismatch",
+      "method": "POST",
+      "route": "/voters/me/change-password",
+      "status": 400
+    },
+    {
+      "id": "auth.login.lecturer.new-password",
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200
+    },
+    {
+      "id": "voting.online.cast.studentA",
+      "method": "POST",
+      "route": "/voting/online/cast",
+      "status": 200
+    },
+    {
+      "id": "voting.online.cast.studentA.again",
+      "method": "POST",
+      "route": "/voting/online/cast",
+      "status": 409
+    },
+    {
+      "id": "voting.online.signature.studentA",
+      "method": "POST",
+      "route": "/voting/online/signature",
+      "status": 200
+    },
+    {
+      "id": "voting.online.signature.missing",
+      "method": "POST",
+      "route": "/voting/online/signature",
+      "status": 422
+    },
+    {
+      "id": "voting.online.signature.not-voted",
+      "method": "POST",
+      "route": "/voting/online/signature",
+      "status": 400
+    },
+    {
+      "id": "voting.online.cast.lecturer",
+      "method": "POST",
+      "route": "/voting/online/cast",
+      "status": 200
+    },
+    {
+      "id": "voting.online.cast.staff",
+      "method": "POST",
+      "route": "/voting/online/cast",
+      "status": 200
+    },
+    {
+      "id": "voting.online.cast.draft-candidate",
+      "method": "POST",
+      "route": "/voting/online/cast",
+      "status": 200
+    },
+    {
+      "id": "voting.online.cast.other-election-candidate",
+      "method": "POST",
+      "route": "/voting/online/cast",
+      "status": 404
+    },
+    {
+      "id": "voting.online.cast.not-open",
+      "method": "POST",
+      "route": "/voting/online/cast",
+      "status": 400
+    },
+    {
+      "id": "voting.online.cast.anon",
+      "method": "POST",
+      "route": "/voting/online/cast",
+      "status": 401
+    },
+    {
+      "id": "voting.online.cast.admin",
+      "method": "POST",
+      "route": "/voting/online/cast",
+      "status": 409
+    },
+    {
+      "id": "voter.election-status.studentA.after",
+      "method": "GET",
+      "route": "/voters/me/elections/{electionID}/status",
+      "status": 200
+    },
+    {
+      "id": "election.me-status.studentA.after",
+      "method": "GET",
+      "route": "/elections/{electionID}/me/status",
+      "status": 200
+    },
+    {
+      "id": "election.me-history.studentA.after",
+      "method": "GET",
+      "route": "/elections/{electionID}/me/history",
+      "status": 200
+    },
+    {
+      "id": "voter.participation-stats.studentA.after",
+      "method": "GET",
+      "route": "/voters/me/participation-stats",
+      "status": 200
+    },
+    {
+      "id": "voter.complete-profile.studentA.after",
+      "method": "GET",
+      "route": "/voters/me/complete-profile",
+      "status": 200
+    },
+    {
+      "id": "candidates.public.list.e1.after-votes",
+      "method": "GET",
+      "route": "/elections/{electionID}/candidates",
+      "status": 200
+    },
+    {
+      "id": "candidates.public.detail.c1.after-votes",
+      "method": "GET",
+      "route": "/elections/{electionID}/candidates/{candidateID}",
+      "status": 200
+    },
+    {
+      "id": "tps-panel.dashboard",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/tps/{tpsID}/dashboard",
+      "status": 200
+    },
+    {
+      "id": "tps-panel.dashboard.other-tps",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/tps/{tpsID}/dashboard",
+      "status": 403
+    },
+    {
+      "id": "tps-panel.dashboard.admin",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/tps/{tpsID}/dashboard",
+      "status": 200
+    },
+    {
+      "id": "tps-panel.dashboard.student",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/tps/{tpsID}/dashboard",
+      "status": 403
+    },
+    {
+      "id": "tps-panel.checkin.scan.studentB",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/tps/{tpsID}/checkin/scan",
+      "status": 400
+    },
+    {
+      "id": "tps-panel.checkin.scan.studentB.code",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/tps/{tpsID}/checkin/scan",
+      "status": 200
+    },
+    {
+      "id": "tps-panel.checkin.scan.wrong-tps",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/tps/{tpsID}/checkin/scan",
+      "status": 400
+    },
+    {
+      "id": "tps-panel.checkin.scan.garbage",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/tps/{tpsID}/checkin/scan",
+      "status": 400
+    },
+    {
+      "id": "tps-panel.checkin.manual.studentE",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/tps/{tpsID}/checkin/manual",
+      "status": 200
+    },
+    {
+      "id": "tps-panel.checkin.manual.studentE.again",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/tps/{tpsID}/checkin/manual",
+      "status": 400
+    },
+    {
+      "id": "tps-panel.checkin.manual.online-voter",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/tps/{tpsID}/checkin/manual",
+      "status": 200
+    },
+    {
+      "id": "tps-panel.checkin.manual.empty",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/tps/{tpsID}/checkin/manual",
+      "status": 422
+    },
+    {
+      "id": "tps-panel.checkins",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/tps/{tpsID}/checkins",
+      "status": 200
+    },
+    {
+      "id": "tps-panel.checkins.pending",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/tps/{tpsID}/checkins",
+      "status": 200
+    },
+    {
+      "id": "tps-panel.dashboard.after",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/tps/{tpsID}/dashboard",
+      "status": 200
+    },
+    {
+      "id": "tps-panel.checkin.approve.broken",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/tps/{tpsID}/checkins/{checkinID}/approve",
+      "status": 404
+    },
+    {
+      "id": "tps-panel.checkin.reject.broken",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/tps/{tpsID}/checkins/{checkinID}/reject",
+      "status": 404
+    },
+    {
+      "id": "voting.online.cast.tps-voter.after-checkin",
+      "method": "POST",
+      "route": "/voting/online/cast",
+      "status": 200
+    },
+    {
+      "id": "admin.elections.list",
+      "method": "GET",
+      "route": "/admin/elections",
+      "status": 200
+    },
+    {
+      "id": "admin.elections.list.student",
+      "method": "GET",
+      "route": "/admin/elections",
+      "status": 403
+    },
+    {
+      "id": "admin.elections.list.operator",
+      "method": "GET",
+      "route": "/admin/elections",
+      "status": 403
+    },
+    {
+      "id": "admin.elections.list.anon",
+      "method": "GET",
+      "route": "/admin/elections",
+      "status": 401
+    },
+    {
+      "id": "admin.elections.get.e1",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}",
+      "status": 200
+    },
+    {
+      "id": "admin.elections.get.e7",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}",
+      "status": 200
+    },
+    {
+      "id": "admin.elections.get.missing",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}",
+      "status": 404
+    },
+    {
+      "id": "admin.elections.create.scratch",
+      "method": "POST",
+      "route": "/admin/elections",
+      "status": 201
+    },
+    {
+      "id": "admin.elections.create.scratch2",
+      "method": "POST",
+      "route": "/admin/elections",
+      "status": 201
+    },
+    {
+      "id": "admin.elections.create.invalid",
+      "method": "POST",
+      "route": "/admin/elections",
+      "status": 422
+    },
+    {
+      "id": "admin.elections.get.scratch",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}",
+      "status": 200
+    },
+    {
+      "id": "admin.elections.patch.scratch",
+      "method": "PATCH",
+      "route": "/admin/elections/{electionID}",
+      "status": 200
+    },
+    {
+      "id": "admin.elections.phases.get.e1",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/phases",
+      "status": 200
+    },
+    {
+      "id": "admin.elections.phases.get.scratch2",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/phases",
+      "status": 200
+    },
+    {
+      "id": "admin.elections.phases.put.scratch2",
+      "method": "PUT",
+      "route": "/admin/elections/{electionID}/phases",
+      "status": 200
+    },
+    {
+      "id": "admin.elections.phases.put.overlap",
+      "method": "PUT",
+      "route": "/admin/elections/{electionID}/phases",
+      "status": 400
+    },
+    {
+      "id": "admin.elections.phases.put.bad-key",
+      "method": "PUT",
+      "route": "/admin/elections/{electionID}/phases",
+      "status": 422
+    },
+    {
+      "id": "admin.elections.phases.get.scratch2.after",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/phases",
+      "status": 200
+    },
+    {
+      "id": "admin.elections.settings.e1",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/settings",
+      "status": 200
+    },
+    {
+      "id": "admin.elections.settings.mode.e1",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/settings/mode",
+      "status": 200
+    },
+    {
+      "id": "admin.elections.settings.mode.put.e1-open",
+      "method": "PUT",
+      "route": "/admin/elections/{electionID}/settings/mode",
+      "status": 400
+    },
+    {
+      "id": "admin.elections.settings.mode.put.scratch2",
+      "method": "PUT",
+      "route": "/admin/elections/{electionID}/settings/mode",
+      "status": 200
+    },
+    {
+      "id": "admin.elections.settings.mode.put.none",
+      "method": "PUT",
+      "route": "/admin/elections/{electionID}/settings/mode",
+      "status": 400
+    },
+    {
+      "id": "admin.elections.settings.scratch2",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/settings",
+      "status": 200
+    },
+    {
+      "id": "admin.elections.summary.e1",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/summary",
+      "status": 200
+    },
+    {
+      "id": "admin.elections.summary.e6",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/summary",
+      "status": 200
+    },
+    {
+      "id": "admin.elections.close.not-open",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/actions/close-voting",
+      "status": 400
+    },
+    {
+      "id": "admin.elections.archive.not-closed",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/actions/archive",
+      "status": 400
+    },
+    {
+      "id": "admin.elections.open.outside-window",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/actions/open-voting",
+      "status": 400
+    },
+    {
+      "id": "admin.elections.open.already-open",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/actions/open-voting",
+      "status": 400
+    },
+    {
+      "id": "admin.elections.open.scratch",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/actions/open-voting",
+      "status": 200
+    },
+    {
+      "id": "admin.elections.close.scratch",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/actions/close-voting",
+      "status": 200
+    },
+    {
+      "id": "admin.elections.close.scratch.again",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/actions/close-voting",
+      "status": 400
+    },
+    {
+      "id": "admin.elections.archive.scratch",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/actions/archive",
+      "status": 200
+    },
+    {
+      "id": "admin.elections.archive.scratch.again",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/actions/archive",
+      "status": 400
+    },
+    {
+      "id": "admin.elections.open.archived",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/actions/open-voting",
+      "status": 400
+    },
+    {
+      "id": "admin.elections.patch.archived",
+      "method": "PATCH",
+      "route": "/admin/elections/{electionID}",
+      "status": 400
+    },
+    {
+      "id": "elections.list.after-admin",
+      "method": "GET",
+      "route": "/elections",
+      "status": 200
+    },
+    {
+      "id": "admin.branding.get",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/branding",
+      "status": 200
+    },
+    {
+      "id": "admin.branding.logo.get.none",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/branding/logo/{slot}",
+      "status": 404
+    },
+    {
+      "id": "admin.branding.logo.upload.bad-type",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/branding/logo/{slot}",
+      "status": 422
+    },
+    {
+      "id": "admin.branding.logo.upload.bad-slot",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/branding/logo/{slot}",
+      "status": 400
+    },
+    {
+      "id": "admin.branding.get.after-upload",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/branding",
+      "status": 200
+    },
+    {
+      "id": "admin.branding.logo.get.primary",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/branding/logo/{slot}",
+      "status": 404
+    },
+    {
+      "id": "admin.branding.logo.delete.primary",
+      "method": "DELETE",
+      "route": "/admin/elections/{electionID}/branding/logo/{slot}",
+      "status": 200
+    },
+    {
+      "id": "admin.branding.logo.delete.primary.again",
+      "method": "DELETE",
+      "route": "/admin/elections/{electionID}/branding/logo/{slot}",
+      "status": 200
+    },
+    {
+      "id": "admin.branding.logo.get.after-delete",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/branding/logo/{slot}",
+      "status": 404
+    },
+    {
+      "id": "admin.candidates.list.e1",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/candidates",
+      "status": 200
+    },
+    {
+      "id": "admin.candidates.list.e1.page2",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/candidates",
+      "status": 200
+    },
+    {
+      "id": "admin.candidates.list.student",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/candidates",
+      "status": 403
+    },
+    {
+      "id": "admin.candidates.create",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/candidates",
+      "status": 201
+    },
+    {
+      "id": "admin.candidates.create.duplicate-number",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/candidates",
+      "status": 409
+    },
+    {
+      "id": "admin.candidates.create.invalid",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/candidates",
+      "status": 422
+    },
+    {
+      "id": "admin.candidates.get.new",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/candidates/{candidateID}",
+      "status": 200
+    },
+    {
+      "id": "admin.candidates.get.seeded",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/candidates/{candidateID}",
+      "status": 200
+    },
+    {
+      "id": "admin.candidates.get.missing",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/candidates/{candidateID}",
+      "status": 404
+    },
+    {
+      "id": "admin.candidates.update.new",
+      "method": "PUT",
+      "route": "/admin/elections/{electionID}/candidates/{candidateID}",
+      "status": 200
+    },
+    {
+      "id": "admin.candidates.publish.new",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/candidates/{candidateID}/publish",
+      "status": 200
+    },
+    {
+      "id": "admin.candidates.publish.missing",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/candidates/{candidateID}/publish",
+      "status": 404
+    },
+    {
+      "id": "admin.candidates.qr.generate.new",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/candidates/{candidateID}/qr/generate",
+      "status": 200
+    },
+    {
+      "id": "admin.candidates.qr.generate.c1",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/candidates/{candidateID}/qr/generate",
+      "status": 200
+    },
+    {
+      "id": "admin.candidates.qr.generate.c1.rotate",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/candidates/{candidateID}/qr/generate",
+      "status": 200
+    },
+    {
+      "id": "candidates.public.qr-codes.e1.after",
+      "method": "GET",
+      "route": "/elections/{electionID}/qr-codes",
+      "status": 200
+    },
+    {
+      "id": "admin.candidates.media.profile.upload",
+      "method": "POST",
+      "route": "/admin/candidates/{candidateID}/media/profile",
+      "status": 200
+    },
+    {
+      "id": "admin.candidates.media.profile.upload.bad-type",
+      "method": "POST",
+      "route": "/admin/candidates/{candidateID}/media/profile",
+      "status": 422
+    },
+    {
+      "id": "admin.candidates.media.upload.poster",
+      "method": "POST",
+      "route": "/admin/candidates/{candidateID}/media",
+      "status": 200
+    },
+    {
+      "id": "admin.candidates.media.upload.profile-slot",
+      "method": "POST",
+      "route": "/admin/candidates/{candidateID}/media",
+      "status": 400
+    },
+    {
+      "id": "admin.candidates.get.new.with-media",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/candidates/{candidateID}",
+      "status": 200
+    },
+    {
+      "id": "admin.candidates.media.get",
+      "method": "GET",
+      "route": "/admin/candidates/{candidateID}/media/{mediaID}",
+      "status": 200
+    },
+    {
+      "id": "admin.candidates.media.get.missing",
+      "method": "GET",
+      "route": "/admin/candidates/{candidateID}/media/{mediaID}",
+      "status": 404
+    },
+    {
+      "id": "admin.candidates.media.delete",
+      "method": "DELETE",
+      "route": "/admin/candidates/{candidateID}/media/{mediaID}",
+      "status": 204
+    },
+    {
+      "id": "admin.candidates.media.delete.again",
+      "method": "DELETE",
+      "route": "/admin/candidates/{candidateID}/media/{mediaID}",
+      "status": 404
+    },
+    {
+      "id": "admin.candidates.media.profile.delete",
+      "method": "DELETE",
+      "route": "/admin/candidates/{candidateID}/media/profile",
+      "status": 404
+    },
+    {
+      "id": "admin.candidates.media.profile.delete.again",
+      "method": "DELETE",
+      "route": "/admin/candidates/{candidateID}/media/profile",
+      "status": 404
+    },
+    {
+      "id": "admin.candidates.media.upload.c2.kept",
+      "method": "POST",
+      "route": "/admin/candidates/{candidateID}/media",
+      "status": 200
+    },
+    {
+      "id": "candidates.public.list.e1.with-new",
+      "method": "GET",
+      "route": "/elections/{electionID}/candidates",
+      "status": 200
+    },
+    {
+      "id": "admin.candidates.delete.new",
+      "method": "DELETE",
+      "route": "/admin/elections/{electionID}/candidates/{candidateID}",
+      "status": 200
+    },
+    {
+      "id": "admin.candidates.delete.new.again",
+      "method": "DELETE",
+      "route": "/admin/elections/{electionID}/candidates/{candidateID}",
+      "status": 404
+    },
+    {
+      "id": "admin.candidates.list.e1.after-delete",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/candidates",
+      "status": 200
+    },
+    {
+      "id": "admin.dpt.list.e1",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/voters",
+      "status": 200
+    },
+    {
+      "id": "admin.dpt.list.e1.filter",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/voters",
+      "status": 200
+    },
+    {
+      "id": "admin.dpt.list.e1.search",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/voters",
+      "status": 200
+    },
+    {
+      "id": "admin.dpt.list.e1.by-voter-id",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/voters",
+      "status": 200
+    },
+    {
+      "id": "admin.dpt.upsert.new",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/voters",
+      "status": 200
+    },
+    {
+      "id": "admin.dpt.upsert.existing",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/voters",
+      "status": 200
+    },
+    {
+      "id": "admin.dpt.upsert.invalid",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/voters",
+      "status": 400
+    },
+    {
+      "id": "admin.dpt.get.seeded",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/voters/{voterID}",
+      "status": 200
+    },
+    {
+      "id": "admin.dpt.get.new",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/voters/{voterID}",
+      "status": 200
+    },
+    {
+      "id": "admin.dpt.get.missing",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/voters/{voterID}",
+      "status": 404
+    },
+    {
+      "id": "admin.dpt.patch.new",
+      "method": "PATCH",
+      "route": "/admin/elections/{electionID}/voters/{voterID}",
+      "status": 200
+    },
+    {
+      "id": "admin.dpt.patch.status",
+      "method": "PATCH",
+      "route": "/admin/elections/{electionID}/voters/{voterID}",
+      "status": 200
+    },
+    {
+      "id": "admin.dpt.patch.invalid-status",
+      "method": "PATCH",
+      "route": "/admin/elections/{electionID}/voters/{voterID}",
+      "status": 400
+    },
+    {
+      "id": "admin.dpt.blacklist.not-voted",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/voters/{voterID}/blacklist",
+      "status": 200
+    },
+    {
+      "id": "auth.me.studentC.after-blacklist",
+      "method": "GET",
+      "route": "/auth/me",
+      "status": 200
+    },
+    {
+      "id": "voting.online.cast.blacklisted",
+      "method": "POST",
+      "route": "/voting/online/cast",
+      "status": 200
+    },
+    {
+      "id": "admin.dpt.unblacklist",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/voters/{voterID}/unblacklist",
+      "status": 200
+    },
+    {
+      "id": "admin.dpt.blacklist.voted",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/voters/{voterID}/blacklist",
+      "status": 200
+    },
+    {
+      "id": "admin.dpt.unblacklist.voted",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/voters/{voterID}/unblacklist",
+      "status": 200
+    },
+    {
+      "id": "admin.dpt.delete.studentD",
+      "method": "DELETE",
+      "route": "/admin/elections/{electionID}/voters/{voterID}",
+      "status": 200
+    },
+    {
+      "id": "admin.dpt.delete.again",
+      "method": "DELETE",
+      "route": "/admin/elections/{electionID}/voters/{voterID}",
+      "status": 404
+    },
+    {
+      "id": "admin.dpt.list.e1.after",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/voters",
+      "status": 200
+    },
+    {
+      "id": "admin.dpt.export.e1",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/voters/export",
+      "status": 200
+    },
+    {
+      "id": "admin.voters.all",
+      "method": "GET",
+      "route": "/admin/voters",
+      "status": 200
+    },
+    {
+      "id": "admin.voters.get.broken",
+      "method": "GET",
+      "route": "/admin/voters/{voterID}",
+      "status": 404
+    },
+    {
+      "id": "admin.users.list",
+      "method": "GET",
+      "route": "/admin/users",
+      "status": 200
+    },
+    {
+      "id": "admin.users.list.filter",
+      "method": "GET",
+      "route": "/admin/users",
+      "status": 200
+    },
+    {
+      "id": "admin.users.list.student",
+      "method": "GET",
+      "route": "/admin/users",
+      "status": 403
+    },
+    {
+      "id": "admin.users.create",
+      "method": "POST",
+      "route": "/admin/users",
+      "status": 201
+    },
+    {
+      "id": "admin.users.create.duplicate",
+      "method": "POST",
+      "route": "/admin/users",
+      "status": 409
+    },
+    {
+      "id": "admin.users.create.bad-role",
+      "method": "POST",
+      "route": "/admin/users",
+      "status": 400
+    },
+    {
+      "id": "admin.users.patch",
+      "method": "PATCH",
+      "route": "/admin/users/{userID}",
+      "status": 200
+    },
+    {
+      "id": "admin.users.reset-password",
+      "method": "POST",
+      "route": "/admin/users/{userID}/reset-password",
+      "status": 200
+    },
+    {
+      "id": "admin.users.reset-password.short",
+      "method": "POST",
+      "route": "/admin/users/{userID}/reset-password",
+      "status": 400
+    },
+    {
+      "id": "auth.login.panitia",
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200
+    },
+    {
+      "id": "admin.users.deactivate",
+      "method": "POST",
+      "route": "/admin/users/{userID}/deactivate",
+      "status": 200
+    },
+    {
+      "id": "auth.me.panitia.deactivated",
+      "method": "GET",
+      "route": "/auth/me",
+      "status": 200
+    },
+    {
+      "id": "admin.elections.list.panitia.deactivated",
+      "method": "GET",
+      "route": "/admin/elections",
+      "status": 200
+    },
+    {
+      "id": "auth.login.panitia.deactivated",
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 403
+    },
+    {
+      "id": "admin.users.activate",
+      "method": "POST",
+      "route": "/admin/users/{userID}/activate",
+      "status": 200
+    },
+    {
+      "id": "admin.users.delete",
+      "method": "DELETE",
+      "route": "/admin/users/{userID}",
+      "status": 204
+    },
+    {
+      "id": "admin.users.delete.again",
+      "method": "DELETE",
+      "route": "/admin/users/{userID}",
+      "status": 404
+    },
+    {
+      "id": "admin.settings.get",
+      "method": "GET",
+      "route": "/admin/settings",
+      "status": 200
+    },
+    {
+      "id": "admin.settings.active-election.get",
+      "method": "GET",
+      "route": "/admin/settings/active-election",
+      "status": 200
+    },
+    {
+      "id": "admin.settings.active-election.put",
+      "method": "PUT",
+      "route": "/admin/settings/active-election",
+      "status": 200
+    },
+    {
+      "id": "admin.settings.active-election.put.invalid",
+      "method": "PUT",
+      "route": "/admin/settings/active-election",
+      "status": 422
+    },
+    {
+      "id": "admin.settings.get.student",
+      "method": "GET",
+      "route": "/admin/settings",
+      "status": 403
+    },
+    {
+      "id": "admin.monitoring.live-count.e1",
+      "method": "GET",
+      "route": "/admin/monitoring/live-count/{electionID}",
+      "status": 200
+    },
+    {
+      "id": "admin.monitoring.live-count.e6",
+      "method": "GET",
+      "route": "/admin/monitoring/live-count/{electionID}",
+      "status": 200
+    },
+    {
+      "id": "admin.monitoring.live-count.operator",
+      "method": "GET",
+      "route": "/admin/monitoring/live-count/{electionID}",
+      "status": 403
+    },
+    {
+      "id": "admin.tps.list.e1",
+      "method": "GET",
+      "route": "/admin/tps",
+      "status": 200
+    },
+    {
+      "id": "admin.tps.create",
+      "method": "POST",
+      "route": "/admin/tps",
+      "status": 201
+    },
+    {
+      "id": "admin.tps.create.invalid",
+      "method": "POST",
+      "route": "/admin/tps",
+      "status": 422
+    },
+    {
+      "id": "admin.tps.get",
+      "method": "GET",
+      "route": "/admin/tps/{tpsID}",
+      "status": 200
+    },
+    {
+      "id": "admin.tps.get.missing",
+      "method": "GET",
+      "route": "/admin/tps/{tpsID}",
+      "status": 404
+    },
+    {
+      "id": "admin.tps.update",
+      "method": "PUT",
+      "route": "/admin/tps/{tpsID}",
+      "status": 200
+    },
+    {
+      "id": "admin.tps.qr.get",
+      "method": "GET",
+      "route": "/admin/tps/{tpsID}/qr",
+      "status": 200
+    },
+    {
+      "id": "admin.tps.qr.rotate",
+      "method": "POST",
+      "route": "/admin/tps/{tpsID}/qr/rotate",
+      "status": 200
+    },
+    {
+      "id": "admin.tps.qr.get.after-rotate",
+      "method": "GET",
+      "route": "/admin/tps/{tpsID}/qr",
+      "status": 200
+    },
+    {
+      "id": "admin.tps.qr.print",
+      "method": "GET",
+      "route": "/admin/tps/{tpsID}/qr/print",
+      "status": 200
+    },
+    {
+      "id": "admin.tps.qr.get.seeded",
+      "method": "GET",
+      "route": "/admin/tps/{tpsID}/qr",
+      "status": 200
+    },
+    {
+      "id": "admin.tps.operators.list",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/tps/{tpsID}/operators",
+      "status": 200
+    },
+    {
+      "id": "admin.tps.operators.create",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/tps/{tpsID}/operators",
+      "status": 201
+    },
+    {
+      "id": "admin.tps.operators.create.duplicate",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/tps/{tpsID}/operators",
+      "status": 409
+    },
+    {
+      "id": "admin.tps.operators.create.by-operator",
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/tps/{tpsID}/operators",
+      "status": 403
+    },
+    {
+      "id": "admin.tps.operators.list.after",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/tps/{tpsID}/operators",
+      "status": 200
+    },
+    {
+      "id": "auth.login.operator9",
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200
+    },
+    {
+      "id": "tps-panel.dashboard.operator9",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/tps/{tpsID}/dashboard",
+      "status": 200
+    },
+    {
+      "id": "admin.tps.operators.delete",
+      "method": "DELETE",
+      "route": "/admin/elections/{electionID}/tps/{tpsID}/operators/{userID}",
+      "status": 200
+    },
+    {
+      "id": "admin.tps.operators.delete.again",
+      "method": "DELETE",
+      "route": "/admin/elections/{electionID}/tps/{tpsID}/operators/{userID}",
+      "status": 404
+    },
+    {
+      "id": "admin.tps.allocation.tps1",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/tps/{tpsID}/allocation",
+      "status": 200
+    },
+    {
+      "id": "admin.tps.activity.tps1",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/tps/{tpsID}/activity",
+      "status": 200
+    },
+    {
+      "id": "admin.tps.allocation.operator",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/tps/{tpsID}/allocation",
+      "status": 403
+    },
+    {
+      "id": "admin.tps.delete",
+      "method": "DELETE",
+      "route": "/admin/tps/{tpsID}",
+      "status": 204
+    },
+    {
+      "id": "admin.tps.delete.again",
+      "method": "DELETE",
+      "route": "/admin/tps/{tpsID}",
+      "status": 404
+    },
+    {
+      "id": "admin.tps.list.e1.after",
+      "method": "GET",
+      "route": "/admin/tps",
+      "status": 200
+    },
+    {
+      "id": "admin.monitoring.live-count.e1.final",
+      "method": "GET",
+      "route": "/admin/monitoring/live-count/{electionID}",
+      "status": 200
+    },
+    {
+      "id": "admin.elections.summary.e1.final",
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/summary",
+      "status": 200
+    },
+    {
+      "id": "candidates.public.list.e1.final",
+      "method": "GET",
+      "route": "/elections/{electionID}/candidates",
+      "status": 200
+    },
+    {
+      "id": "elections.current.final",
+      "method": "GET",
+      "route": "/elections/current",
+      "status": 200
+    },
+    {
+      "id": "auth.logout.studentA",
+      "method": "POST",
+      "route": "/auth/logout",
+      "status": 200
+    },
+    {
+      "id": "auth.me.studentA.after-logout",
+      "method": "GET",
+      "route": "/auth/me",
+      "status": 200
+    },
+    {
+      "id": "auth.logout.admin",
+      "method": "POST",
+      "route": "/auth/logout",
+      "status": 200
+    },
+    {
+      "id": "auth.logout.anon",
+      "method": "POST",
+      "route": "/auth/logout",
+      "status": 401
+    }
+  ],
+  "skipped": [],
+  "notCovered": [
+    {
+      "method": "POST",
+      "route": "/voting/tps/cast",
+      "reason": "TPS vote path: no frontend caller (matrix section 6, TPSVoting.tsx is a mock)"
+    },
+    {
+      "method": "POST",
+      "route": "/voting/tps/ballots/parse-qr",
+      "reason": "TPS ballot QR: no frontend caller (matrix section 6)"
+    },
+    {
+      "method": "POST",
+      "route": "/voting/tps/ballots/cast-from-qr",
+      "reason": "TPS ballot QR cast: no frontend caller (matrix section 6)"
+    },
+    {
+      "method": "POST",
+      "route": "/tps/{tpsID}/checkins/{checkinID}/scan-candidate",
+      "reason": "operator ballot scan: no frontend caller (matrix section 6)"
+    },
+    {
+      "method": "POST",
+      "route": "/tps/{tpsID}/checkins",
+      "reason": "no frontend caller"
+    },
+    {
+      "method": "POST",
+      "route": "/tps/checkin/scan",
+      "reason": "voter-side check-in: no frontend caller"
+    },
+    {
+      "method": "GET",
+      "route": "/tps/checkin/status",
+      "reason": "voter-side check-in: no frontend caller"
+    },
+    {
+      "method": "GET",
+      "route": "/voting/receipt",
+      "reason": "stub that always answers has_voted=false, no caller; never golden (plan step 1)"
+    },
+    {
+      "method": "GET",
+      "route": "/voting/tps/status",
+      "reason": "stub, no caller; never golden"
+    },
+    {
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/voters/import",
+      "reason": "CSV import: both client functions are dead (matrix section 6); transport redesigned in step 20 (DEV-I1), parity by fixture CSVs there"
+    },
+    {
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/voters/lookup",
+      "reason": "no live caller"
+    },
+    {
+      "method": "POST",
+      "route": "/auth/refresh",
+      "reason": "only caller is dead; Go refresh can never match (defect 2), rebuilt by fix b (DEV-B1)"
+    },
+    {
+      "method": "GET",
+      "route": "/auth/logout-page",
+      "reason": "no caller"
+    },
+    {
+      "method": "POST",
+      "route": "/tps-panel/auth/login",
+      "reason": "no caller; not ported (plan step 1)"
+    },
+    {
+      "method": "GET",
+      "route": "/elections/current-for-registration",
+      "reason": "no caller"
+    },
+    {
+      "method": "GET",
+      "route": "/admin/elections/{electionID}/analytics/*",
+      "reason": "9 analytics routes, no frontend caller (matrix section 6); 4 of them join votes to voters and are never ported"
+    },
+    {
+      "method": "GET",
+      "route": "/admin/monitoring/summary",
+      "reason": "no caller"
+    },
+    {
+      "method": "GET",
+      "route": "/admin/monitoring/participation/{electionID}",
+      "reason": "no caller"
+    },
+    {
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/open-voting",
+      "reason": "alias of actions/open-voting (same handler)"
+    },
+    {
+      "method": "POST",
+      "route": "/admin/elections/{electionID}/close-voting",
+      "reason": "alias of actions/close-voting (same handler)"
+    },
+    {
+      "method": "GET",
+      "route": "/admin/tps/{tpsID}/allocation",
+      "reason": "alias (cond caller only)"
+    },
+    {
+      "method": "GET",
+      "route": "/admin/tps/{tpsID}/activity",
+      "reason": "alias (cond caller only)"
+    },
+    {
+      "method": "*",
+      "route": "unreachable-in-Go routes (matrix section 4)",
+      "reason": "chi never routes to them"
+    },
+    {
+      "method": "*",
+      "route": "other routes labelled unused in the matrix",
+      "reason": "no live or fallback frontend caller (assumption 7)"
+    }
+  ]
+}

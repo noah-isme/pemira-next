@@ -1,0 +1,51 @@
+{
+  "id": "elections.phases.e8",
+  "as": null,
+  "method": "GET",
+  "route": "/elections/{electionID}/phases",
+  "path": "/elections/8/phases",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{election_id,phases}",
+  "body": {
+    "election_id": 8,
+    "phases": [
+      {
+        "key": "REGISTRATION",
+        "label": "Pendaftaran",
+        "start_at": "<ts>",
+        "end_at": "<ts>"
+      },
+      {
+        "key": "VERIFICATION",
+        "label": "Verifikasi Berkas",
+        "start_at": "<ts>",
+        "end_at": "<ts>"
+      },
+      {
+        "key": "CAMPAIGN",
+        "label": "Masa Kampanye",
+        "start_at": "<ts>",
+        "end_at": "<ts>"
+      },
+      {
+        "key": "QUIET_PERIOD",
+        "label": "Masa Tenang",
+        "start_at": "<ts>",
+        "end_at": "<ts>"
+      },
+      {
+        "key": "VOTING",
+        "label": "Voting",
+        "start_at": "<ts>",
+        "end_at": "<ts>"
+      },
+      {
+        "key": "RECAP",
+        "label": "Rekapitulasi",
+        "start_at": "<ts>",
+        "end_at": "<ts>"
+      }
+    ]
+  }
+}

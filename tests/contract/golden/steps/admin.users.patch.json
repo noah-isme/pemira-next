@@ -1,0 +1,23 @@
+{
+  "id": "admin.users.patch",
+  "as": "admin",
+  "method": "PATCH",
+  "route": "/admin/users/{userID}",
+  "path": "/admin/users/<id:5>",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "success{data}",
+  "body": {
+    "data": {
+      "id": "<id:5>",
+      "username": "panitia.uji",
+      "email": "panitia.uji2@example.test",
+      "full_name": "Panitia Uji (ubah)",
+      "role": "ADMIN",
+      "is_active": true,
+      "login_count": 0,
+      "created_at": "<ts>",
+      "updated_at": "<ts>"
+    }
+  }
+}

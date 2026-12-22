@@ -1,0 +1,15 @@
+{
+  "id": "admin.branding.get",
+  "as": "admin",
+  "method": "GET",
+  "route": "/admin/elections/{electionID}/branding",
+  "path": "/admin/elections/1/branding",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{primary_logo_id,secondary_logo_id,updated_at}",
+  "body": {
+    "primary_logo_id": null,
+    "secondary_logo_id": null,
+    "updated_at": "<ts>"
+  }
+}

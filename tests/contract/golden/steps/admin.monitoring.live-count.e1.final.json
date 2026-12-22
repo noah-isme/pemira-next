@@ -1,0 +1,49 @@
+{
+  "id": "admin.monitoring.live-count.e1.final",
+  "as": "admin",
+  "method": "GET",
+  "route": "/admin/monitoring/live-count/{electionID}",
+  "path": "/admin/monitoring/live-count/1",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "success{data}",
+  "body": {
+    "data": {
+      "election_id": 1,
+      "timestamp": "<ts>",
+      "total_votes": 5,
+      "participation": {
+        "election_id": 1,
+        "total_eligible": 10,
+        "total_voted": 5,
+        "participation_pct": 50
+      },
+      "candidate_votes": {
+        "1": 3,
+        "2": 1,
+        "3": 1
+      },
+      "tps_stats": [
+        {
+          "tps_id": 1,
+          "tps_name": "TPS Contoh 1",
+          "code": "TPS-01",
+          "total_votes": 0,
+          "total_checkins": 3,
+          "approved_checkins": 3,
+          "pending_checkins": 0,
+          "last_activity_at": "<ts>"
+        },
+        {
+          "tps_id": 2,
+          "tps_name": "TPS Contoh 2",
+          "code": "TPS-02",
+          "total_votes": 0,
+          "total_checkins": 0,
+          "approved_checkins": 0,
+          "pending_checkins": 0
+        }
+      ]
+    }
+  }
+}

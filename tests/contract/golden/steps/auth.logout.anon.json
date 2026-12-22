@@ -1,0 +1,14 @@
+{
+  "id": "auth.logout.anon",
+  "as": null,
+  "method": "POST",
+  "route": "/auth/logout",
+  "path": "/auth/logout",
+  "status": 401,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "UNAUTHORIZED",
+    "message": "Missing authorization header."
+  }
+}

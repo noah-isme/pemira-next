@@ -1,0 +1,14 @@
+{
+  "id": "admin.elections.phases.put.bad-key",
+  "as": "admin",
+  "method": "PUT",
+  "route": "/admin/elections/{electionID}/phases",
+  "path": "/admin/elections/<id:4>/phases",
+  "status": 422,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "INVALID_PHASE_KEY",
+    "message": "Key tahapan tidak valid atau tidak lengkap."
+  }
+}

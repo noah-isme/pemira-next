@@ -1,0 +1,16 @@
+{
+  "id": "admin.tps.qr.print",
+  "as": "admin",
+  "method": "GET",
+  "route": "/admin/tps/{tpsID}/qr/print",
+  "path": "/admin/tps/<id:1>/qr/print",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{code,name,qr_payload,tps_id}",
+  "body": {
+    "tps_id": "<id:1>",
+    "code": "TPS-09",
+    "name": "TPS Skenario (ubah)",
+    "qr_payload": "pemira://tps-checkin?t=<b64>"
+  }
+}

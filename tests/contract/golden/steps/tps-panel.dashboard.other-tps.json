@@ -1,0 +1,14 @@
+{
+  "id": "tps-panel.dashboard.other-tps",
+  "as": "operator",
+  "method": "GET",
+  "route": "/admin/elections/{electionID}/tps/{tpsID}/dashboard",
+  "path": "/admin/elections/1/tps/2/dashboard",
+  "status": 403,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "TPS_ACCESS_DENIED",
+    "message": "Panitia TPS tidak di-assign ke TPS ini"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "admin.candidates.media.get",
+  "as": "admin",
+  "method": "GET",
+  "route": "/admin/candidates/{candidateID}/media/{mediaID}",
+  "path": "/admin/candidates/<id:1>/media/<uuid:2>",
+  "status": 200,
+  "contentType": "image/png",
+  "envelope": "non-object",
+  "body": {
+    "binary": "image/png",
+    "bytes": 70,
+    "sha256": "497790947d466676"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "admin.users.delete.again",
+  "as": "admin",
+  "method": "DELETE",
+  "route": "/admin/users/{userID}",
+  "path": "/admin/users/<id:5>",
+  "status": 404,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "NOT_FOUND",
+    "message": "User tidak ditemukan"
+  }
+}

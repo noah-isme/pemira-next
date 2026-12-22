@@ -1,0 +1,13 @@
+{
+  "id": "voting.online.signature.studentA",
+  "as": "studentA",
+  "method": "POST",
+  "route": "/voting/online/signature",
+  "path": "/voting/online/signature",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{message}",
+  "body": {
+    "message": "Tanda tangan digital berhasil disimpan."
+  }
+}

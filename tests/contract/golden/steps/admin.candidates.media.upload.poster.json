@@ -1,0 +1,16 @@
+{
+  "id": "admin.candidates.media.upload.poster",
+  "as": "admin",
+  "method": "POST",
+  "route": "/admin/candidates/{candidateID}/media",
+  "path": "/admin/candidates/<id:1>/media",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{content_type,id,size,slot}",
+  "body": {
+    "content_type": "image/png",
+    "id": "<uuid:2>",
+    "size": 70,
+    "slot": "poster"
+  }
+}

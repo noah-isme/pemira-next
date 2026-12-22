@@ -1,0 +1,14 @@
+{
+  "id": "auth.login.panitia.deactivated",
+  "as": null,
+  "method": "POST",
+  "route": "/auth/login",
+  "path": "/auth/login",
+  "status": 403,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "USER_INACTIVE",
+    "message": "Akun tidak aktif."
+  }
+}

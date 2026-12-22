@@ -1,0 +1,27 @@
+{
+  "id": "tps-panel.checkin.manual.online-voter",
+  "as": "operator",
+  "method": "POST",
+  "route": "/admin/elections/{electionID}/tps/{tpsID}/checkin/manual",
+  "path": "/admin/elections/1/tps/1/checkin/manual",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "success{data,success}",
+  "body": {
+    "data": {
+      "checkin_id": "<id:2>",
+      "checkin_time": "<ts>",
+      "election_id": 1,
+      "status": "CHECKED_IN",
+      "tps_id": 1,
+      "voter": {
+        "faculty": "Fakultas Contoh Teknik",
+        "id": 4,
+        "name": "Mahasiswa Contoh Empat",
+        "nim": "2000000004",
+        "program": "Sistem Contoh Informasi"
+      }
+    },
+    "success": true
+  }
+}

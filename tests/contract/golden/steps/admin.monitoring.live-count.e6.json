@@ -1,0 +1,39 @@
+{
+  "id": "admin.monitoring.live-count.e6",
+  "as": "admin",
+  "method": "GET",
+  "route": "/admin/monitoring/live-count/{electionID}",
+  "path": "/admin/monitoring/live-count/6",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "success{data}",
+  "body": {
+    "data": {
+      "election_id": 6,
+      "timestamp": "<ts>",
+      "total_votes": 3,
+      "participation": {
+        "election_id": 6,
+        "total_eligible": 3,
+        "total_voted": 3,
+        "participation_pct": 100
+      },
+      "candidate_votes": {
+        "4": 2,
+        "5": 1
+      },
+      "tps_stats": [
+        {
+          "tps_id": 3,
+          "tps_name": "TPS Rekap 1",
+          "code": "TPS-R1",
+          "total_votes": 1,
+          "total_checkins": 0,
+          "approved_checkins": 0,
+          "pending_checkins": 0,
+          "last_activity_at": "<ts>"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "master.staff-positions",
+  "as": null,
+  "method": "GET",
+  "route": "/master/staff-positions",
+  "path": "/master/staff-positions",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "success{data}",
+  "body": {
+    "data": [
+      {
+        "id": 1,
+        "code": "STAF",
+        "name": "Staf",
+        "created_at": "<ts>",
+        "updated_at": "<ts>"
+      }
+    ]
+  }
+}

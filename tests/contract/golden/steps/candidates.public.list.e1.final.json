@@ -1,0 +1,62 @@
+{
+  "id": "candidates.public.list.e1.final",
+  "as": null,
+  "method": "GET",
+  "route": "/elections/{electionID}/candidates",
+  "path": "/elections/1/candidates",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "success{data}",
+  "body": {
+    "data": {
+      "items": [
+        {
+          "id": 1,
+          "election_id": 1,
+          "number": 1,
+          "name": "Calon Satu - Wakil Satu",
+          "photo_url": "local-fixture/candidates/1.png",
+          "short_bio": "Bio contoh",
+          "tagline": "",
+          "faculty_name": "Fakultas Contoh Teknik",
+          "study_program_name": "Teknik Contoh Informatika",
+          "status": "PUBLISHED",
+          "stats": {
+            "total_votes": 0,
+            "percentage": 0
+          },
+          "qr_code": {
+            "id": "<id:3>",
+            "token": "CAND01-<rand:12>",
+            "url": "https://pemira.local/ballot-qr/CAND01-<rand:12>",
+            "payload": "PEMIRA-UNIWA|E:1|C:1|V:2",
+            "version": 2,
+            "is_active": true
+          }
+        },
+        {
+          "id": 2,
+          "election_id": 1,
+          "number": 2,
+          "name": "Calon Dua - Wakil Dua",
+          "photo_url": "local-fixture/candidates/2.png",
+          "short_bio": "Bio contoh",
+          "tagline": "",
+          "faculty_name": "Fakultas Contoh Ekonomi",
+          "study_program_name": "Manajemen Contoh",
+          "status": "PUBLISHED",
+          "stats": {
+            "total_votes": 0,
+            "percentage": 0
+          }
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total_items": 2,
+        "total_pages": 1
+      }
+    }
+  }
+}

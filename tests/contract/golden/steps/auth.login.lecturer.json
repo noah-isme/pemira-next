@@ -1,0 +1,24 @@
+{
+  "id": "auth.login.lecturer",
+  "as": null,
+  "method": "POST",
+  "route": "/auth/login",
+  "path": "/auth/login",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{access_token,expires_in,refresh_token,token_type,user}",
+  "body": {
+    "access_token": "<jwt>",
+    "refresh_token": "<b64>=",
+    "token_type": "Bearer",
+    "expires_in": 86400,
+    "user": {
+      "id": 5,
+      "username": "9000000001",
+      "role": "LECTURER",
+      "voter_id": 3,
+      "lecturer_id": 1,
+      "profile": {}
+    }
+  }
+}

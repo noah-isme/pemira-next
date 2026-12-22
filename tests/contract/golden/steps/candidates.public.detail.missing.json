@@ -1,0 +1,14 @@
+{
+  "id": "candidates.public.detail.missing",
+  "as": null,
+  "method": "GET",
+  "route": "/elections/{electionID}/candidates/{candidateID}",
+  "path": "/elections/1/candidates/999",
+  "status": 404,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "NOT_FOUND",
+    "message": "Kandidat tidak ditemukan untuk pemilu ini."
+  }
+}

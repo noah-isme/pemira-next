@@ -1,0 +1,43 @@
+{
+  "id": "admin.candidates.qr.generate.c1",
+  "as": "admin",
+  "method": "POST",
+  "route": "/admin/elections/{electionID}/candidates/{candidateID}/qr/generate",
+  "path": "/admin/elections/1/candidates/1/qr/generate",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{cohort_year,election_id,faculty_name,id,long_bio,main_programs,media,missions,name,number,photo_url,qr_code,short_bio,social_links,stats,status,study_program_name,tagline,vision}",
+  "body": {
+    "id": 1,
+    "election_id": 1,
+    "number": 1,
+    "name": "Calon Satu - Wakil Satu",
+    "photo_url": "local-fixture/candidates/1.png",
+    "short_bio": "Bio contoh",
+    "long_bio": "",
+    "tagline": "",
+    "faculty_name": "Fakultas Contoh Teknik",
+    "study_program_name": "Teknik Contoh Informatika",
+    "cohort_year": 2022,
+    "vision": "Visi contoh satu",
+    "missions": [
+      "Misi contoh A"
+    ],
+    "main_programs": [],
+    "media": {},
+    "social_links": [],
+    "status": "PUBLISHED",
+    "stats": {
+      "total_votes": 0,
+      "percentage": 0
+    },
+    "qr_code": {
+      "id": "<id:2>",
+      "token": "CAND01-<rand:12>",
+      "url": "https://pemira.local/ballot-qr/CAND01-<rand:12>",
+      "payload": "PEMIRA-UNIWA|E:1|C:1|V:1",
+      "version": 1,
+      "is_active": true
+    }
+  }
+}

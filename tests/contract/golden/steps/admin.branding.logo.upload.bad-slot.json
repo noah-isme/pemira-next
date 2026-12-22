@@ -1,0 +1,14 @@
+{
+  "id": "admin.branding.logo.upload.bad-slot",
+  "as": "admin",
+  "method": "POST",
+  "route": "/admin/elections/{electionID}/branding/logo/{slot}",
+  "path": "/admin/elections/1/branding/logo/tertiary",
+  "status": 400,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "VALIDATION_ERROR",
+    "message": "slot harus primary atau secondary."
+  }
+}

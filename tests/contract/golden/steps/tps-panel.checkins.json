@@ -1,0 +1,45 @@
+{
+  "id": "tps-panel.checkins",
+  "as": "operator",
+  "method": "GET",
+  "route": "/admin/elections/{electionID}/tps/{tpsID}/checkins",
+  "path": "/admin/elections/1/tps/1/checkins",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{items,total}",
+  "body": {
+    "items": [
+      {
+        "checkin_id": "<id:2>",
+        "voter_id": 4,
+        "name": "Mahasiswa Contoh Empat",
+        "nim": "2000000004",
+        "faculty": "Fakultas Contoh Teknik",
+        "program": "Sistem Contoh Informasi",
+        "status": "CHECKED_IN",
+        "checkin_time": "<ts>"
+      },
+      {
+        "checkin_id": "<id:4>",
+        "voter_id": 7,
+        "name": "Mahasiswa Contoh Tujuh",
+        "nim": "2000000007",
+        "faculty": "Fakultas Contoh Teknik",
+        "program": "Teknik Contoh Informatika",
+        "status": "CHECKED_IN",
+        "checkin_time": "<ts>"
+      },
+      {
+        "checkin_id": "<id:1>",
+        "voter_id": 2,
+        "name": "Mahasiswa Contoh Dua",
+        "nim": "2000000002",
+        "faculty": "Fakultas Contoh Ekonomi",
+        "program": "Manajemen Contoh",
+        "status": "CHECKED_IN",
+        "checkin_time": "<ts>"
+      }
+    ],
+    "total": 3
+  }
+}

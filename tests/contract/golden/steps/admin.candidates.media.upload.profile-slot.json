@@ -1,0 +1,14 @@
+{
+  "id": "admin.candidates.media.upload.profile-slot",
+  "as": "admin",
+  "method": "POST",
+  "route": "/admin/candidates/{candidateID}/media",
+  "path": "/admin/candidates/<id:1>/media",
+  "status": 400,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "INVALID_REQUEST",
+    "message": "Gunakan endpoint /media/profile untuk foto profil."
+  }
+}

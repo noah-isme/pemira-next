@@ -1,0 +1,33 @@
+{
+  "id": "admin.users.list.filter",
+  "as": "admin",
+  "method": "GET",
+  "route": "/admin/users",
+  "path": "/admin/users?role=TPS_OPERATOR&page=1&limit=20",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "success{data}",
+  "body": {
+    "data": {
+      "items": [
+        {
+          "id": 2,
+          "username": "operator.tps1",
+          "email": "operator1@example.test",
+          "full_name": "Operator TPS Satu",
+          "role": "TPS_OPERATOR",
+          "tps_id": 1,
+          "is_active": true,
+          "last_login_at": "<ts>",
+          "login_count": 1,
+          "created_at": "<ts>",
+          "updated_at": "<ts>"
+        }
+      ],
+      "limit": 20,
+      "page": 1,
+      "total_items": 1,
+      "total_pages": 1
+    }
+  }
+}

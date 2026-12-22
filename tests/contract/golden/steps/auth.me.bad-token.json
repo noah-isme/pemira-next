@@ -1,0 +1,14 @@
+{
+  "id": "auth.me.bad-token",
+  "as": "bogus",
+  "method": "GET",
+  "route": "/auth/me",
+  "path": "/auth/me",
+  "status": 401,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "INVALID_TOKEN",
+    "message": "Token tidak valid."
+  }
+}

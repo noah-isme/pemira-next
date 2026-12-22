@@ -1,0 +1,14 @@
+{
+  "id": "tps-panel.dashboard.student",
+  "as": "studentC",
+  "method": "GET",
+  "route": "/admin/elections/{electionID}/tps/{tpsID}/dashboard",
+  "path": "/admin/elections/1/tps/1/dashboard",
+  "status": 403,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "FORBIDDEN",
+    "message": "Akses ditolak."
+  }
+}

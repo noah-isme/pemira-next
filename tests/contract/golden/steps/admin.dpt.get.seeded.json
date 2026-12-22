@@ -1,0 +1,31 @@
+{
+  "id": "admin.dpt.get.seeded",
+  "as": "admin",
+  "method": "GET",
+  "route": "/admin/elections/{electionID}/voters/{voterID}",
+  "path": "/admin/elections/1/voters/1?_t=<cachebuster>",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{class_label,cohort_year,email,faculty_name,has_account,name,nim,semester,status,study_program_name,voter_id,voter_type}",
+  "body": {
+    "voter_id": 1,
+    "nim": "2000000001",
+    "name": "Mahasiswa Contoh Satu",
+    "faculty_name": "Fakultas Contoh Teknik",
+    "study_program_name": "Teknik Contoh Informatika",
+    "semester": "5",
+    "class_label": "5",
+    "cohort_year": 2022,
+    "email": "2000000001.baru@example.test",
+    "has_account": true,
+    "voter_type": "STUDENT",
+    "status": {
+      "is_eligible": true,
+      "has_voted": true,
+      "last_vote_at": "<ts>",
+      "voting_method": "ONLINE",
+      "last_vote_channel": "ONLINE",
+      "digital_signature_url": "<origin>/storage/v1/object/public/media/signatures/1/1.png"
+    }
+  }
+}

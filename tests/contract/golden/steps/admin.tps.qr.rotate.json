@@ -1,0 +1,20 @@
+{
+  "id": "admin.tps.qr.rotate",
+  "as": "admin",
+  "method": "POST",
+  "route": "/admin/tps/{tpsID}/qr/rotate",
+  "path": "/admin/tps/<id:1>/qr/rotate",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{active_qr,code,name,tps_id}",
+  "body": {
+    "tps_id": "<id:1>",
+    "code": "TPS-09",
+    "name": "TPS Skenario (ubah)",
+    "active_qr": {
+      "id": "<id:1>",
+      "qr_token": "<b64>",
+      "created_at": "<ts>"
+    }
+  }
+}

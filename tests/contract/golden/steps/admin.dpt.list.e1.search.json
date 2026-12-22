@@ -1,0 +1,43 @@
+{
+  "id": "admin.dpt.list.e1.search",
+  "as": "admin",
+  "method": "GET",
+  "route": "/admin/elections/{electionID}/voters",
+  "path": "/admin/elections/1/voters?search=Contoh Dua&page=1&limit=20",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "success{data}",
+  "body": {
+    "data": {
+      "items": [
+        {
+          "election_voter_id": 2,
+          "election_id": 1,
+          "voter_id": 2,
+          "nim": "2000000002",
+          "status": "VERIFIED",
+          "voting_method": "TPS",
+          "tps_id": 1,
+          "updated_at": "<ts>",
+          "voter_type": "STUDENT",
+          "name": "Mahasiswa Contoh Dua",
+          "email": "2000000002@example.test",
+          "faculty_code": "FEB",
+          "faculty_name": "Fakultas Contoh Ekonomi",
+          "study_program_code": "MJ",
+          "study_program_name": "Manajemen Contoh",
+          "cohort_year": 2023,
+          "semester": 3,
+          "academic_status": "ACTIVE",
+          "has_voted": true,
+          "last_login_at": "<ts>",
+          "is_blacklisted": false
+        }
+      ],
+      "limit": 20,
+      "page": 1,
+      "total_items": 1,
+      "total_pages": 1
+    }
+  }
+}

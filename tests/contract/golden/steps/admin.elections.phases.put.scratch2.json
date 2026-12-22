@@ -1,0 +1,54 @@
+{
+  "id": "admin.elections.phases.put.scratch2",
+  "as": "admin",
+  "method": "PUT",
+  "route": "/admin/elections/{electionID}/phases",
+  "path": "/admin/elections/<id:4>/phases",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "success{data,success}",
+  "body": {
+    "data": {
+      "election_id": "<id:4>",
+      "phases": [
+        {
+          "key": "REGISTRATION",
+          "label": "Pendaftaran",
+          "start_at": "<ts>",
+          "end_at": "<ts>"
+        },
+        {
+          "key": "VERIFICATION",
+          "label": "Verifikasi Berkas",
+          "start_at": "<ts>",
+          "end_at": "<ts>"
+        },
+        {
+          "key": "CAMPAIGN",
+          "label": "Masa Kampanye",
+          "start_at": "<ts>",
+          "end_at": "<ts>"
+        },
+        {
+          "key": "QUIET_PERIOD",
+          "label": "Masa Tenang",
+          "start_at": "<ts>",
+          "end_at": "<ts>"
+        },
+        {
+          "key": "VOTING",
+          "label": "Voting",
+          "start_at": "<ts>",
+          "end_at": "<ts>"
+        },
+        {
+          "key": "RECAP",
+          "label": "Rekapitulasi",
+          "start_at": "<ts>",
+          "end_at": "<ts>"
+        }
+      ]
+    },
+    "success": true
+  }
+}

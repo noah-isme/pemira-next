@@ -1,0 +1,13 @@
+{
+  "id": "admin.voters.get.broken",
+  "as": "admin",
+  "method": "GET",
+  "route": "/admin/voters/{voterID}",
+  "path": "/admin/voters/1",
+  "status": 404,
+  "contentType": "text/plain",
+  "envelope": "non-object",
+  "body": {
+    "text": "404 page not found\n"
+  }
+}

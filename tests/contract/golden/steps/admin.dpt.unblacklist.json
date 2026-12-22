@@ -1,0 +1,15 @@
+{
+  "id": "admin.dpt.unblacklist",
+  "as": "admin",
+  "method": "POST",
+  "route": "/admin/elections/{electionID}/voters/{voterID}/unblacklist",
+  "path": "/admin/elections/1/voters/4/unblacklist",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "success{data}",
+  "body": {
+    "data": {
+      "message": "Blacklist akun pemilih berhasil dihapus"
+    }
+  }
+}

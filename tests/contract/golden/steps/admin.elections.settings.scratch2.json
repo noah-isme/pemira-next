@@ -1,0 +1,128 @@
+{
+  "id": "admin.elections.settings.scratch2",
+  "as": "admin",
+  "method": "GET",
+  "route": "/admin/elections/{electionID}/settings",
+  "path": "/admin/elections/<id:4>/settings",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{branding,election,mode_settings,phases}",
+  "body": {
+    "branding": {
+      "primary_logo_id": null,
+      "secondary_logo_id": null,
+      "updated_at": "<ts>"
+    },
+    "election": {
+      "id": "<id:4>",
+      "year": 2027,
+      "code": "pemira-skenario-fase",
+      "slug": "pemira-skenario-fase",
+      "name": "Pemira Skenario Fase",
+      "academic_year": "2026/2027",
+      "status": "DRAFT",
+      "current_phase": "DRAFT",
+      "online_enabled": true,
+      "tps_enabled": true,
+      "voting_window": {
+        "start_at": "<ts>",
+        "end_at": "<ts>"
+      },
+      "phases": [
+        {
+          "key": "REGISTRATION",
+          "label": "Pendaftaran",
+          "start_at": "<ts>",
+          "end_at": "<ts>"
+        },
+        {
+          "key": "VERIFICATION",
+          "label": "Verifikasi Berkas",
+          "start_at": "<ts>",
+          "end_at": "<ts>"
+        },
+        {
+          "key": "CAMPAIGN",
+          "label": "Masa Kampanye",
+          "start_at": "<ts>",
+          "end_at": "<ts>"
+        },
+        {
+          "key": "QUIET_PERIOD",
+          "label": "Masa Tenang",
+          "start_at": "<ts>",
+          "end_at": "<ts>"
+        },
+        {
+          "key": "VOTING",
+          "label": "Voting",
+          "start_at": "<ts>",
+          "end_at": "<ts>"
+        },
+        {
+          "key": "RECAP",
+          "label": "Rekapitulasi",
+          "start_at": "<ts>",
+          "end_at": "<ts>"
+        }
+      ],
+      "created_at": "<ts>",
+      "updated_at": "<ts>"
+    },
+    "mode_settings": {
+      "election_id": "<id:4>",
+      "online_enabled": true,
+      "tps_enabled": true,
+      "online_settings": {
+        "login_url": "https://pemira.example.test/login",
+        "max_sessions_per_voter": 1
+      },
+      "tps_settings": {
+        "require_checkin": true,
+        "require_ballot_qr": false
+      },
+      "updated_at": "<ts>"
+    },
+    "phases": {
+      "election_id": "<id:4>",
+      "phases": [
+        {
+          "key": "REGISTRATION",
+          "label": "Pendaftaran",
+          "start_at": "<ts>",
+          "end_at": "<ts>"
+        },
+        {
+          "key": "VERIFICATION",
+          "label": "Verifikasi Berkas",
+          "start_at": "<ts>",
+          "end_at": "<ts>"
+        },
+        {
+          "key": "CAMPAIGN",
+          "label": "Masa Kampanye",
+          "start_at": "<ts>",
+          "end_at": "<ts>"
+        },
+        {
+          "key": "QUIET_PERIOD",
+          "label": "Masa Tenang",
+          "start_at": "<ts>",
+          "end_at": "<ts>"
+        },
+        {
+          "key": "VOTING",
+          "label": "Voting",
+          "start_at": "<ts>",
+          "end_at": "<ts>"
+        },
+        {
+          "key": "RECAP",
+          "label": "Rekapitulasi",
+          "start_at": "<ts>",
+          "end_at": "<ts>"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "id": "admin.candidates.list.e1.after-delete",
+  "as": "admin",
+  "method": "GET",
+  "route": "/admin/elections/{electionID}/candidates",
+  "path": "/admin/elections/1/candidates?page=1&limit=50",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{items,pagination}",
+  "body": {
+    "items": [
+      {
+        "id": 1,
+        "election_id": 1,
+        "number": 1,
+        "name": "Calon Satu - Wakil Satu",
+        "photo_url": "local-fixture/candidates/1.png",
+        "short_bio": "Bio contoh",
+        "long_bio": "",
+        "tagline": "",
+        "faculty_name": "Fakultas Contoh Teknik",
+        "study_program_name": "Teknik Contoh Informatika",
+        "cohort_year": 2022,
+        "vision": "Visi contoh satu",
+        "missions": [
+          "Misi contoh A"
+        ],
+        "main_programs": [],
+        "media": {},
+        "social_links": [],
+        "status": "PUBLISHED",
+        "stats": {
+          "total_votes": 0,
+          "percentage": 0
+        },
+        "qr_code": {
+          "id": "<id:3>",
+          "token": "CAND01-<rand:12>",
+          "url": "https://pemira.local/ballot-qr/CAND01-<rand:12>",
+          "payload": "PEMIRA-UNIWA|E:1|C:1|V:2",
+          "version": 2,
+          "is_active": true
+        }
+      },
+      {
+        "id": 2,
+        "election_id": 1,
+        "number": 2,
+        "name": "Calon Dua - Wakil Dua",
+        "photo_url": "local-fixture/candidates/2.png",
+        "short_bio": "Bio contoh",
+        "long_bio": "",
+        "tagline": "",
+        "faculty_name": "Fakultas Contoh Ekonomi",
+        "study_program_name": "Manajemen Contoh",
+        "cohort_year": 2022,
+        "vision": "Visi contoh dua",
+        "missions": [
+          "Misi contoh B"
+        ],
+        "main_programs": [],
+        "media": {},
+        "social_links": [],
+        "status": "PUBLISHED",
+        "stats": {
+          "total_votes": 0,
+          "percentage": 0
+        }
+      },
+      {
+        "id": 3,
+        "election_id": 1,
+        "number": 3,
+        "name": "Calon Tiga (draf)",
+        "photo_url": "local-fixture/candidates/3.png",
+        "short_bio": "Bio contoh",
+        "long_bio": "",
+        "tagline": "",
+        "faculty_name": "Fakultas Contoh Teknik",
+        "study_program_name": "Sistem Contoh Informasi",
+        "cohort_year": 2023,
+        "vision": "Visi contoh tiga",
+        "missions": [
+          "Misi contoh C"
+        ],
+        "main_programs": [],
+        "media": {},
+        "social_links": [],
+        "status": "DRAFT",
+        "stats": {
+          "total_votes": 0,
+          "percentage": 0
+        }
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 50,
+      "total_items": 3,
+      "total_pages": 1
+    }
+  }
+}

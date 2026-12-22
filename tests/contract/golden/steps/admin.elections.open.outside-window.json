@@ -1,0 +1,14 @@
+{
+  "id": "admin.elections.open.outside-window",
+  "as": "admin",
+  "method": "POST",
+  "route": "/admin/elections/{electionID}/actions/open-voting",
+  "path": "/admin/elections/7/actions/open-voting",
+  "status": 400,
+  "contentType": "application/json",
+  "envelope": "error{code,message}",
+  "body": {
+    "code": "ELECTION_NOT_IN_VOTING_PHASE",
+    "message": "Pemilu belum memasuki jadwal voting."
+  }
+}

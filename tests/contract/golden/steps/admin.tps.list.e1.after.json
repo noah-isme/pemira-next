@@ -1,0 +1,44 @@
+{
+  "id": "admin.tps.list.e1.after",
+  "as": "admin",
+  "method": "GET",
+  "route": "/admin/tps",
+  "path": "/admin/tps?election_id=1",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{items}",
+  "body": {
+    "items": [
+      {
+        "id": 1,
+        "code": "TPS-01",
+        "name": "TPS Contoh 1",
+        "location": "Gedung Contoh A",
+        "capacity": 500,
+        "is_active": true,
+        "open_time": "07:00:00",
+        "close_time": "17:00:00",
+        "pic_name": "Petugas Contoh",
+        "pic_phone": "080000000000",
+        "has_active_qr": true,
+        "created_at": "<ts>",
+        "updated_at": "<ts>"
+      },
+      {
+        "id": 2,
+        "code": "TPS-02",
+        "name": "TPS Contoh 2",
+        "location": "Gedung Contoh B",
+        "capacity": 300,
+        "is_active": true,
+        "open_time": "07:00:00",
+        "close_time": "17:00:00",
+        "pic_name": "Petugas Contoh Dua",
+        "pic_phone": "080000000001",
+        "has_active_qr": true,
+        "created_at": "<ts>",
+        "updated_at": "<ts>"
+      }
+    ]
+  }
+}

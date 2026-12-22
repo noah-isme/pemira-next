@@ -1,0 +1,16 @@
+{
+  "id": "auth.me.panitia.deactivated",
+  "as": "panitia",
+  "method": "GET",
+  "route": "/auth/me",
+  "path": "/auth/me",
+  "status": 200,
+  "contentType": "application/json",
+  "envelope": "other{id,profile,role,username}",
+  "body": {
+    "id": "<id:5>",
+    "username": "panitia.uji",
+    "role": "ADMIN",
+    "profile": {}
+  }
+}
