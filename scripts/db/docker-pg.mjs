@@ -22,23 +22,42 @@ const freePort = () =>
     });
   });
 
+/** Pulls the image if it is not here yet, as a step of its own that Ctrl-C can stop: nothing exists to clean up. */
+export function ensureImage(/** @type {string} */ image) {
+  if (spawnSync("docker", ["image", "inspect", image], { stdio: "ignore" }).status === 0) return;
+  const r = spawnSync("docker", ["pull", image], { stdio: ["ignore", "inherit", "inherit"] });
+  if (r.status !== 0) throw new Error(`docker pull ${image} failed`);
+}
+
 /**
- * @param {{ image?: string, log?: (m: string) => void }} [opts]
+ * Removes a container, trying again until Docker says it is gone (`rm -f` also succeeds when there is none).
+ * `detached` takes the child out of this process group, but only once it has started: a second Ctrl-C that arrives
+ * in between kills it before it has removed anything.
+ */
+export function removeContainer(/** @type {string} */ name) {
+  for (let attempt = 0; attempt < 20; attempt++) {
+    if (spawnSync("docker", ["rm", "-f", name], { stdio: "ignore", detached: true }).status === 0) return;
+  }
+  console.error(`could not remove the container ${name}; remove it with: docker rm -f ${name}`);
+}
+
+/**
+ * @param {{ image?: string, log?: (m: string) => void, runArgs?: string[], name?: string }} [opts]
+ *   runArgs: more options of `docker run`. name: given by a caller that removes the container itself when interrupted;
+ *   `docker run` then runs in its own process group, so Ctrl-C cannot cut it off with the container half made.
  * @returns {Promise<{ url: string, name: string, image: string, stop: () => void }>}
  */
-export async function startDockerPostgres({ image = process.env.PEMIRA_TARGET_PG_IMAGE ?? TARGET_PG_IMAGE, log = () => {} } = {}) {
+export async function startDockerPostgres({ image = process.env.PEMIRA_TARGET_PG_IMAGE ?? TARGET_PG_IMAGE, log = () => {}, runArgs = [], name: chosen } = {}) {
   const port = await freePort();
-  const name = `pemira-next-pg-tmp-${randomBytes(4).toString("hex")}`;
+  const name = chosen ?? `pemira-next-pg-tmp-${randomBytes(4).toString("hex")}`;
   const r = spawnSync(
     "docker",
     ["run", "-d", "--rm", "--name", name, "-e", "POSTGRES_PASSWORD=localdev", "-e", "POSTGRES_DB=pemira",
-      "-p", `127.0.0.1:${port}:5432`, "--tmpfs", "/var/lib/postgresql/data:rw", image],
-    { encoding: "utf8" },
+      "-p", `127.0.0.1:${port}:5432`, "--tmpfs", "/var/lib/postgresql/data:rw", ...runArgs, image],
+    { encoding: "utf8", detached: chosen !== undefined },
   );
   if (r.status !== 0) throw new Error(`docker run ${image} failed: ${r.stderr || r.error?.message}`);
-  const stop = () => {
-    spawnSync("docker", ["rm", "-f", name], { stdio: "ignore" });
-  };
+  const stop = () => removeContainer(name);
   const url = `postgres://postgres:localdev@127.0.0.1:${port}/pemira?sslmode=disable`;
   // The entrypoint starts a temporary server for initdb and then restarts: wait for two clean probes.
   const { default: pg } = await import("pg");
