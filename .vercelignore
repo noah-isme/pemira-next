@@ -1,0 +1,32 @@
+# What `vercel deploy` uploads: an allowlist, so that a new file or folder is left out until it is named here.
+# The CLI does not read .gitignore. Look at the list with: vercel deploy --dry
+/*
+!/src
+!/public
+!/next.config.ts
+!/package.json
+!/pnpm-lock.yaml
+!/pnpm-workspace.yaml
+!/tsconfig.json
+!/vercel.json
+
+# Tests inside src/: not needed by the build, and some import from scripts/, which is not uploaded.
+__tests__
+/src/test
+*.test.ts
+*.test.tsx
+
+# Never, wherever they are.
+.env
+.env.*
+.envrc
+*.pem
+*.key
+*.sql
+*.csv
+*.xls
+*.xlsx
+*.log
+
+# Sample data of the old app with names and student numbers; nothing uses it.
+/public/api
