@@ -6,7 +6,7 @@
 // voting window has begun and which that read would open counts too (src/server/election/phase.ts, lazyTransition).
 
 /** Same list as AUTO_OPEN_FROM in src/server/election/phase.ts (compared by a test). */
-export const AUTO_OPEN_STATUSES = ["REGISTRATION", "CAMPAIGN", "QUIET_PERIOD", "VERIFICATION"];
+export const AUTO_OPEN_STATUSES = ["DRAFT", "REGISTRATION", "CAMPAIGN", "QUIET_PERIOD", "VERIFICATION"];
 
 /** @typedef {{ query: (sql: string, params?: unknown[]) => Promise<Record<string, any>[]> }} Queryable */
 

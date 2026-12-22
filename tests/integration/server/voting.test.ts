@@ -124,12 +124,12 @@ describe(`online cast on ${testDb().engine}`, () => {
     expect(await tally()).toEqual({ 1: 1 });
   });
 
-  test("the first cast at the scheduled start opens the election; one before it is refused", async () => {
+  test.each(["DRAFT", "QUIET_PERIOD"])("the first cast at the scheduled start opens the election (%s); one before it is refused", async (status) => {
     const start = new Date(Date.now() + 60_000);
-    await query("UPDATE elections SET status = 'QUIET_PERIOD', voting_start_at = $1 WHERE id = 1", [start]);
+    await query("UPDATE elections SET status = $2::election_status, voting_start_at = $1 WHERE id = 1", [start, status]);
     const c = () => castOnline({ electionId: 1, voterId: 1, candidateId: 1, keyHash: castKeyHash(1, 1, key()) });
     await expect(withClock(new Date(start.getTime() - 1), c)).rejects.toMatchObject({ code: "ELECTION_NOT_OPEN" });
-    expect((await one("SELECT status::text AS s FROM elections WHERE id = 1")).s).toBe("QUIET_PERIOD");
+    expect((await one("SELECT status::text AS s FROM elections WHERE id = 1")).s).toBe(status);
     await expect(withClock(start, c)).resolves.toMatchObject({ voted: true });
     expect((await one("SELECT status::text AS s FROM elections WHERE id = 1")).s).toBe("VOTING_OPEN");
   });

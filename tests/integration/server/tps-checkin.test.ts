@@ -136,9 +136,9 @@ describe(`station visits on ${testDb().engine}`, () => {
     expect((await one("SELECT count(*) AS n FROM admin_audit_log")).n).toBe(0);
   });
 
-  test("the first check-in at the scheduled start opens the election; one in an election that is not the current one is refused", async () => {
-    await query("UPDATE elections SET status = 'QUIET_PERIOD', voting_start_at = now() - interval '1 minute' WHERE id = 1");
-    expect((await status(student)).election).toMatchObject({ status: "QUIET_PERIOD", voting_open: true });
+  test.each(["DRAFT", "QUIET_PERIOD"])("the first check-in at the scheduled start opens the election (%s); one in an election that is not the current one is refused", async (before) => {
+    await query("UPDATE elections SET status = $1::election_status, voting_start_at = now() - interval '1 minute' WHERE id = 1", [before]);
+    expect((await status(student)).election).toMatchObject({ status: before, voting_open: true });
     expect((await scanStation(student)).status).toBe(201);
     await query("DELETE FROM tps_checkins");
     await query("UPDATE app_settings SET value = '2' WHERE key = 'active_election_id'");

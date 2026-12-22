@@ -65,6 +65,50 @@ it.each<[string, () => Response, RegExp[], RegExp | null]>([
   if (absent) expect(text).not.toMatch(absent)
 })
 
+it('opening when the schedule has already done it: said so, and the page shows it as open', async () => {
+  let status = 'DRAFT'
+  vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+    if (url.endsWith('/actions/open-voting')) {
+      status = 'VOTING_OPEN'
+      return refusal(400, 'ELECTION_ALREADY_OPENED', 'Pemilu sudah dalam status voting terbuka.')()
+    }
+    if (url.endsWith('/settings')) return Response.json({ data: { election: { id: 1, name: 'Pemilu', status, online_enabled: true, tps_enabled: true } } })
+    return Response.json({ data: {} })
+  }))
+  await act(async () => { render(<ToastProvider><PopupProvider><AdminElectionSettings /></PopupProvider></ToastProvider>) })
+  await click('Buka Voting Sekarang')
+  await click('Buka Voting')
+  expect(screen.getByText('Voting sudah terbuka sesuai jadwal.')).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Tutup Voting Sekarang' })).toBeTruthy()
+  expect(screen.queryByRole('alert')).toBeNull()
+})
+
+it('with a voting schedule the button opens voting', async () => {
+  const phase = { key: 'VOTING', label: 'Voting', start_at: '2026-06-15T01:00:00.000Z', end_at: '2026-06-15T09:00:00.000Z' }
+  vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+    if (url.endsWith('/actions/open-voting')) return Response.json({ data: { id: 1, status: 'VOTING_OPEN' } })
+    if (url.endsWith('/settings')) return Response.json({ data: { election: { id: 1, name: 'Pemilu', status: 'DRAFT', online_enabled: true, tps_enabled: true }, phases: { phases: [phase] } } })
+    return Response.json({ data: {} })
+  }))
+  await act(async () => { render(<ToastProvider><PopupProvider><AdminElectionSettings /></PopupProvider></ToastProvider>) })
+  await click('Buka Voting Sekarang')
+  await click('Buka Voting')
+  expect(screen.getByText('Voting dibuka.')).toBeTruthy()
+})
+
+it('without a voting schedule nothing is opened, and the page says what is missing', async () => {
+  const fetched = vi.fn(async (url: string) =>
+    url.endsWith('/settings')
+      ? Response.json({ data: { election: { id: 1, name: 'Pemilu', status: 'DRAFT', online_enabled: true, tps_enabled: true }, phases: { phases: [] } } })
+      : Response.json({ data: {} }))
+  vi.stubGlobal('fetch', fetched)
+  await act(async () => { render(<ToastProvider><PopupProvider><AdminElectionSettings /></PopupProvider></ToastProvider>) })
+  await click('Buka Voting Sekarang')
+  expect(screen.getByRole('alert').textContent).toMatch(/^Jadwal Voting belum disimpan\./)
+  expect(screen.queryByRole('button', { name: 'Buka Voting' })).toBeNull()
+  expect(fetched.mock.calls.some(([url]) => url.includes('/actions/'))).toBe(false)
+})
+
 it('opening fails: the reason is shown', async () => {
   await failWith('open-voting', 'CAMPAIGN', refusal(400, 'ELECTION_NOT_IN_VOTING_PHASE', 'Pemilu belum memasuki jadwal voting.'))
   await click('Buka Voting Sekarang')

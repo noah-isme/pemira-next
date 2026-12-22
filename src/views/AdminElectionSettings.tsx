@@ -82,6 +82,7 @@ const AdminElectionSettings = (): JSX.Element => {
     timeline,
     handleTimelineChange,
     timelineValid,
+    votingScheduled,
     summary,
     savingSection,
     lastUpdated,
@@ -235,6 +236,12 @@ const AdminElectionSettings = (): JSX.Element => {
       return
     }
 
+    // Without a stored schedule voting would open at once and have no end.
+    if (loaded.timeline && !votingScheduled) {
+      setControlFailure('Jadwal Voting belum disimpan. Isi dan simpan jadwalnya di tab "Tahapan & Jadwal" terlebih dahulu.')
+      return
+    }
+
     const confirmed = await showPopup({
       title: 'Buka Voting Sekarang',
       message: 'Buka voting sesuai jadwal yang telah ditentukan?',
@@ -248,6 +255,11 @@ const AdminElectionSettings = (): JSX.Element => {
         await openVoting()
         showToast('Voting dibuka.', 'success')
       } catch (err) {
+        if (isApiError(err) && err.code === 'ELECTION_ALREADY_OPENED') {
+          showToast('Voting sudah terbuka sesuai jadwal.', 'info')
+          await refreshElection()
+          return
+        }
         console.error(err)
         showToast('Gagal membuka voting.', 'error')
         setControlFailure(failureOf(err))
@@ -759,7 +771,7 @@ const AdminElectionSettings = (): JSX.Element => {
                   {controlFailure}
                 </p>
               )}
-              <p className="hint">Voting hanya dapat dibuka ketika jadwal Voting aktif.</p>
+              <p className="hint">Voting terbuka otomatis saat jadwal Voting dimulai. Tombol ini cadangan jika belum terbuka, dan hanya berfungsi selama jadwal Voting berlangsung.</p>
             </div>
           </aside>
         </div>

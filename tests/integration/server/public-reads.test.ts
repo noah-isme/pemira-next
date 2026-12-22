@@ -43,7 +43,7 @@ process.env.SUPABASE_MEDIA_BUCKET = cfg.media.default;
 
 const { withClock } = await import("@/server/clock");
 const { storage } = await import("@/server/storage");
-const { applyLazyStatus, getElectionRow, LAZY_UPDATE_LOCK_TIMEOUT_MS } = await import("@/server/election/public");
+const { applyLazyStatus, getCurrentElection, getElectionRow, LAZY_UPDATE_LOCK_TIMEOUT_MS } = await import("@/server/election/public");
 const { withTx } = await import("@/server/db");
 const { lockElectionForUpdate, lockElectionKeyShare } = await import("@/server/locks");
 
@@ -119,7 +119,7 @@ describe(`lazy status update on ${testDb().engine}`, () => {
     }
   });
 
-  test("an admin-closed election inside its window and a DRAFT election are never opened by a read", async () => {
+  test("a read opens a DRAFT election at its voting start, and never an admin-closed one inside its window", async () => {
     const w4 = await windowOf(4);
     const w7 = await windowOf(7);
     await sql("UPDATE elections SET admin_closed_at = now() WHERE id = 4");
@@ -130,9 +130,12 @@ describe(`lazy status update on ${testDb().engine}`, () => {
       expect(await statusOf(4)).toBe("CAMPAIGN");
       expect(logs).toEqual([]); // refused by the transition rule, not by a failed UPDATE
       const e7 = (await getElectionRow(7))!;
-      expect(await withClock(new Date(w7.s.getTime() + 1), () => applyLazyStatus(e7))).toBe("DRAFT");
+      expect(await withClock(new Date(w7.s.getTime() - 1), () => applyLazyStatus(e7))).toBe("DRAFT");
       expect(await statusOf(7)).toBe("DRAFT");
+      expect(await withClock(w7.s, () => applyLazyStatus(e7))).toBe("VOTING_OPEN");
+      expect(await statusOf(7)).toBe("VOTING_OPEN");
     } finally {
+      await setStatus(7, "DRAFT");
       await sql("UPDATE elections SET admin_closed_at = NULL WHERE id = 4");
     }
   });
@@ -146,6 +149,26 @@ describe(`lazy status update on ${testDb().engine}`, () => {
       expect(await statusOf(2)).toBe("DRAFT");
     } finally {
       await setStatus(2, "REGISTRATION");
+    }
+  });
+
+  test("a schedule moved meanwhile is not overruled: neither opened at the old start nor closed at the old end", async () => {
+    const w = await windowOf(7);
+    const shift = (by: string) => sql(`UPDATE elections SET voting_start_at = voting_start_at + interval '${by}', voting_end_at = voting_end_at + interval '${by}' WHERE id = 7`);
+    try {
+      const draft = (await getElectionRow(7))!;
+      await shift("7 days");
+      expect(await withClock(w.s, () => applyLazyStatus(draft))).toBe("DRAFT");
+      expect(await statusOf(7)).toBe("DRAFT");
+      await shift("-7 days");
+      await setStatus(7, "VOTING_OPEN");
+      const open = (await getElectionRow(7))!;
+      await shift("7 days");
+      await withClock(w.e, () => applyLazyStatus(open));
+      expect(await statusOf(7)).toBe("VOTING_OPEN");
+    } finally {
+      await setStatus(7, "DRAFT");
+      await sql("UPDATE elections SET voting_start_at = $1, voting_end_at = $2 WHERE id = 7", [w.s, w.e]);
     }
   });
 
@@ -221,6 +244,21 @@ describe(`current election fallback on ${testDb().engine}`, () => {
       const body = (await (await get("/elections/current")).json()) as { id: number; status: string };
       expect(body).toMatchObject({ id: 2, status: "REGISTRATION" });
     } finally {
+      await sql("UPDATE app_settings SET value = '1' WHERE key = 'active_election_id'");
+    }
+  });
+
+  test("a due draft found by the last fallback is opened too, so that every caller sees the same", async () => {
+    await sql("UPDATE app_settings SET value = '' WHERE key = 'active_election_id'");
+    const before = await sql<{ id: number; status: string }>("SELECT id, status::text AS status FROM elections ORDER BY id");
+    const w = await windowOf(7);
+    await sql("UPDATE elections SET status = 'ARCHIVED' WHERE id <> 7");
+    try {
+      const e = await withClock(w.s, () => getCurrentElection());
+      expect(e).toMatchObject({ id: 7, status: "VOTING_OPEN" });
+      expect(await statusOf(7)).toBe("VOTING_OPEN");
+    } finally {
+      for (const r of before) await setStatus(r.id, r.status);
       await sql("UPDATE app_settings SET value = '1' WHERE key = 'active_election_id'");
     }
   });

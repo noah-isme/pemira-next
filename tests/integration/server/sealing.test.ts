@@ -25,6 +25,7 @@ const { withClock } = await import("@/server/clock");
 const { closeVoting, closeVotingInTx } = await import("@/server/election/admin");
 const { castOnline, castOnlineInTx } = await import("@/server/voting/cast");
 const { castKeyHash } = await import("@/server/voting/http");
+const { votingIsOpen } = await import("@/server/voting/window");
 const { sealByAdmin, sealDueElections } = await import("@/server/results/seal");
 
 const MINUTE = 60_000;
@@ -73,6 +74,13 @@ beforeAll(async () => {
 });
 afterAll(() => storageServer?.close());
 
+/** The body of the settings form: all six phases, around the given voting window. */
+const phaseBody = (start: Date, end: Date) => {
+  const day = 86_400_000;
+  const before = ["REGISTRATION", "VERIFICATION", "CAMPAIGN", "QUIET_PERIOD"].map((k, i) => ({ key: k, start_at: new Date(start.getTime() - (5 - i) * day), end_at: new Date(start.getTime() - (4 - i) * day) }));
+  return { phases: [...before, { key: "VOTING", start_at: start, end_at: end }, { key: "RECAP", start_at: end, end_at: new Date(end.getTime() + day) }] };
+};
+
 describe(`when an election is sealed, on ${testDb().engine}`, () => {
   test("closed by an admin: the first results read seals it and returns numbers", async () => {
     const e = await makeElection({ online: [12, 5, 3], stations: [[6, 2, 1]] });
@@ -118,13 +126,6 @@ describe(`when an election is sealed, on ${testDb().engine}`, () => {
     expect((await election(e.id)).status).toBe("VOTING_CLOSED");
     expect(await audits(e.id)).toMatchObject([{ action: "election.extend_voting", actor_account_id: ADMIN, metadata: { reopened: false } }]);
   });
-
-  /** The body of the settings form: all six phases, around the given voting window. */
-  const phaseBody = (start: Date, end: Date) => {
-    const day = 86_400_000;
-    const before = ["REGISTRATION", "VERIFICATION", "CAMPAIGN", "QUIET_PERIOD"].map((k, i) => ({ key: k, start_at: new Date(start.getTime() - (5 - i) * day), end_at: new Date(start.getTime() - (4 - i) * day) }));
-    return { phases: [...before, { key: "VOTING", start_at: start, end_at: end }, { key: "RECAP", start_at: end, end_at: new Date(end.getTime() + day) }] };
-  };
 
   test.each([
     ["an open election", -60, "VOTING_OPEN"],
@@ -180,6 +181,46 @@ describe(`when an election is sealed, on ${testDb().engine}`, () => {
     expect((await sealDueElections()).sealed).not.toContain(e.id);
     expect((await act(e.id, "seal")).body.code).toBe("ELECTION_NOT_ENDED");
     expect((await election(e.id)).sealed_at).toBeNull();
+  });
+
+  test("an election that opened and ended without a vote is left to an admin: not sealed by the clock, and it can be postponed", async () => {
+    const e = await makeElection({ online: [] }, { adminClosed: false, status: "VOTING_CLOSED", endedMinutesAgo: 600 });
+    expect((await results(e.id)).state).toBe("FINALISING");
+    expect((await sealDueElections()).sealed).not.toContain(e.id);
+    expect((await api(admin, "GET", `/admin/elections/${e.id}/seal`)).body.data ?? (await api(admin, "GET", `/admin/elections/${e.id}/seal`)).body).toMatchObject({ can_seal: true, auto_seal_at: null });
+    const [start, end] = [inMinutes(60), inMinutes(120)];
+    expect((await api(admin, "PUT", `/admin/elections/${e.id}/phases`, phaseBody(start, end))).status).toBe(200);
+    expect(await election(e.id)).toMatchObject({ status: "DRAFT", current_phase: null, sealed_at: null });
+    expect((await audits(e.id)).map((a) => a.action)).toEqual(["election.extend_voting", "election.withdraw_opening"]);
+  });
+
+  test("an admin may still seal an election without a vote", async () => {
+    const e = await makeElection({ online: [] }, { adminClosed: false, status: "VOTING_CLOSED", endedMinutesAgo: 600 });
+    expect((await act(e.id, "seal")).status).toBe(200);
+    expect((await election(e.id)).sealed_at).not.toBeNull();
+  });
+
+  test("a start moved into the future takes an opening back only while nobody has voted", async () => {
+    const body = phaseBody(inMinutes(60), inMinutes(120));
+    const empty = await makeElection({ online: [] }, { adminClosed: false, endedMinutesAgo: -60 });
+    expect((await api(admin, "PUT", `/admin/elections/${empty.id}/phases`, body)).status).toBe(200);
+    expect((await election(empty.id)).status).toBe("DRAFT");
+    expect((await act(empty.id, "close-voting")).body.code).toBe("ELECTION_NOT_OPEN"); // nothing left that could be sealed by mistake
+
+    const voted = await makeElection({ online: [1, 0, 0] }, { adminClosed: false, endedMinutesAgo: -60 });
+    expect((await api(admin, "PUT", `/admin/elections/${voted.id}/phases`, body)).status).toBe(200);
+    expect((await election(voted.id)).status).toBe("VOTING_OPEN");
+    expect((await audits(voted.id)).map((a) => a.action)).not.toContain("election.withdraw_opening");
+  });
+
+  test("an election with votes that ended by the schedule goes on at a later start: open by status, closed to votes until then", async () => {
+    const e = await makeElection({ online: [3, 1, 0] }, { adminClosed: false, status: "VOTING_CLOSED", endedMinutesAgo: 30 });
+    const [start, end] = [inMinutes(60), inMinutes(120)];
+    expect((await api(admin, "PUT", `/admin/elections/${e.id}/phases`, phaseBody(start, end))).status).toBe(200);
+    const row = (await election(e.id)) as { status: string; voting_start_at: Date; voting_end_at: Date };
+    expect(row).toMatchObject({ status: "VOTING_OPEN", sealed_at: null });
+    expect([votingIsOpen(row, inMinutes(30)), votingIsOpen(row, inMinutes(90))]).toEqual([false, true]);
+    expect((await results(e.id)).state).not.toBe("PUBLISHED");
   });
 
   test("the admin seal action: refused while voting is open, allowed inside the grace period, harmless twice", async () => {
@@ -361,8 +402,8 @@ describe.skipIf(testDb().engine === "pglite")("under concurrency (Docker)", () =
   const online = (electionId: number, voterId: number, candidateId: number) => ({ electionId, voterId, candidateId, keyHash: castKeyHash(electionId, voterId, key()) });
 
   /** An election open for the enrolled voters, with 30 votes already. */
-  const openElection = async () => {
-    const e = await makeElection({ online: [20, 5, 5] }, { adminClosed: false, endedMinutesAgo: -60 });
+  const openElection = async (votes = [20, 5, 5]) => {
+    const e = await makeElection({ online: votes }, { adminClosed: false, endedMinutesAgo: -60 });
     await query(
       `WITH v AS (INSERT INTO election_voters (election_id, voter_id, nim, status) SELECT $1, id, nim, 'VERIFIED' FROM voters WHERE id = ANY($2::bigint[]) RETURNING voter_id)
        INSERT INTO voter_status (election_id, voter_id) SELECT $1, voter_id FROM v`,
@@ -377,6 +418,25 @@ describe.skipIf(testDb().engine === "pglite")("under concurrency (Docker)", () =
   });
   afterAll(() => observer?.end());
   beforeEach(() => void (used = 0));
+
+  test("a start moved while the first vote is being recorded: the change waits for the vote, and voting stays open", async () => {
+    const e = await openElection([]);
+    const voter = await connect();
+    try {
+      await voter.query("BEGIN");
+      await voter.query("SELECT 1 FROM elections WHERE id = $1 FOR KEY SHARE", [e.id]);
+      await voter.query("UPDATE voter_status SET has_voted = true, voted_at = now(), voting_method = 'ONLINE' WHERE election_id = $1 AND voter_id = $2", [e.id, voters[0].voterId]);
+      let answered = false;
+      const moved = api(admin, "PUT", `/admin/elections/${e.id}/phases`, phaseBody(inMinutes(60), inMinutes(120))).finally(() => (answered = true));
+      await new Promise((r) => setTimeout(r, 500));
+      expect(answered).toBe(false);
+      await voter.query("COMMIT");
+      expect((await moved).status).toBe(200);
+      expect((await election(e.id)).status).toBe("VOTING_OPEN");
+    } finally {
+      await voter.end();
+    }
+  });
 
   test("a results read that cannot get the lock at once answers without waiting", async () => {
     const e = await makeElection({ online: [9, 3, 3] });

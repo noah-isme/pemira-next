@@ -3,7 +3,7 @@
  * election, and voting is opened and closed from it. Needs admin sign-in through the UI with cookie sessions
  * (plan step 16).
  *
- * Seeds directly (tests/e2e/README.md): the target seed's election 2 is put in CAMPAIGN inside its voting window.
+ * Seeds directly (tests/e2e/README.md): the target seed's election 2 is put in CAMPAIGN before its voting window, election 7 in DRAFT inside it.
  */
 import { expect, test, type Page } from "@playwright/test";
 import pg from "pg";
@@ -13,6 +13,7 @@ import { urls } from "../support/stack-next";
 
 const OPEN_ELECTION_ID = TARGET_SEED.openElectionId;
 const PHASE_ELECTION_ID = 2;
+const DRAFT_ELECTION_ID = 7;
 
 async function sql<R extends pg.QueryResultRow = pg.QueryResultRow>(text: string, params: unknown[] = []): Promise<R[]> {
   const c = new pg.Client({ connectionString: urls.database });
@@ -46,11 +47,13 @@ async function activate(page: Page, id: number) {
 
 test.describe("admin: election phase change", () => {
   test.beforeAll(async () => {
+    const inWindow = "voting_start_at = now() - interval '1 hour', voting_end_at = now() + interval '1 day'";
     await sql(
       `UPDATE elections SET status = 'CAMPAIGN', admin_closed_at = NULL,
-         voting_start_at = now() - interval '1 hour', voting_end_at = now() + interval '1 day' WHERE id = $1`,
+         voting_start_at = now() + interval '1 hour', voting_end_at = now() + interval '1 day' WHERE id = $1`,
       [PHASE_ELECTION_ID],
     );
+    await sql(`UPDATE elections SET status = 'DRAFT', admin_closed_at = NULL, ${inWindow} WHERE id = $1`, [DRAFT_ELECTION_ID]);
   });
 
   test.afterAll(async () => {
@@ -71,6 +74,18 @@ test.describe("admin: election phase change", () => {
     expect(await electionStatus(OPEN_ELECTION_ID)).toBe("VOTING_OPEN");
   });
 
+  test("a draft whose voting start has come is open without anyone pressing the button", async ({ page }) => {
+    await openSettings(page);
+    try {
+      await activate(page, DRAFT_ELECTION_ID);
+      await expect(page.locator(".settings-hero .status-chip")).toHaveText("Voting Dibuka");
+      await expect(page.getByRole("button", { name: "Tutup Voting Sekarang" })).toBeVisible();
+      expect(await electionStatus(DRAFT_ELECTION_ID)).toBe("VOTING_OPEN");
+    } finally {
+      await activate(page, OPEN_ELECTION_ID);
+    }
+  });
+
   test("switch to the phase election, open and then close its voting from the settings page, switch back", async ({ page }) => {
     await openSettings(page);
     try {
@@ -82,6 +97,8 @@ test.describe("admin: election phase change", () => {
       await page.getByRole("button", { name: "Nanti saja" }).click();
       expect(await electionStatus(PHASE_ELECTION_ID)).toBe("CAMPAIGN");
 
+      // The start comes while the page stays open: nothing has read the election since, so the button opens it.
+      await sql("UPDATE elections SET voting_start_at = now() - interval '1 minute' WHERE id = $1", [PHASE_ELECTION_ID]);
       await page.getByRole("button", { name: "Buka Voting Sekarang" }).click();
       await page.getByRole("button", { name: "Buka Voting", exact: true }).click();
       await expect(page.getByText("Voting dibuka.")).toBeVisible();

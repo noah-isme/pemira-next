@@ -111,10 +111,10 @@ describe("lazyTransition (Go checkAndAutoUpdateStatus) at boundary instants", ()
       expect(due(s, at(40))).toEqual({ from: s, to: "VOTING_OPEN" });
       expect(due(s, at(50, -1))).toEqual({ from: s, to: "VOTING_OPEN" });
     }
-    expect([...AUTO_OPEN_FROM].sort()).toEqual(["CAMPAIGN", "QUIET_PERIOD", "REGISTRATION", "VERIFICATION"]);
+    expect([...AUTO_OPEN_FROM].sort()).toEqual(["CAMPAIGN", "DRAFT", "QUIET_PERIOD", "REGISTRATION", "VERIFICATION"]);
   });
-  test("never opens a DRAFT, a closed, recapped or archived election, or one already open", () => {
-    for (const s of ["DRAFT", "VOTING_OPEN", "VOTING_CLOSED", "CLOSED", "RECAP", "ARCHIVED"] as ElectionStatus[]) expect(due(s, at(45))).toBeNull();
+  test("never opens a closed, recapped or archived election, or one already open", () => {
+    for (const s of ["VOTING_OPEN", "VOTING_CLOSED", "CLOSED", "RECAP", "ARCHIVED"] as ElectionStatus[]) expect(due(s, at(45))).toBeNull();
   });
   test("never reopens an election an admin closed, nor a sealed one (target-schema guards)", () => {
     expect(due("CAMPAIGN", at(45), { admin_closed_at: at(41) })).toBeNull();

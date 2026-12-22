@@ -23,6 +23,7 @@ import { sqlState, type Tx } from "./db";
  * | seal from admin action or cron (23)            | never| FOR UPDATE    |   -    | reads        |  -        |  -                 |
  * | seal from a results read (23)                  | never| UPDATE NOWAIT |   -    | reads        |  -        |  -                 |
  * | change the voting schedule (23)                |  -   | NO KEY UPDATE |   -    |  -           |  -        |  -                 |
+ * |   a later start, voting opened, no vote yet    | never| FOR UPDATE    |   -    | reads        |  -        |  -                 |
  * | sign-in, refresh, logout, set password (14-17) |  -   |  -            |   -    |  -           |  -        | account, sessions  |
  * | issue / revoke activation codes (29)           |  -   |  -            |   -    |  -           |  -        | accounts           |
  * | delete an account (15, 27)                     |  -   |  -            |   -    |  -           | FOR UPDATE| account            |

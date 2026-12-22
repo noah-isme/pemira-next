@@ -4,7 +4,7 @@ import { query } from "../db";
 import { notFound } from "../http/errors";
 import { votingHasEnded, type VotingWindow } from "../voting/window";
 import { percentage, readPublication, type CandidateVotes, type Publication } from "./publication";
-import { autoSealAt, ensureSealed, lastSealFailure, sealable, type SealOutcome, type SealProblem } from "./seal";
+import { autoSealTime, ensureSealed, lastSealFailure, sealable, type SealOutcome, type SealProblem } from "./seal";
 
 /** The answers of the results endpoint and of the admin seal status. */
 export type ResultsState = "NOT_AVAILABLE" | "FINALISING" | "UNAVAILABLE" | "WITHHELD" | "PUBLISHED";
@@ -66,7 +66,7 @@ export async function getSealStatus(electionId: number) {
     election_id: e.id,
     state: e.sealed_at ? "SEALED" : finalising ? "FINALISING" : "NOT_ENDED",
     sealed_at: e.sealed_at,
-    auto_seal_at: finalising ? autoSealAt(e) : null,
+    auto_seal_at: finalising ? await autoSealTime(electionId, e) : null,
     can_seal: finalising,
     alert: alert && { ...alert, message: ALERTS[alert.code] },
   };

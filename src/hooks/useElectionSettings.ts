@@ -142,6 +142,8 @@ export const useElectionSettings = () => {
   const [status, setStatus] = useState<ElectionStatus | null>(null)
   const [mode, setMode] = useState<VotingMode | null>(null)
   const [timeline, setTimeline] = useState<TimelineStage[]>(emptyTimeline)
+  /** Whether the stored schedule, not the form, has a voting start and end. */
+  const [votingScheduled, setVotingScheduled] = useState(false)
   /** What the server has answered for the election shown: a section is saved only once it was read. */
   const [loaded, setLoaded] = useState({ election: false, timeline: false })
   const [branding, setBrandingState] = useState<BrandingSettings>(initialBranding)
@@ -197,6 +199,8 @@ export const useElectionSettings = () => {
           ? ((phasesPayload as { items: ElectionPhase[] }).items ?? [])
           : []
 
+    const voting = phases.find((item) => normalizePhaseKey((item as any).key ?? (item as any).phase) === 'VOTING') as any
+    setVotingScheduled(Boolean((voting?.start_at ?? voting?.startAt) && (voting?.end_at ?? voting?.endAt)))
     setTimeline((prev) =>
       prev.map((stage) => {
         const targetPhase = phases.find((item) => {
@@ -522,6 +526,10 @@ export const useElectionSettings = () => {
       const phasesPayload = buildPhasesPayload()
       const updatedPhases = await updateElectionPhases(phasesPayload, electionId)
       setTimelineFromPhases(updatedPhases)
+      // A new start or end may have closed or reopened voting; only the status is taken, unsaved edits elsewhere stay.
+      // The settings read, unlike the plain one, applies an opening that is due.
+      const saved = await fetchAdminElectionSettings(electionId).catch(() => null)
+      if (saved?.election) setStatus(mapStatusFromApi((saved.election as AdminElectionResponse).status))
     })
   }, [buildPhasesPayload, resolveElectionId, saveSection, setTimelineFromPhases, isAdmin])
 
@@ -601,6 +609,7 @@ export const useElectionSettings = () => {
     timeline,
     handleTimelineChange,
     timelineValid,
+    votingScheduled,
     branding,
     setBranding: setBrandingPreview,
     queueBrandingUpload: setBrandingPreview,

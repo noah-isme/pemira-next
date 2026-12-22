@@ -52,7 +52,7 @@ flowchart TD
     B --> C["Admin imports the voter list<br/>/admin/dpt/import"]
     C --> D["Admin issues activation codes and hands them out"]
     D --> E["Voter sets a password with the code<br/>/reset-password"]
-    E --> F["Admin opens voting at the start time<br/>'Buka Voting Sekarang'"]
+    E --> F["Voting opens at the scheduled start"]
     F --> G["Vote online<br/>/voting"]
     F --> H["Vote at a station<br/>/voting-tps"]
     G --> I["Voting ends"]
@@ -70,12 +70,15 @@ flowchart TD
 | Ended | `VOTING_CLOSED` | No more votes. The committee can still extend for one hour, unless an admin closed voting by hand |
 | Sealed | `sealed_at` is set | Final. Nothing can be reopened, and results are public |
 
-**Someone has to open voting.** An election made in the app starts as `DRAFT` and stays there, whatever the schedule says. At the start
-time an admin presses "Buka Voting Sekarang" under Pengaturan; the button is refused before that time. Only an election that already has
-one of the four preparation statuses opens on schedule, and today only the test data has those.
-
-**The end needs nobody.** The end time is checked with every vote, so a late vote is refused even if the stored status is old. See
+**Voting opens and ends by the schedule.** There is no background timer: the first visit, vote or check-in at or after the start opens it.
+The end time is checked with every vote, so a late vote is refused even if the stored status is old. The rule is in
 `src/server/election/phase.ts`.
+
+"Buka Voting Sekarang" under Pengaturan is a backup. It works only between the scheduled start and end. So a voting start in the schedule
+is a promise: once it passes, voting is open, the mode is fixed and candidates can't be deleted.
+
+**Postponing?** Save a later start. If voting has already opened but nobody has voted, the election goes back to `DRAFT` and opens at the
+new start. After the first vote a later start only pauses voting until then. Never use "Tutup Voting Sekarang" to postpone: it seals the election for good.
 
 ## 1. Set up (admin)
 
@@ -85,7 +88,6 @@ one of the four preparation statuses opens on schedule, and today only the test 
 4. **Add stations** under TPS, with an operator account for each. Print the station's QR and put it on the wall.
 5. **Import the voter list** under DPT, "+ Import DPT". You see a preview before anything is saved.
    Columns and rules: [import-format.md](import-format.md).
-6. **Open voting** at the start time with "Buka Voting Sekarang".
 
 ## 2. Activate an account (voter)
 
@@ -161,6 +163,7 @@ flowchart LR
 ```
 
 - Sealing first checks that the number of votes equals the number of people who voted. If not, nothing is sealed and admins see a warning.
+- An election that ended without a single vote is never sealed automatically. An admin seals it or moves the schedule.
 - "Automatic" means the next time someone opens the results after the hour. A daily job for this exists in the code, but it isn't
   scheduled yet.
 - The election can be archived only after sealing.

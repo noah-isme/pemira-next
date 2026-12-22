@@ -11,6 +11,7 @@ import { sessionCookie } from "../support/session";
 import { startStorageStub } from "../support/storage-stub";
 
 const { query, sqlState } = await import("@/server/db");
+const { withClock } = await import("@/server/clock");
 
 const OPEN = TARGET_SEED.openElectionId;
 const ENDED = TARGET_SEED.endedUnsealedElectionId;
@@ -176,6 +177,27 @@ describe(`admin elections on ${testDb().engine}`, () => {
     expect((await election(OPEN)).admin_closed_at).toBeNull();
     expect(code(await action(OPEN, "open-voting"))).toEqual([400, "ELECTION_ALREADY_OPENED"]);
     expect(code(await action(OPEN, "archive"))).toEqual([400, "ELECTION_NOT_CLOSABLE"]);
+  });
+
+  test("an election made in the app opens by its schedule, and the button then says it is open (DEV-E6)", async () => {
+    const created = await call("POST", "/admin/elections", { year: 2031, name: "Pemilu Baru", slug: "pemilu-baru", online_enabled: true, tps_enabled: true });
+    expect(created.status).toBe(201);
+    const id = Number((created.body.data ?? created.body).id);
+    const [start, end] = [new Date(Date.now() + 300_000), new Date(Date.now() + 600_000)]; // within the session's 15 minutes
+    expect((await call("PUT", `/admin/elections/${id}/phases`, phases({}, [start, end]))).status).toBe(200);
+    const shown = async (at: Date) => (await withClock(at, () => call("GET", `/admin/elections/${id}/settings`))).body.election.status;
+
+    expect(await shown(new Date(start.getTime() - 1))).toBe("DRAFT");
+    expect(code(await withClock(new Date(start.getTime() - 1), () => action(id, "open-voting")))).toEqual([400, "ELECTION_NOT_IN_VOTING_PHASE"]);
+    expect(await shown(start)).toBe("VOTING_OPEN");
+    expect((await election(id)).status).toBe("VOTING_OPEN");
+    expect(code(await withClock(start, () => action(id, "open-voting")))).toEqual([400, "ELECTION_ALREADY_OPENED"]);
+    expect(await shown(end)).toBe("VOTING_CLOSED");
+  });
+
+  test("the button opens it too, when nothing has read the election since its start", async () => {
+    await query("UPDATE elections SET status = 'DRAFT', voting_start_at = now() - interval '1 minute' WHERE id = $1", [OPEN]);
+    expect((await action(OPEN, "open-voting")).body.data).toMatchObject({ status: "VOTING_OPEN" });
   });
 
   test("two concurrent closes: one closes, the other is refused", async () => {

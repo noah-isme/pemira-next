@@ -4,7 +4,7 @@ import { now } from "../clock";
 import { query, sqlState, withTx, type Tx } from "../db";
 import { ApiError, badRequest, conflict, notFound, unprocessable } from "../http/errors";
 import { expireOpenCheckins, lockElectionForSchedule, type LockedElection } from "../locks";
-import { autoSealIsDue, sealInTx, vacuumVotes, votingWasOpened, type SealOutcome } from "../results/seal";
+import { autoSealIsDue, nobodyVoted, sealInTx, vacuumVotes, votingWasOpened, type SealOutcome } from "../results/seal";
 import { lockElectionOrBusy } from "./busy";
 import type { ElectionStatus, PhaseKey, PhaseWindows } from "./phase";
 
@@ -270,6 +270,13 @@ export async function createElection(req: { year: number; name: string; slug: st
 const isSameMinute = (given: Date, stored: Date) => given.getTime() === stored.getTime() - (stored.getTime() % 60_000);
 
 /**
+ * Whether a later start may take the opening back. Asked before any lock, because it decides which one is taken: the
+ * schedule's lock lets votes go on, this case needs the one that keeps them out.
+ */
+const openedWithoutVotes = async (tx: Tx, id: number): Promise<boolean> =>
+  (await tx.query("SELECT 1 FROM elections WHERE id = $1 AND status IN ('VOTING_OPEN', 'VOTING_CLOSED') AND sealed_at IS NULL", [id])).rows.length > 0 && (await nobodyVoted(tx, id));
+
+/**
  * The columns `PUT /admin/elections/{id}` and `PUT .../phases` may set. A sealed election's voting window is refused by
  * the trigger (P0001 -> 409).
  *
@@ -278,13 +285,17 @@ const isSameMinute = (given: Date, stored: Date) => given.getTime() === stored.g
  * opened, and any extension, writes an audit row. An end that is later and in the future extends voting, and:
  * - after an admin close clears `admin_closed_at` in the same UPDATE (DEV-E3); an admin opens voting again;
  * - after the scheduled end opens voting again by itself: only the old schedule had closed it.
+ *
+ * A start moved into the future while nobody has voted takes back an opening by the clock (DEV-E6): the election is a
+ * DRAFT again, can be edited, and opens at the new start. With a vote recorded it only pauses voting until that start.
  */
 export async function updateColumns(id: number, set: Record<string, unknown>, actor: Actor): Promise<AdminElectionRow> {
   const names = Object.keys(set);
   if (names.length === 0) return getAdminRow(id);
   return mapWriteErrors(() =>
     withTx(async (tx) => {
-      const old = await lockElectionForSchedule(tx, id);
+      const maybeWithdrawn = ((set.voting_start_at as Date | undefined)?.getTime() ?? 0) > now().getTime() && (await openedWithoutVotes(tx, id));
+      const old = maybeWithdrawn ? await lockElectionOrBusy(tx, id) : await lockElectionForSchedule(tx, id);
       if (!old) throw electionMissing();
       const at = now();
       // The settings form knows minutes only and sends every phase: the stored end without its seconds is no change.
@@ -298,7 +309,13 @@ export async function updateColumns(id: number, set: Record<string, unknown>, ac
       if (extended) assigns.push("admin_closed_at = NULL");
       const start = (set.voting_start_at as Date | undefined) ?? old.voting_start_at;
       const closedBySchedule = old.status === "VOTING_CLOSED" && !old.admin_closed_at && old.voting_end_at !== null && old.voting_end_at <= at;
-      const reopened = extended && closedBySchedule && start !== null && start <= at;
+      const newEnd = end ?? old.voting_end_at;
+      const ahead = start !== null && start > at && newEnd !== null && newEnd > start;
+      // Looked at again: the lock has waited for the votes that were being recorded.
+      const withdrawn = maybeWithdrawn && ahead && (old.status === "VOTING_OPEN" || closedBySchedule) && (await nobodyVoted(tx, id));
+      if (withdrawn) assigns.push("status = 'DRAFT'", "current_phase = NULL");
+      // Also with a start still ahead: no read opens a VOTING_CLOSED election, and no vote is accepted before the start.
+      const reopened = extended && closedBySchedule && start !== null && !withdrawn;
       if (reopened) assigns.push("status = 'VOTING_OPEN'");
       const after = { ...old, voting_end_at: end ?? old.voting_end_at, admin_closed_at: extended ? null : old.admin_closed_at };
       if (changed && autoSealIsDue(after, at) && !autoSealIsDue(old, at)) {
@@ -316,6 +333,16 @@ export async function updateColumns(id: number, set: Record<string, unknown>, ac
           entityId: id,
           requestId: actor.requestId,
           metadata: { from: old.voting_end_at, to: end, reopened },
+        });
+      }
+      if (withdrawn) {
+        await writeAudit(tx, {
+          actorAccountId: actor.accountId,
+          action: "election.withdraw_opening",
+          entityType: "election",
+          entityId: id,
+          requestId: actor.requestId,
+          metadata: { from: old.status, voting_start_at: start },
         });
       }
       return row;

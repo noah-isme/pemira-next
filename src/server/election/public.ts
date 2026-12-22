@@ -63,11 +63,13 @@ export type LazyUpdateLog = (line: string) => void;
 
 /**
  * Apply the lazy transition due at `now()`, if any, and return the status the read reports. The UPDATE is a
- * compare-and-set on the status it read (and on `admin_closed_at`/`sealed_at` being null for an opening), so two
- * concurrent reads change the row once and a status written meanwhile by an admin is never overwritten.
+ * compare-and-set on the status it read (and on `admin_closed_at`/`sealed_at` being null for an opening), and the stored
+ * schedule must still make it due: two concurrent reads change the row once, and neither a status nor a schedule
+ * written meanwhile by an admin is overruled by what this read saw before.
  */
 export async function applyLazyStatus(e: ElectionRow, log: LazyUpdateLog = (l) => console.warn(l)): Promise<ElectionStatus> {
-  const t = lazyTransition(e, now());
+  const at = now();
+  const t = lazyTransition(e, at);
   if (!t) return e.status;
   try {
     const updated = await withTx(async (tx) => {
@@ -75,9 +77,11 @@ export async function applyLazyStatus(e: ElectionRow, log: LazyUpdateLog = (l) =
       const r = await tx.query<{ status: ElectionStatus }>(
         `UPDATE elections SET status = $1::election_status
           WHERE id = $2 AND status = $3::election_status AND sealed_at IS NULL
-            AND ($1::election_status <> 'VOTING_OPEN' OR admin_closed_at IS NULL)
+            AND CASE WHEN $1::election_status = 'VOTING_OPEN'
+                     THEN admin_closed_at IS NULL AND voting_start_at <= $4 AND voting_end_at > $4
+                     ELSE voting_end_at <= $4 END
           RETURNING status::text AS status`,
-        [t.to, e.id, t.from],
+        [t.to, e.id, t.from, at],
       );
       return r.rows[0]?.status ?? null;
     });
@@ -117,7 +121,7 @@ async function listPublicRows(): Promise<ElectionRow[]> {
  * `GET /elections/current` (Go's GetCurrentElection):
  * 1. the election named by `app_settings.active_election_id`, if it exists (any status);
  * 2. else the first of REGISTRATION, CAMPAIGN, VOTING_OPEN (that priority, newest id first);
- * 3. else the first public election, without a lazy update (as Go).
+ * 3. else the first public election. Each gets its lazy update, so that all callers agree on whether voting is open.
  */
 export async function getCurrentElection(): Promise<PublicElection> {
   let e: ElectionRow | null = null;
@@ -134,12 +138,9 @@ export async function getCurrentElection(): Promise<PublicElection> {
         )
       ).rows[0] ?? null;
   }
-  if (e) {
-    await applyLazyStatus(e);
-  } else {
-    e = (await listPublicRows())[0] ?? null;
-    if (!e) throw new ElectionNotFoundError();
-  }
+  e ??= (await listPublicRows())[0] ?? null;
+  if (!e) throw new ElectionNotFoundError();
+  await applyLazyStatus(e);
   return toPublicElection(e, now());
 }
 

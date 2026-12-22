@@ -81,7 +81,9 @@ describe.skipIf(testDb().engine === "pglite")("one voter repeats a request while
     const times: number[] = [];
     try {
       await new Promise((r) => setTimeout(r, 200));
-      for (let i = 0; i < 8; i++) {
+      const started = performance.now();
+      // At least eight times, and on a busy machine until the voter has come round again.
+      for (let i = 0; i < 8 || (answered <= PARALLEL && performance.now() - started < 20_000); i++) {
         times.push(await lockTime());
         if (times.at(-1)! >= LIMIT_MS) break;
         await new Promise((r) => setTimeout(r, 20));

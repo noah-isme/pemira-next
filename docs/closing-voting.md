@@ -7,7 +7,7 @@ For the admin who ends the vote. The page is `/admin/pengaturan`; the steps of "
 
 | Way | What happens |
 |---|---|
-| The scheduled end comes | Votes are refused from that instant. The committee can still extend for one hour. The votes are sealed by "Segel Suara Sekarang", or by themselves one hour after the end (at the next read of the results, at the latest by the daily job). |
+| The scheduled end comes | Votes are refused from that instant. The committee can still extend for one hour. The votes are sealed by "Segel Suara Sekarang", or by themselves one hour after the end (at the next read of the results, at the latest by the daily job). An election without a single vote is not sealed by itself. |
 | "Tutup Voting Sekarang" (Kontrol Voting), before the end | Voting closes, open check-ins expire and the votes are sealed, in one step. It cannot be undone, and the results become public. |
 
 ## When closing hangs

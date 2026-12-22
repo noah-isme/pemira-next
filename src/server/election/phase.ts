@@ -66,8 +66,11 @@ export function deriveCurrentPhase(phases: readonly ElectionPhase[], at: Date): 
   return null;
 }
 
-/** Statuses from which a read may open voting automatically (Go's allowedPrevStates; DRAFT needs an admin). */
-export const AUTO_OPEN_FROM: readonly ElectionStatus[] = ["REGISTRATION", "CAMPAIGN", "QUIET_PERIOD", "VERIFICATION"];
+/**
+ * Statuses from which a read opens voting when its start has come. Go left DRAFT out, but nothing moves an election out
+ * of DRAFT before voting, so one made in the app would never have opened by its schedule (DEV-E6).
+ */
+export const AUTO_OPEN_FROM: readonly ElectionStatus[] = ["DRAFT", "REGISTRATION", "CAMPAIGN", "QUIET_PERIOD", "VERIFICATION"];
 
 export type LazyTransition = { from: ElectionStatus; to: "VOTING_OPEN" | "VOTING_CLOSED" };
 

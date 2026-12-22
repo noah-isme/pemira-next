@@ -47,6 +47,24 @@ export function autoSealIsDue(e: VotingWindow, at: Date): boolean {
   return !e.sealed_at && due !== null && at.getTime() >= due.getTime();
 }
 
+/**
+ * Nobody has voted, on either side. The clock does not seal such an election: it opened and ended by a schedule that
+ * nobody moved (a postponement), and a seal could not be undone. An admin still can. After an admin close the clock
+ * only finishes what the admin asked for.
+ */
+export async function nobodyVoted(db: Pick<Tx, "query">, electionId: number): Promise<boolean> {
+  const r = await db.query<{ none: boolean }>(
+    `SELECT NOT EXISTS (SELECT 1 FROM voter_status WHERE election_id = $1 AND has_voted)
+        AND NOT EXISTS (SELECT 1 FROM votes WHERE election_id = $1) AS none`,
+    [electionId],
+  );
+  return r.rows[0].none;
+}
+const leftToAdmin = async (db: Pick<Tx, "query">, electionId: number, e: VotingWindow) => !e.admin_closed_at && (await nobodyVoted(db, electionId));
+
+/** `autoSealAt`, or null when the clock leaves the election to an admin. */
+export const autoSealTime = async (electionId: number, e: VotingWindow): Promise<Date | null> => ((await leftToAdmin({ query }, electionId, e)) ? null : autoSealAt(e));
+
 class SealAssertionError extends Error {
   constructor(
     readonly problem: SealProblem,
@@ -201,7 +219,7 @@ export async function sealDueElections(): Promise<{ sealed: number[]; failed: nu
       const outcome = await withTx(
         async (tx) => {
           const e = await lockElectionForUpdate(tx, id);
-          return e && autoSealIsDue(e, now()) ? sealInTx(tx, e, "cron", null) : null;
+          return e && autoSealIsDue(e, now()) && !(await leftToAdmin(tx, id, e)) ? sealInTx(tx, e, "cron", null) : null;
         },
         { retry: true },
       );
@@ -221,7 +239,7 @@ export async function sealDueElections(): Promise<{ sealed: number[]; failed: nu
 export async function ensureSealed(electionId: number): Promise<boolean> {
   const e = (await query<VotingWindow>(`SELECT ${WINDOW} FROM elections WHERE id = $1`, [electionId])).rows[0];
   if (!e || e.sealed_at) return !!e;
-  if (!autoSealIsDue(e, now())) return false;
+  if (!autoSealIsDue(e, now()) || (await leftToAdmin({ query }, electionId, e))) return false;
   const failure = await lastSealFailure(electionId);
   if (failure && now().getTime() - failure.at.getTime() < RETRY_AFTER_FAILURE_MS) return false;
   try {
