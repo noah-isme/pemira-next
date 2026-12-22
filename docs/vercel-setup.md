@@ -140,3 +140,4 @@ Step 18, 2026-12-22. User's confirmation for the project, the secrets, the test 
 - Test administrator `preview-admin`: signed in through a browser, seven admin pages opened. There is no election yet, so
   the pages that ask for one show "Pemilu tidak ditemukan".
 - Protection bypass revoked and `PREVIEW_CHECK_SECRET` removed after the checks. **`preview-admin` still exists.**
+- Rehearsal on a later preview, same day: [rehearsal-2026-12-22.md](rehearsal-2026-12-22.md). Its bypass is revoked too.

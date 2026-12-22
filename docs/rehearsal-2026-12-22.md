@@ -18,10 +18,15 @@ against the real, otherwise empty Supabase project. Tools: `scripts/rehearsal/`.
 |---|---|---|
 | requests | 4,493 | 8,585 |
 | server errors | 0 | 0 |
-| a vote, typical / slowest 5 % | 238 / 269 ms | 226 / 265 ms |
-| the ballot page | 217 / 243 ms | 217 / 253 ms |
+| new votes / repeats of the same ballot | 60 / 57 | 0 / 240 |
+| a vote request, half / 95 % are faster than | 238 / 269 ms | 226 / 265 ms |
+| the ballot page, half / 95 % | 217 / 243 ms | 217 / 253 ms |
 | database connections at most | 25 | 29 |
 | signed in within the minute | 40 | 20 (57 locked out for minutes) |
+
+**Only 60 new votes were cast under load**, all in the first run. The vote times mix new votes and repeats, and a repeat is
+less work. Still, only 5 % of the first run's 117 requests took longer than 269 ms, so at least 54 of the 60 new votes were
+faster than that. The second run shows how reading, polling and repeats hold up at 400, not 400 new votes.
 
 Times include the way from Indonesia to Dublin and back, about 0.2 s. Only sign-in is slow, because of the app's own limits.
 
