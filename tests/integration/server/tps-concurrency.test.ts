@@ -271,6 +271,7 @@ describe.skipIf(testDb().engine === "pglite")("the station flow under contention
       const [a, b, c] = [await checkin(6, "APPROVED"), await checkin(3, "APPROVED"), await checkin(1, "APPROVED")];
       for (const id of [c, a, b]) await query("UPDATE tps_checkins SET approved_by_id = $2 WHERE id = $1", [id, account]);
       expect((await query("SELECT id FROM tps_checkins ORDER BY ctid")).rows.map((r) => r.id)).toEqual([c, a, b]);
+      await query("ANALYZE tps_checkins"); // with older statistics the close may use a bitmap scan, which starts with a: no circle
       const holder = await connect();
       try {
         await holder.query("BEGIN");
