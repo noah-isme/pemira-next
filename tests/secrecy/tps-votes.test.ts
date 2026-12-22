@@ -9,7 +9,7 @@
  */
 process.env.DB_POOL_MAX = "12";
 import type { Client } from "pg";
-import { afterAll, beforeAll, describe, expect, test } from "vitest";
+import { afterAll, beforeAll, describe, expect, test, vi } from "vitest";
 import { TARGET_SEED } from "../contract/seed/target";
 import { connect, testDb } from "../integration/support/db";
 import { storedGroups } from "../integration/support/results";
@@ -46,7 +46,11 @@ describe.skipIf(testDb().engine === "pglite")("station votes (Docker)", () => {
     await query("DELETE FROM admin_audit_log");
     // Free space left by an earlier round (the seal rewrites and vacuums `votes`) would be filled in no particular
     // order, and the row order of an unsealed election is what the attacks must be seen to find.
-    await c.query("VACUUM FULL votes");
+    // A snapshot held elsewhere (an ANALYZE by autovacuum) makes VACUUM FULL keep the deleted rows: again until they are gone.
+    await vi.waitFor(async () => {
+      await c.query("VACUUM FULL votes");
+      expect((await c.query("SELECT pg_relation_size('votes')::int AS n")).rows[0].n).toBeLessThanOrEqual(8192);
+    }, { timeout: 30_000, interval: 100 });
     await c.query("VACUUM FULL tps_checkins");
     const truth = new Map<number, number>();
     const places: (number | null)[] = [...Array<null>(ONLINE).fill(null), ...[...LARGE, ...SMALL].flatMap((n, i) => Array<number>(n).fill(stations[i]))];
