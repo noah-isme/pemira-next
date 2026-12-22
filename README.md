@@ -1,6 +1,7 @@
 # pemira-next
 
 Next.js 16 (App Router, TypeScript strict, pnpm) rewrite of PEMIRA, hosted on Vercel.
+**New here? Start with [docs/app-flow.md](docs/app-flow.md)**: how an election runs, who does what, and test accounts to try it.
 Plan: `../pemira-project/.plans/nextjs-rewrite.md`.
 
 ## Ownership
