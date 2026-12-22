@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       # Dummy build-time values only; real secrets are never used in CI.
-      NEXT_PUBLIC_ELECTION_ID: ci
+      NEXT_PUBLIC_ELECTION_ID: "1" # a number, as in the app
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -66,7 +66,8 @@ jobs:
       postgres:
         image: postgres:17
         env:
-          POSTGRES_PASSWORD: postgres
+          # Not "postgres": the remote commands under test redact the password, and would redact the role name too.
+          POSTGRES_PASSWORD: ci-throwaway-db
           POSTGRES_DB: pemira
         ports: ["5432:5432"]
         options: >-
@@ -74,7 +75,7 @@ jobs:
           --health-interval 5s --health-timeout 5s --health-retries 10
     env:
       PEMIRA_TEST_DB: ${{ matrix.engine }}
-      PEMIRA_TEST_DATABASE_URL: ${{ matrix.engine == 'docker' && 'postgresql://postgres:postgres@localhost:5432/pemira' || '' }}
+      PEMIRA_TEST_DATABASE_URL: ${{ matrix.engine == 'docker' && 'postgresql://postgres:ci-throwaway-db@localhost:5432/pemira' || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

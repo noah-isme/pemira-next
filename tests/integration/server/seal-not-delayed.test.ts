@@ -165,7 +165,8 @@ describe.skipIf(testDb().engine === "pglite")("one voter repeats a request while
     const as = (voterId: number, candidateId: number) => ({ electionId: 1, voterId, candidateId, keyHash: castKeyHash(1, voterId, key()) });
     const record = (line: string) => process.env.SEAL_TIMES_FILE && appendFileSync(process.env.SEAL_TIMES_FILE, `${line}\n`);
 
-    async function rush(name: string, limitMs: number, next: (sender: number) => (() => Promise<unknown>) | null): Promise<{ max: number; sent: number }> {
+    /** Measures eight times, and goes on until more than `beyond` casts were sent: how many eight take depends on the machine. */
+    async function rush(name: string, limitMs: number, next: (sender: number) => (() => Promise<unknown>) | null, beyond = 0): Promise<{ max: number; sent: number }> {
       let stop = false;
       let sent = 0;
       const senders = Array.from({ length: SENDERS }, async (_, sender) => {
@@ -178,7 +179,7 @@ describe.skipIf(testDb().engine === "pglite")("one voter repeats a request while
       const started = performance.now();
       try {
         await new Promise((r) => setTimeout(r, 100));
-        for (let i = 0; i < 8; i++) {
+        for (let i = 0; i < 8 || (sent <= beyond && performance.now() - started < 40_000); i++) {
           times.push(await lockTime(limitMs));
           if (times.at(-1)! >= limitMs) break;
           await new Promise((r) => setTimeout(r, 50));
@@ -201,9 +202,10 @@ describe.skipIf(testDb().engine === "pglite")("one voter repeats a request while
     });
 
     test("twenty whose casts are refused, over HTTP: the wait ends with the minute's allowance", async () => {
+      const allowance = SENDERS * CAST_LIMIT_PER_VOTER;
       const cookies = await Promise.all(voters.slice(0, SENDERS).map((v) => sessionCookie(v.accountId)));
-      const { max, sent } = await rush("many voters, refused casts over HTTP with the throttle", 10_000, (sender) => () => cast(cookies[sender], NO_CANDIDATE));
-      expect(sent).toBeGreaterThan(SENDERS * CAST_LIMIT_PER_VOTER); // it did run into the limit
+      const { max, sent } = await rush("many voters, refused casts over HTTP with the throttle", 10_000, (sender) => () => cast(cookies[sender], NO_CANDIDATE), allowance);
+      expect(sent).toBeGreaterThan(allowance); // it did run into the limit
       expect(max).toBeLessThan(10_000);
     });
 
