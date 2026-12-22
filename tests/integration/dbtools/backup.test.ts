@@ -362,6 +362,8 @@ describe.runIf(dockerServerUrl())("backup and restore, rehearsed on Docker", () 
     expect(fs.existsSync(path.join(projectRoot, "backup-here"))).toBe(false);
   });
 
+  /** Without its own variables pnpm may take the installed packages for outdated (GitHub Actions) and reinstall them first. */
+  const PNPM = ["-s", "--config.verify-deps-before-run=false"];
   const alive = (group: number) => {
     try {
       return process.kill(-group, 0);
@@ -377,7 +379,7 @@ describe.runIf(dockerServerUrl())("backup and restore, rehearsed on Docker", () 
    */
   async function interrupt(args: string[], moment: (output: string) => boolean, over: Record<string, string> = {}) {
     const before = made().length;
-    const child = spawn("pnpm", ["-s", ...args], { cwd: projectRoot, detached: true, stdio: ["ignore", "pipe", "pipe"], env: { PATH: process.env.PATH, HOME: process.env.HOME, TMPDIR: tmp, ...env(), ...over } as unknown as NodeJS.ProcessEnv });
+    const child = spawn("pnpm", [...PNPM, ...args], { cwd: projectRoot, detached: true, stdio: ["ignore", "pipe", "pipe"], env: { PATH: process.env.PATH, HOME: process.env.HOME, TMPDIR: tmp, ...env(), ...over } as unknown as NodeJS.ProcessEnv });
     let output = "";
     child.stdout.on("data", (d) => (output += d));
     child.stderr.on("data", (d) => (output += d));
@@ -439,7 +441,7 @@ describe.runIf(dockerServerUrl())("backup and restore, rehearsed on Docker", () 
 
   test("a database container that dies during a restore: the command fails and leaves no decrypted file", async () => {
     const out = path.join(work, "container-died");
-    const child = spawn("pnpm", ["-s", "db:restore:local", "--archive", archive, "--identity", key.file, "--out", out], { cwd: projectRoot, detached: true, stdio: ["ignore", "pipe", "pipe"], env: { PATH: process.env.PATH, HOME: process.env.HOME, TMPDIR: tmp, ...env() } as unknown as NodeJS.ProcessEnv });
+    const child = spawn("pnpm", [...PNPM, "db:restore:local", "--archive", archive, "--identity", key.file, "--out", out], { cwd: projectRoot, detached: true, stdio: ["ignore", "pipe", "pipe"], env: { PATH: process.env.PATH, HOME: process.env.HOME, TMPDIR: tmp, ...env() } as unknown as NodeJS.ProcessEnv });
     let output = "";
     let killed = "";
     const read = (d: Buffer) => {
